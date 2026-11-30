@@ -4,6 +4,7 @@ import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 import data from "@pixelslash-src/docs/capabilities/data.json";
+import report from "@pixelslash-src/apps/site/src/content/report.json";
 import securitySource from "@pixelslash-src/SECURITY.md?raw";
 import selfHostSource from "@pixelslash-src/apps/web/SELF-HOST.md?raw";
 import { lexer } from "marked";
@@ -175,6 +176,13 @@ test("the home shows both demo shots and how it works the report, all served fro
       expect(existsSync(resolve(DIST, `.${src}`)), src).toBe(true);
     }
   }
+});
+
+test("how it works states the figures of the run that made report.png, from its report.json", () => {
+  const text = decode(read("pixelslash/how-it-works.html"));
+  expect(text).toContain(`shot in Chromium at ${report.width}×${report.height}`);
+  expect(text).toContain(`It printed ${report.changedPixels} changed pixels`);
+  expect(text).toContain(`pixelslash: ${report.changedPixels} changed pixels`);
 });
 
 describe.each(DOCS)("$file, rendered from its fetched document", ({ file, doc }) => {

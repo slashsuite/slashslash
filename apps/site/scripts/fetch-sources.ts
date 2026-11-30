@@ -45,6 +45,8 @@ export const PIXELSLASH_FILES: readonly string[] = [
   "apps/site/public/report.png",
   // Imported, not served: hero.json describes the two hero images, so it comes from the same commit.
   "apps/site/src/content/hero.json",
+  // Imported, not served: report.json holds the figures of the run that made report.png.
+  "apps/site/src/content/report.json",
   "docs/capabilities/data.json",
   // Rendered as /pixelslash/security and /pixelslash/self-host.
   "SECURITY.md",

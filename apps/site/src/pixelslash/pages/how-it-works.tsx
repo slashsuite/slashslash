@@ -9,6 +9,7 @@ import {
   TextLink,
 } from "@slashsuite/ui-react";
 import type { ReactNode } from "react";
+import report from "@pixelslash-src/apps/site/src/content/report.json";
 import type { Claim } from "#/content/facts";
 import { psAsset, psHref } from "#/pixelslash/paths";
 import { Rich } from "#/shell/rich-text";
@@ -84,6 +85,10 @@ export const HOW_IT_WORKS: {
   },
 };
 
+/** The regions report.png outlines: the run's changes, not its noise or shifts. */
+const REPORT_CHANGES = report.regions.filter((region) => region.kind === "change").length;
+const REPORT_REGIONS = REPORT_CHANGES === 1 ? "one changed region" : `${REPORT_CHANGES} changed regions`;
+
 /** The four questions a visitor comes with; the figures are bench/results/2026-10-20.md. */
 function WhoFor(): ReactNode {
   return (
@@ -115,17 +120,16 @@ export function HowItWorksPage(): ReactNode {
           aspect="natural"
           width="full"
         />
-        {/* The numbers below come from apps/site/src/content/report.json in PixelSlash at the pinned commit (not fetched here); re-read them when the pin moves. */}
         <Text>
           A real run, not a mock-up: the repository's own fixtures/pages/live.html against
-          local.html, shot in Chromium at 1280×720. It printed 19033 changed pixels and one changed
-          region.
+          local.html, shot in Chromium at {report.width}×{report.height}. It printed {report.changedPixels} changed
+          pixels and {REPORT_REGIONS}.
         </Text>
         <CodeBlock language="bash" label="bash" copy>
           {[
             "bun run pixelslash -- --live http://localhost:4391/live.html \\",
             "  --local http://localhost:4391/local.html --out out",
-            "pixelslash: 19033 changed pixels",
+            `pixelslash: ${report.changedPixels} changed pixels`,
           ].join("\n")}
         </CodeBlock>
       </Section>

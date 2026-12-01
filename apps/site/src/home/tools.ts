@@ -20,10 +20,7 @@ export const TOOL_CARDS: readonly ToolCard[] = PIPELINE.stages
     const product = PRODUCTS.find((p) => p.name === name);
     const key = name.toLowerCase();
     const href = isSectionKey(key) ? SECTIONS[key].home : undefined;
-    return {
-      name,
-      mark: markFor(name),
-      stage: product?.stage ?? "planned",
-      ...(href === undefined ? {} : { href }),
-    };
+    const card: ToolCard = { name, mark: markFor(name), stage: product?.stage ?? "planned" };
+    if (href !== undefined) card.href = href;
+    return card;
   });

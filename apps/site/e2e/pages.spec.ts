@@ -21,15 +21,20 @@ const moreBelow = (page: Page): Promise<boolean> =>
   page.evaluate(() => window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 1);
 
 /**
- * Down one viewport at a time, so every lazy loader fires, then waits for the images to settle.
- * scrollBy, not mouse.wheel: it scrolls the same on a touch phone and a desktop.
+ * Down one viewport, and again until nothing is left below. scrollBy, not mouse.wheel: it scrolls the
+ * same on a touch phone and a desktop.
  */
+async function scrollDown(page: Page): Promise<void> {
+  if (!(await moreBelow(page))) return;
+  const before = await page.evaluate(() => window.scrollY);
+  await page.evaluate(() => window.scrollBy(0, window.innerHeight));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).not.toBe(before);
+  await scrollDown(page);
+}
+
+/** Down one viewport at a time, so every lazy loader fires, then waits for the images to settle. */
 async function scrollToBottom(page: Page): Promise<void> {
-  while (await moreBelow(page)) {
-    const before = await page.evaluate(() => window.scrollY);
-    await page.evaluate(() => window.scrollBy(0, window.innerHeight));
-    await expect.poll(() => page.evaluate(() => window.scrollY)).not.toBe(before);
-  }
+  await scrollDown(page);
   await expect
     .poll(() =>
       page.evaluate(() => [...document.images].filter((i) => i.getClientRects().length > 0).every((i) => i.complete)),

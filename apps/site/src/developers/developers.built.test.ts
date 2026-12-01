@@ -2,7 +2,7 @@ import { existsSync, globSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 import { PRODUCTS } from "#/content/products";
-import { CONTACT, DEVELOPERS_HEADLINE, DEVELOPERS_TITLE, SITE_NAME } from "#/content/site";
+import { CONTACT, DEVELOPERS_HEADLINE, SITE_NAME } from "#/content/site";
 import { STAGES } from "#/content/stages";
 import { DEVELOPER_QUESTIONS } from "#/developers/questions";
 import { SELF_HOST } from "#/developers/self-host";
@@ -51,7 +51,7 @@ describe("/developers", () => {
   });
 
   test("keeps its own title and links the brand back to the suite home", () => {
-    expect(text(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "")).toBe(`${DEVELOPERS_TITLE} | ${SITE_NAME}`);
+    expect(text(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "")).toBe(`${DEVELOPERS_HEADLINE} | ${SITE_NAME}`);
     expect(html).toMatch(/<a [^>]*href="\/"/);
   });
 

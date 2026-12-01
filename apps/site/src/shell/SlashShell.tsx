@@ -162,13 +162,15 @@ export function SlashShell({
     current.pages.length > 0 ? (
       <Tabs
         label={current.name}
-        items={current.pages.map((page) => ({
-          label: page.label,
-          href: page.href,
-          // A tab is current on its own page and, but for the section's home, on the pages under it (each docs page under Docs).
-          selected: page.href === path || (page.href !== current.home && path.startsWith(`${page.href}/`)),
-          ...("external" in page ? { external: true } : {}),
-        }))}
+        items={current.pages.map((page) => {
+          const tab = {
+            label: page.label,
+            href: page.href,
+            // A tab is current on its own page and, but for the section's home, on the pages under it (each docs page under Docs).
+            selected: page.href === path || (page.href !== current.home && path.startsWith(`${page.href}/`)),
+          };
+          return "external" in page ? Object.assign(tab, { external: true }) : tab;
+        })}
       />
     ) : undefined;
   const toggle = <ColourSchemeToggle schemes={{ light, dark }} size="sm" data-scheme-toggle="" />;

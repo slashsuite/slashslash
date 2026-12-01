@@ -250,9 +250,7 @@ describe("the home from the pipeline on", () => {
   test("with no JavaScript every drawing is finished: nothing is held in a start frame", () => {
     // The start frame is only ever drawn under `.motion`, which only the head script sets, so a page
     // with no script shows every drawing's base style: the finished drawing.
-    // The flags grid on /developers has no start frame: it only replays while lit, from its finished style.
-    const still = new Set(["illustrations/combinations.css"]);
-    const files = globSync("illustrations/*.css", { cwd: SRC }).filter((file) => !still.has(file));
+    const files = globSync("illustrations/*.css", { cwd: SRC });
     expect(files).toContain("illustrations/hero.css");
     for (const file of files) {
       const css = readFileSync(resolve(SRC, file), "utf8");

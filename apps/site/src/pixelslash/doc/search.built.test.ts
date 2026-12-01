@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 import { LISTED_PAGES, SELF_HOST_HREF } from "#/pixelslash/doc/docs-map";
 import { DOCS } from "#/pixelslash/doc/resolve-links";
-import type { SearchEntry } from "#/pixelslash/doc/search";
+import { isSearchEntries, type SearchEntry } from "#/pixelslash/doc/search";
 
 /*
  * The docs search as the build writes it, read from dist (`bunx moon run site:test` builds first): the
@@ -18,7 +18,13 @@ function read(file: string): string {
   return readFileSync(path, "utf8");
 }
 
-const INDEX: SearchEntry[] = JSON.parse(read("pixelslash/search-index.json"));
+function index(): SearchEntry[] {
+  const parsed: unknown = JSON.parse(read("pixelslash/search-index.json"));
+  if (!isSearchEntries(parsed)) throw new Error("pixelslash/search-index.json is not a list of search entries");
+  return parsed;
+}
+
+const INDEX = index();
 
 /** The built file a page address is served from: `/pixelslash/docs/upload` is pixelslash/docs/upload.html. */
 const fileOf = (url: string): string => `${url.split("#")[0]?.slice(1)}.html`;

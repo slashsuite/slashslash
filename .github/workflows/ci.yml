@@ -29,7 +29,10 @@ jobs:
         with:
           bun-version-file: .bun-version
       - run: bun install --frozen-lockfile
+      - run: bun run audit
       - run: bunx moon run --concurrency 3 :lint :typecheck :build :test
+      # Unused files, exports and dependencies across the workspace, which no moon task covers.
+      - run: bunx knip
       # The page loop in a real browser: every page on a Chromium desktop and a Chromium phone.
       - run: bunx playwright install --with-deps chromium
         working-directory: apps/site

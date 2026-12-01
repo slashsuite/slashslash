@@ -1,0 +1,31 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        "scripts/*.ts",
+        "self-host/*.ts",
+        "self-host/proxmox/*.test.ts",
+        "self-host/rootfs/usr/local/lib/slashslash/*.ts",
+        "design/logos/src/*.ts"
+      ],
+      "project": [
+        "scripts/**/*.ts",
+        "self-host/**/*.ts",
+        "design/**/*.ts"
+      ]
+    },
+    "apps/site": {
+      "entry": [
+        "scripts/*.ts",
+        "pixelslash.config.ts"
+      ],
+      "project": [
+        "**/*.{ts,tsx,astro,mjs,css}"
+      ]
+    }
+  },
+  "ignoreDependencies": [
+    "oxlint"
+  ]
+}

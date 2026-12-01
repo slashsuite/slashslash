@@ -23,15 +23,11 @@ describe("how-it-works storybook data", () => {
   });
 
   test("keeps long dashes, banned names, and developer jargon out of every scene", () => {
-    const texts = [
-      STORYBOOK_LABEL,
-      ...STORYBOOK_SCENES.flatMap((scene) => [
-        scene.title,
-        captionText(scene.caption),
-        scene.altSummary,
-        ...scene.products,
-      ]),
-    ];
+    const texts = [STORYBOOK_LABEL].concat(
+      STORYBOOK_SCENES.flatMap((scene) =>
+        [scene.title, captionText(scene.caption), scene.altSummary].concat(scene.products),
+      ),
+    );
     for (const value of texts) {
       expect(value).not.toMatch(LONG_DASHES);
       expect(value).not.toMatch(/tesla|whatsapp/i);

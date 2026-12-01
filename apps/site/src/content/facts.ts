@@ -21,10 +21,10 @@ export type { FactsProduct };
 export type FactId = `${FactsProduct}/${string}`;
 
 /** The id of a product's What it is paragraph, which has no id of its own in the file. */
-export const WHAT_IT_IS = "what-it-is";
+const WHAT_IT_IS = "what-it-is";
 
 /** A tool that has no repository yet, so no facts file: every claim about it must read as planned. */
-export type UnbuiltTool = "BundleSlash";
+type UnbuiltTool = "BundleSlash";
 
 /**
  * A product claim: anything that says what a product does, will do, where it runs, its licence or its

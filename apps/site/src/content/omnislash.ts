@@ -149,12 +149,6 @@ export const TRY_IT: { lead: Claim; steps: readonly TryStep[]; after: Claim } = 
   },
 };
 
-/** The licence, in the copy's words. */
-export const LICENCE: Claim = {
-  text: "OmniSlash is source available under the Elastic License 2.0.",
-  facts: ["omnislash/licence"],
-};
-
 export const LINKS: readonly { label: string; href: string }[] = [
   { label: "Repository on GitHub", href: OMNISLASH_REPO_URL },
 ];

@@ -91,9 +91,9 @@ function pinnedSha(): string {
 
 /** Each product's facts pin from facts.sha.json, in FACTS_PRODUCTS' order, every one a full commit SHA. */
 function factsPins(): readonly (readonly [FactsProduct, string])[] {
-  const pins: Record<string, unknown> = JSON.parse(readFileSync(resolve(SITE, "facts.sha.json"), "utf8"));
+  const pins: unknown = JSON.parse(readFileSync(resolve(SITE, "facts.sha.json"), "utf8"));
   return FACTS_PRODUCTS.map((product): [FactsProduct, string] => {
-    const sha = pins[product];
+    const sha: unknown = typeof pins === "object" && pins !== null ? Reflect.get(pins, product) : undefined;
     if (typeof sha !== "string" || !/^[0-9a-f]{40}$/.test(sha)) {
       throw new Error(`facts.sha.json: ${product} is not a full commit SHA: "${String(sha)}"`);
     }

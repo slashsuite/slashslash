@@ -31,7 +31,7 @@ function plain(token: MarkedToken & { type: "heading" }): string {
   return token.text.replace(/[`*]/g, "").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1");
 }
 
-export function entriesOf(doc: Doc, base: string, pageTitle: string): SearchEntry[] {
+function entriesOf(doc: Doc, base: string, pageTitle: string): SearchEntry[] {
   const out: SearchEntry[] = [];
   let current: { url: string; heading: string; parts: string[] } = { url: base, heading: pageTitle, parts: [] };
   const close = (): void => {

@@ -21,9 +21,12 @@ for (const path of ["/", "/pixelslash"]) {
     await expect(licence).not.toHaveCount(0);
     await expect(licence.last()).toHaveText(/the licences do not grant them/);
     await expect(links).not.toHaveCount(0);
-    for (const paragraph of [lead, ...(await licence.all()), ...(await links.all())]) {
-      // oxlint-disable-next-line playwright/no-restricted-matchers -- one size across the footer is the behaviour asked for here; the rest of its look stays the visual check's
-      await expect(paragraph).toHaveCSS("font-size", FOOTER_SIZE);
-    }
+    const paragraphs = [lead, ...(await licence.all()), ...(await links.all())];
+    await Promise.all(
+      paragraphs.map((paragraph) =>
+        // oxlint-disable-next-line playwright/no-restricted-matchers -- one size across the footer is the behaviour asked for here; the rest of its look stays the visual check's
+        expect(paragraph).toHaveCSS("font-size", FOOTER_SIZE),
+      ),
+    );
   });
 }

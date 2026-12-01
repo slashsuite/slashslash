@@ -54,12 +54,16 @@ function check(ok: boolean, what: string, detail = ""): void {
   console.log(`ok: ${what}`);
 }
 
+/** Asks `done` every `ms` until it says yes or `until` (a Date.now() time) passes; whether it said yes. */
+async function pollUntil(done: () => boolean | Promise<boolean>, until: number, ms: number): Promise<boolean> {
+  if (Date.now() >= until) return false;
+  if (await done()) return true;
+  await Bun.sleep(ms);
+  return pollUntil(done, until, ms);
+}
+
 async function waitFor(what: string, test: () => boolean | Promise<boolean>, seconds: number, name = NAME): Promise<void> {
-  const until = Date.now() + seconds * 1000;
-  while (Date.now() < until) {
-    if (await test()) return;
-    await Bun.sleep(1000);
-  }
+  if (await pollUntil(test, Date.now() + seconds * 1000, 1000)) return;
   throw new Error(`FAILED: ${what} within ${seconds} s\n${docker(["logs", "--tail", "40", name], true)}`);
 }
 
@@ -197,7 +201,7 @@ async function readOnlyDataStops(): Promise<void> {
   try {
     docker(["run", "-d", "--name", name, ...LIMITS, ...DUMMY_GITHUB, "-v", `${dir}:/data`, IMAGE]);
     const until = Date.now() + 60_000;
-    while (docker(["inspect", "-f", "{{.State.Running}}", name]) === "true" && Date.now() < until) await Bun.sleep(500);
+    await pollUntil(() => docker(["inspect", "-f", "{{.State.Running}}", name]) !== "true", until, 500);
     const state = docker(["inspect", "-f", "{{.State.Running}} {{.State.ExitCode}}", name]);
     const logs = docker(["logs", name]);
     console.log(`  the container said:\n${logs.replace(/^/gm, "  | ")}`);
@@ -226,8 +230,7 @@ async function readOnlyRootRuns(): Promise<void> {
     docker(["run", "-d", "--name", name, ...LIMITS, "--read-only", ...empty, ...kubernetes, ...DUMMY_GITHUB, "-v", `${name}:/data`, IMAGE]);
     const status = () => docker(["inspect", "-f", "{{.State.Health.Status}}", name], true);
     const until = Date.now() + 180_000;
-    while (status() !== "healthy" && docker(["inspect", "-f", "{{.State.Running}}", name]) === "true" && Date.now() < until)
-      await Bun.sleep(1000);
+    await pollUntil(() => status() === "healthy" || docker(["inspect", "-f", "{{.State.Running}}", name]) !== "true", until, 1000);
     check(status() === "healthy", "healthy on a fresh volume with a read-only root filesystem", docker(["logs", "--tail", "40", name], true));
   } finally {
     docker(["rm", "-f", name], true);

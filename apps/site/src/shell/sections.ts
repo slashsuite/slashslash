@@ -6,7 +6,7 @@
 import { FLAKESLASH_REPO_URL } from "#/content/flakeslash";
 import { SITE_NAME } from "#/content/site";
 
-export type SubPage = {
+type SubPage = {
   label: string;
   href: string;
   /** A page on another site (the tool's docs), opened in a new tab. */

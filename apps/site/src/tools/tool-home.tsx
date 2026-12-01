@@ -16,6 +16,7 @@ import {
 import { Fragment, type ReactNode } from "react";
 import type { Claim } from "#/content/facts";
 import { STAGES, STAGE_TONE } from "#/content/stages";
+import { withKeys } from "#/shell/keys";
 import { LicenceLine } from "#/shell/licence-line";
 import { SECTIONS } from "#/shell/sections";
 import { CentredHero, CentredRow } from "#/stand-ins/centred-hero";
@@ -57,9 +58,9 @@ function StageLine({ tool }: { tool: Tool }): ReactNode {
 
 /** A text with the words its copy marks in backticks set as code, and the backticks dropped. */
 function Words({ text }: { text: string }): ReactNode {
-  return text.split("`").map((run, index) =>
-    // The runs of one text never move, so their place is their key.
-    index % 2 === 1 ? <Code key={index}>{run}</Code> : <Fragment key={index}>{run}</Fragment>,
+  return withKeys(text.split("`"), (run) => run).map(([key, run], index) =>
+    // The odd runs are between backticks.
+    index % 2 === 1 ? <Code key={key}>{run}</Code> : <Fragment key={key}>{run}</Fragment>,
   );
 }
 

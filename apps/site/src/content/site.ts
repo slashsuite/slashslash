@@ -13,9 +13,6 @@ export const DEVELOPERS_HEADLINE = "Run the Slash suite on your own machine";
 export const DEVELOPERS_DESCRIPTION =
   "Install commands, self-hosting with Docker, Proxmox or Helm, licences and release stages for every Slash product.";
 
-/** The title of the /developers page, in the tab and in link previews. */
-export const DEVELOPERS_TITLE = DEVELOPERS_HEADLINE;
-
 /** The site's own address with no trailing slash, for the share image's absolute URL. */
 export const SITE_URL = "https://slashslash.build";
 
@@ -31,14 +28,11 @@ export const CONTACT = {
 } as const;
 
 export const SELF_HOST_REPO_URL = "https://github.com/slashsuite/slashslash/tree/main/self-host";
-export const PIXELSLASH_REPO_URL = "https://github.com/slashsuite/pixelslash";
 export const PIXELSLASH_SITE_URL = "https://pixelslash.dev";
-export const PIXELSLASH_NPM_URL = "https://www.npmjs.com/package/@slashsuite/pixelslash";
 export const PIXELSLASH_COMMAND =
   "npx @slashsuite/pixelslash --live-png main.png --local-png branch.png --out out";
 export const FLAKESLASH_REPO_URL = "https://github.com/slashsuite/flakeslash";
 export const FLAKESLASH_DASHBOARD_URL = "https://flakeslash.slashslash.build";
-export const UISLASH_REPO_URL = "https://github.com/slashsuite/uislash";
 
 /**
  * The ToggleSlash repository, public under the Elastic License 2.0. /developers links it, and /toggleslash builds its

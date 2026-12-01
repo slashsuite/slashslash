@@ -18,6 +18,22 @@ export type SearchEntry = {
 
 export type SearchHit = { entry: SearchEntry; score: number; snippet: string };
 
+/** Whether a parsed index file is a list of entries, each with its address and text. */
+export function isSearchEntries(value: unknown): value is SearchEntry[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (item: unknown) =>
+        typeof item === "object" &&
+        item !== null &&
+        "url" in item &&
+        typeof item.url === "string" &&
+        "text" in item &&
+        typeof item.text === "string",
+    )
+  );
+}
+
 const fold = (text: string): string => text.toLowerCase().replace(/\s+/g, " ");
 
 /** About 140 characters of the text around `at`, cut at word edges. */

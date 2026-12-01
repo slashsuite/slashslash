@@ -273,14 +273,6 @@ export const STANDS: {
   },
 };
 
-export const DEVELOPERS: { title: string; next: Claim } = {
-  title: "Built for working with agents",
-  next: {
-    text: "Next, point your agent at it and let it fix its own change first.",
-    facts: ["pixelslash/mcp-server"],
-  },
-};
-
 export const VIEW_QUESTIONS = [
   "When you run several coding agents at once, which step breaks first?",
   "Which Slash product would you try first on your own machine?",

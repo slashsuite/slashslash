@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useRef } from "react";
 
 /** The attribute an eager island carries in the HTML until it has hydrated. */
-export const PENDING = "data-island-pending";
+const PENDING = "data-island-pending";
 
 /**
  * Wraps an eager island (`client:load`, `client:idle`) so the page can tell when it has hydrated: the

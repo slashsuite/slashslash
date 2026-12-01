@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PALETTE as P } from "#/how-it-works/storybook-data";
+import { PALETTE as P, SCENE_LABELS } from "#/how-it-works/storybook-data";
 import { GroundLine, INK_STROKE, OwnerFigure, StoryToken } from "#/how-it-works/storybook-parts";
 
 function Starburst({ cx, cy, r, className }: { cx: number; cy: number; r: number; className?: string }): ReactNode {
@@ -26,7 +26,7 @@ function Starburst({ cx, cy, r, className }: { cx: number; cy: number; r: number
 function OwnerSpark(): ReactNode {
   return (
     <g transform="translate(52 175)">
-      <OwnerFigure label="Owner" />
+      <OwnerFigure label={SCENE_LABELS.explore.owner} />
       <g className="sb-muse-spark-bulb">
         <circle cx={90} cy={46} r={21} fill={P.goldSoft} stroke={P.terracotta} strokeWidth={2.2} />
         <path
@@ -98,7 +98,7 @@ function MuseDeskCharacter(): ReactNode {
       </g>
       <circle cx={96} cy={156} r={10} fill={P.terracotta} />
       <text x={148} y={303} textAnchor="middle" fontSize={16} fontWeight={700} fill={P.inkSoft}>
-        Muse
+        {SCENE_LABELS.explore.muse}
       </text>
     </g>
   );
@@ -111,17 +111,17 @@ function CompleteCard(): ReactNode {
       <g className="sb-muse-ask">
         <rect x={0} y={0} width={190} height={112} rx={12} fill={P.white} {...INK_STROKE} />
         <text x={95} y={38} textAnchor="middle" fontSize={20} fontWeight={800} fill={P.ink}>
-          Complete?
+          {SCENE_LABELS.explore.complete}
         </text>
         <rect x={18} y={58} width={70} height={36} rx={18} fill={P.paperShade} stroke={P.inkSoft} strokeWidth={2} />
         <text x={53} y={82} textAnchor="middle" fontSize={16} fontWeight={700} fill={P.inkSoft}>
-          No
+          {SCENE_LABELS.explore.no}
         </text>
       </g>
       <g className="sb-muse-yes">
         <rect x={102} y={58} width={70} height={36} rx={18} fill={P.sage} {...INK_STROKE} />
         <text x={137} y={82} textAnchor="middle" fontSize={16} fontWeight={800} fill={P.white}>
-          Yes
+          {SCENE_LABELS.explore.yes}
         </text>
       </g>
       <g className="sb-muse-ticket">
@@ -129,7 +129,7 @@ function CompleteCard(): ReactNode {
           <StoryToken />
         </g>
         <text x={95} y={216} textAnchor="middle" fontSize={15} fontWeight={700} fill={P.inkSoft}>
-          Ticket
+          {SCENE_LABELS.explore.ticket}
         </text>
       </g>
     </g>
@@ -201,7 +201,7 @@ function ArchitectFigure(): ReactNode {
       </g>
       <circle cx={233} cy={116} r={9.5} fill={P.periwinkle} />
       <text x={204} y={335} textAnchor="middle" fontSize={16} fontWeight={700} fill={P.inkSoft}>
-        Architect
+        {SCENE_LABELS.shape.architect}
       </text>
     </g>
   );
@@ -214,10 +214,10 @@ function DrilledTicketCard(): ReactNode {
         <rect x={0} y={0} width={226} height={228} rx={12} fill={P.white} {...INK_STROKE} />
         <rect x={14} y={14} width={198} height={32} rx={7} fill={P.terracotta} />
         <text x={26} y={36} fontSize={16} fontWeight={800} fill={P.white}>
-          Ticket
+          {SCENE_LABELS.shape.ticket}
         </text>
         <text x={18} y={70} fontSize={15} fontWeight={700} fill={P.inkSoft}>
-          Details
+          {SCENE_LABELS.shape.details}
         </text>
         <line className="sb-arch-line-1" pathLength={1} x1={18} y1={86} x2={200} y2={86} stroke={P.ink} strokeWidth={3.2} strokeLinecap="round" />
         <line
@@ -232,7 +232,7 @@ function DrilledTicketCard(): ReactNode {
           strokeLinecap="round"
         />
         <text x={18} y={136} fontSize={15} fontWeight={700} fill={P.inkSoft}>
-          Done means
+          {SCENE_LABELS.shape.doneMeans}
         </text>
         <g className="sb-arch-check-row-1">
           <rect x={18} y={148} width={14} height={14} rx={3} fill={P.paperShade} stroke={P.ink} strokeWidth={2} />

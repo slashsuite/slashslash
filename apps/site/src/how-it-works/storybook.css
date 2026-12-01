@@ -21,6 +21,7 @@
 
 .sb-figure {
   margin: 0;
+  container-type: inline-size;
 }
 
 .sb-header {
@@ -142,6 +143,37 @@
   gap: 0.65rem;
   padding: 1rem 1.125rem;
   border-bottom: 1px solid var(--hc-line);
+}
+
+/*
+ * The drawing is 800 units wide. Narrower than that, its words would render under 14px, so the stage
+ * hides them and the list under the drawing shows the same words at text-sm.
+ */
+.sb-label-list {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sb-label-chip {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--hc-line);
+  border-radius: 0.375rem;
+  color: var(--hc-ink);
+  line-height: 1.25;
+}
+
+@container (max-width: 799px) {
+  .sb-stage text {
+    display: none;
+  }
+
+  .sb-label-list {
+    display: flex;
+  }
 }
 
 .sb-caption-head {

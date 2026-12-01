@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PALETTE as P } from "#/how-it-works/storybook-data";
+import { PALETTE as P, SCENE_LABELS } from "#/how-it-works/storybook-data";
 import { BuiltPackage, GroundLine, INK_STROKE } from "#/how-it-works/storybook-parts";
 
 /* ==========================================================================
@@ -34,7 +34,7 @@ function BuilderHandoff(): ReactNode {
         </g>
       </g>
       <text x={136} y={392} textAnchor="middle" fontSize={15} fontWeight={700} fill={P.inkSoft}>
-        Fixes before handoff
+        {SCENE_LABELS.checks.fixesBeforeHandoff}
       </text>
     </g>
   );
@@ -49,7 +49,7 @@ function PixelSlashWindow(): ReactNode {
       <circle cx={34} cy={19} r={4.5} fill={P.gold} />
       <circle cx={50} cy={19} r={4.5} fill={P.sage} />
       <text x={68} y={24} fontSize={15} fontWeight={800} fill={P.ink}>
-        PixelSlash review
+        {SCENE_LABELS.checks.pixelSlash}
       </text>
       <rect x={16} y={52} width={248} height={144} rx={8} fill={P.paper} stroke={P.taupe} strokeWidth={2} />
       <rect x={30} y={68} width={96} height={14} rx={4} fill={P.ink} />
@@ -84,24 +84,24 @@ function PixelSlashWindow(): ReactNode {
           <rect x={0} y={0} width={116} height={36} rx={18} fill={P.sageSoft} stroke={P.sage} strokeWidth={2.2} />
           <path d="M14 18 L19 23 L29 12" fill="none" stroke={P.sage} strokeWidth={2.8} strokeLinecap="round" />
           <text x={36} y={23} fontSize={15} fontWeight={800} fill={P.ink}>
-            Approved
+            {SCENE_LABELS.checks.approved}
           </text>
         </g>
       </g>
       <g transform="translate(58 212)">
         <rect x={0} y={0} width={28} height={28} rx={6} fill={P.white} {...INK_STROKE} />
         <text x={14} y={20} textAnchor="middle" fontSize={16} fontWeight={800} fill={P.ink}>
-          a
+          {SCENE_LABELS.checks.acceptKey}
         </text>
         <text x={36} y={20} fontSize={14} fontWeight={700} fill={P.inkSoft}>
-          accept
+          {SCENE_LABELS.checks.accept}
         </text>
         <rect x={98} y={0} width={28} height={28} rx={6} fill={P.white} {...INK_STROKE} />
         <text x={112} y={20} textAnchor="middle" fontSize={16} fontWeight={800} fill={P.ink}>
-          r
+          {SCENE_LABELS.checks.rejectKey}
         </text>
         <text x={134} y={20} fontSize={14} fontWeight={700} fill={P.inkSoft}>
-          reject
+          {SCENE_LABELS.checks.reject}
         </text>
       </g>
     </g>
@@ -114,20 +114,20 @@ function SideCheckCards(): ReactNode {
       <g className="sb-chk5-uislash">
         <rect x={0} y={0} width={202} height={120} rx={12} fill={P.white} {...INK_STROKE} />
         <text x={16} y={30} fontSize={16} fontWeight={800} fill={P.ink}>
-          UISlash check
+          {SCENE_LABELS.checks.uiSlash}
         </text>
         <rect x={16} y={44} width={46} height={26} rx={5} fill={P.periwinkleSoft} stroke={P.periwinkle} strokeWidth={2} />
         <rect x={70} y={44} width={58} height={26} rx={5} fill={P.terracottaSoft} stroke={P.terracotta} strokeWidth={2} />
         <rect x={136} y={44} width={50} height={26} rx={5} fill={P.sageSoft} stroke={P.sage} strokeWidth={2} />
         <text x={16} y={100} fontSize={14} fontWeight={700} fill={P.sage}>
-          No custom styling
+          {SCENE_LABELS.checks.noCustomStyling}
         </text>
       </g>
       <g transform="translate(0 138)">
         <g className="sb-chk5-flakeslash">
           <rect x={0} y={0} width={202} height={120} rx={12} fill={P.white} {...INK_STROKE} />
           <text x={16} y={30} fontSize={16} fontWeight={800} fill={P.ink}>
-            FlakeSlash
+            {SCENE_LABELS.checks.flakeSlash}
           </text>
           <g transform="translate(18 48)">
             <circle cx={14} cy={14} r={8} fill={P.sage} />
@@ -138,7 +138,7 @@ function SideCheckCards(): ReactNode {
             <rect className="sb-chk5-scanbar" x={4} y={2} width={20} height={24} rx={4} fill={P.periwinkle} fillOpacity={0.35} />
           </g>
           <text x={16} y={100} fontSize={14} fontWeight={700} fill={P.terracotta}>
-            Flaky test named
+            {SCENE_LABELS.checks.flakyTest}
           </text>
         </g>
       </g>
@@ -177,7 +177,7 @@ function BuilderFixRecipient(): ReactNode {
         </g>
         <path d="M44 93 Q49 97 54 93" fill="none" stroke={P.ink} strokeWidth={2} strokeLinecap="round" />
         <text x={46} y={214} textAnchor="middle" fontSize={16} fontWeight={700} fill={P.inkSoft}>
-          Builder
+          {SCENE_LABELS.review.builder}
         </text>
       </g>
     </g>
@@ -194,7 +194,7 @@ function SecondReviewer(): ReactNode {
         <line x1={33} y1={154} x2={52} y2={174} stroke={P.periwinkle} strokeWidth={5} strokeLinecap="round" />
         <path d="M-2 138 Q-36 132 -70 144" fill="none" stroke={P.periwinkle} strokeWidth={2.2} strokeDasharray="5 5" />
         <text x={90} y={290} textAnchor="middle" fontSize={15} fontWeight={700} fill={P.inkSoft}>
-          Second reviewer
+          {SCENE_LABELS.review.secondReviewer}
         </text>
       </g>
     </g>
@@ -245,7 +245,7 @@ function SkepticalReviewerFigure(): ReactNode {
         <path d="M-88 134 Q-80 124 -68 128" fill="none" stroke={P.white} strokeWidth={2.5} strokeLinecap="round" />
       </g>
       <text x={112} y={316} textAnchor="middle" fontSize={16} fontWeight={700} fill={P.inkSoft}>
-        Reviewer
+        {SCENE_LABELS.review.reviewer}
       </text>
     </g>
   );
@@ -266,10 +266,10 @@ export function SceneReviewer(): ReactNode {
         <g className="sb-rev-flag-note">
           <rect x={0} y={0} width={224} height={50} rx={12} fill={P.terracottaSoft} stroke={P.terracotta} strokeWidth={2.2} />
           <text x={16} y={22} fontSize={15} fontWeight={800} fill={P.ink}>
-            Finding
+            {SCENE_LABELS.review.finding}
           </text>
           <text x={16} y={40} fontSize={14} fontWeight={700} fill={P.inkSoft}>
-            Builder fixes or answers
+            {SCENE_LABELS.review.fixesOrAnswers}
           </text>
         </g>
       </g>
@@ -278,7 +278,7 @@ export function SceneReviewer(): ReactNode {
           <rect x={0} y={0} width={190} height={40} rx={20} fill={P.sageSoft} stroke={P.sage} strokeWidth={2.2} />
           <path d="M18 20 L23 25 L33 14" fill="none" stroke={P.sage} strokeWidth={2.8} strokeLinecap="round" />
           <text x={44} y={26} fontSize={16} fontWeight={800} fill={P.ink}>
-            No finding open
+            {SCENE_LABELS.review.noFindingOpen}
           </text>
         </g>
       </g>

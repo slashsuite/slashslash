@@ -13,6 +13,7 @@ import {
   STORYBOOK_PRODUCTS,
   STORYBOOK_SCENES,
   productHref,
+  sceneLabelList,
   type StorybookScene,
   type StorybookSceneId,
 } from "#/how-it-works/storybook-data";
@@ -87,6 +88,15 @@ const captionText = (scene: StorybookScene): string =>
 function StorybookCaption({ scene }: { scene: StorybookScene }): ReactNode {
   return (
     <figcaption className="sb-caption-bar">
+      {/* Below the wide layout the drawing's own words would be too small to read, so the stage hides
+          them and this list shows them under the drawing instead. */}
+      <ul className="sb-label-list text-sm" aria-label="Words in the drawing" data-storybook-labels="">
+        {sceneLabelList(scene).map((label) => (
+          <li key={label} className="sb-label-chip">
+            {label}
+          </li>
+        ))}
+      </ul>
       <div className="sb-caption-head">
         <h2 className="sb-scene-title">{scene.title}</h2>
         {scene.products.length === 0 ? null : (

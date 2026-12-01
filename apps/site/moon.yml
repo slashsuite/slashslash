@@ -53,10 +53,13 @@ tasks:
     deps:
       - "~:fetch-sources"
   test:
-    # The tests read the built pages in dist/.
+    # The tests read the built pages in dist/, and the /how-it-works copy test reads the approved copy file.
     command: "bun run vitest run"
     deps:
       - "~:build"
+    inputs:
+      - "**/*"
+      - "/docs/copy/how-it-works.md"
   e2e:
     # The page loop in a real browser, on the production build: Chromium desktop and a Chromium phone.
     # The smoke project runs only against the deployed host, from deploy.yml.

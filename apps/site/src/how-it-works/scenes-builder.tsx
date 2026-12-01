@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PALETTE as P } from "#/how-it-works/storybook-data";
+import { PALETTE as P, SCENE_LABELS } from "#/how-it-works/storybook-data";
 import { BuiltPackage, GroundLine, INK_STROKE, StoryToken } from "#/how-it-works/storybook-parts";
 
 /* ==========================================================================
@@ -21,7 +21,7 @@ function OtherBuildsAndPause(): ReactNode {
               <StoryToken />
             </g>
             <text x={50} y={132} textAnchor="middle" fontSize={14} fontWeight={700} fill={P.inkSoft}>
-              Other ticket
+              {SCENE_LABELS.build.otherTicket}
             </text>
           </g>
         </g>
@@ -34,7 +34,7 @@ function OtherBuildsAndPause(): ReactNode {
             <rect x={8} y={6} width={14} height={18} rx={2} fill={P.terracottaSoft} stroke={P.terracotta} strokeWidth={1.8} />
           </g>
           <text x={46} y={27} fontSize={16} fontWeight={800} fill={P.ink}>
-            Files compared
+            {SCENE_LABELS.build.filesCompared}
           </text>
         </g>
       </g>
@@ -49,7 +49,7 @@ function OtherBuildsAndPause(): ReactNode {
             strokeDasharray="4 3"
           />
           <text x={34} y={172} textAnchor="middle" fontSize={15} fontWeight={700} fill={P.inkSoft}>
-            Other builder
+            {SCENE_LABELS.build.otherBuilder}
           </text>
         </g>
       </g>
@@ -57,7 +57,7 @@ function OtherBuildsAndPause(): ReactNode {
         <g className="sb-bld-paused">
           <rect x={0} y={0} width={204} height={34} rx={17} fill={P.goldSoft} stroke={P.gold} strokeWidth={2.2} />
           <text x={102} y={23} textAnchor="middle" fontSize={15} fontWeight={800} fill={P.ink}>
-            Paused: lower priority
+            {SCENE_LABELS.build.paused}
           </text>
         </g>
       </g>
@@ -141,7 +141,7 @@ function BuilderWorkspace(): ReactNode {
       </g>
       <circle cx={86} cy={130} r={7.5} fill={P.white} />
       <text x={206} y={336} textAnchor="middle" fontSize={16} fontWeight={700} fill={P.ink}>
-        Own copy of the code
+        {SCENE_LABELS.build.ownCopy}
       </text>
     </g>
   );
@@ -152,10 +152,10 @@ function TaskSlashQueueCard(): ReactNode {
     <g transform="translate(570 86)">
       <rect x={0} y={0} width={190} height={224} rx={12} fill={P.white} {...INK_STROKE} />
       <text x={16} y={30} fontSize={16} fontWeight={800} fill={P.ink}>
-        TaskSlash
+        {SCENE_LABELS.build.taskSlash}
       </text>
       <text x={16} y={52} fontSize={14} fontWeight={700} fill={P.inkSoft}>
-        Machine capacity
+        {SCENE_LABELS.build.capacity}
       </text>
       <rect x={16} y={62} width={158} height={13} rx={6.5} fill={P.paperShade} stroke={P.ink} strokeWidth={1.8} />
       <rect className="sb-bld-capacity" x={18} y={64} width={124} height={9} rx={4.5} fill={P.periwinkle} />
@@ -163,7 +163,7 @@ function TaskSlashQueueCard(): ReactNode {
         <g className="sb-bld-step-1">
           <rect x={0} y={0} width={158} height={34} rx={8} fill={P.sageSoft} stroke={P.sage} strokeWidth={1.8} />
           <text x={12} y={23} fontSize={15} fontWeight={700} fill={P.ink}>
-            Build: running
+            {SCENE_LABELS.build.buildRunning}
           </text>
           <path d="M132 17 L137 22 L147 11" fill="none" stroke={P.sage} strokeWidth={2.8} strokeLinecap="round" />
         </g>
@@ -172,7 +172,7 @@ function TaskSlashQueueCard(): ReactNode {
         <g className="sb-bld-step-2">
           <rect x={0} y={0} width={158} height={34} rx={8} fill={P.paperShade} stroke={P.inkSoft} strokeWidth={1.8} />
           <text x={12} y={23} fontSize={15} fontWeight={700} fill={P.ink}>
-            Test: queued
+            {SCENE_LABELS.build.testQueued}
           </text>
           <circle cx={140} cy={17} r={7} fill="none" stroke={P.inkSoft} strokeWidth={2} />
           <path d="M140 13 L140 17 L143 19" fill="none" stroke={P.inkSoft} strokeWidth={2} strokeLinecap="round" />
@@ -182,7 +182,7 @@ function TaskSlashQueueCard(): ReactNode {
         <g className="sb-bld-step-3">
           <rect x={0} y={0} width={158} height={34} rx={8} fill={P.paperShade} stroke={P.inkSoft} strokeWidth={1.8} />
           <text x={12} y={23} fontSize={15} fontWeight={700} fill={P.ink}>
-            Build: queued
+            {SCENE_LABELS.build.buildQueued}
           </text>
           <circle cx={140} cy={17} r={7} fill="none" stroke={P.inkSoft} strokeWidth={2} />
           <path d="M140 13 L140 17 L143 19" fill="none" stroke={P.inkSoft} strokeWidth={2} strokeLinecap="round" />

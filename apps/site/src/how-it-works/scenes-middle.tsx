@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PALETTE as P } from "#/how-it-works/storybook-data";
+import { PALETTE as P, SCENE_LABELS } from "#/how-it-works/storybook-data";
 import { GroundLine, INK_STROKE } from "#/how-it-works/storybook-parts";
 
 /* ==========================================================================
@@ -55,7 +55,7 @@ function ReviewerDeskAndTicket(): ReactNode {
           <g className="sb-chk-go-seal">
             <circle cx={0} cy={0} r={24} fill={P.terracottaSoft} stroke={P.terracotta} strokeWidth={3} />
             <text x={0} y={8} textAnchor="middle" fontSize={24} fontWeight={800} fill={P.terracotta}>
-              ?
+              {SCENE_LABELS["cold-read"].question}
             </text>
           </g>
         </g>
@@ -95,16 +95,16 @@ function ColdReaderFigure(): ReactNode {
         <rect x={-58} y={172} width={32} height={8} rx={3} fill={P.terracotta} {...INK_STROKE} />
       </g>
       <text x={92} y={337} textAnchor="middle" fontSize={16} fontWeight={700} fill={P.inkSoft}>
-        Reviewer
+        {SCENE_LABELS["cold-read"].reviewer}
       </text>
     </g>
   );
 }
 
 const COLD_READ_PATHS = [
-  { label: "Back to the Architect", fill: P.periwinkleSoft, stroke: P.periwinkle },
-  { label: "Only you can answer", fill: P.goldSoft, stroke: P.gold },
-  { label: "Small trial, then the ticket", fill: P.sageSoft, stroke: P.sage },
+  { label: SCENE_LABELS["cold-read"].backToArchitect, fill: P.periwinkleSoft, stroke: P.periwinkle },
+  { label: SCENE_LABELS["cold-read"].onlyYou, fill: P.goldSoft, stroke: P.gold },
+  { label: SCENE_LABELS["cold-read"].smallTrial, fill: P.sageSoft, stroke: P.sage },
 ] as const;
 
 /** Where an open question in the brief goes: back to the Architect, to you, or to a small trial. */

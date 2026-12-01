@@ -104,18 +104,18 @@ const INBOX_SLOTS_5 = [
   "translate(80 25) rotate(4) scale(0.76)",
 ] as const;
 
-/** Shared role inbox tray holding four or five tickets behind its cutaway lip. */
+/**
+ * Shared role inbox tray holding four or five tickets behind its cutaway lip, with its count badge. It
+ * draws no words: the caller sets the tray's name and count in its own units, so a scaled-down tray still
+ * carries full-size text.
+ */
 export function RoleInboxStack({
-  label = "Architect inbox",
   ticketCount = 5,
-  badgeCount = ticketCount,
   seals = 0,
   ticketClasses,
   badgeClass,
 }: {
-  label?: string;
   ticketCount?: 4 | 5;
-  badgeCount?: number;
   seals?: 0 | 1;
   ticketClasses?: readonly string[];
   badgeClass?: string;
@@ -136,15 +136,9 @@ export function RoleInboxStack({
         fill={P.taupeLight}
         {...INK_STROKE}
       />
-      <text x={78} y={92} textAnchor="middle" fontSize={14} fontWeight={700} fill={P.ink}>
-        {label}
-      </text>
       <g transform="translate(148 40)">
         <g className={badgeClass}>
           <circle cx={0} cy={0} r={14} fill={P.terracotta} {...INK_STROKE} />
-          <text x={0} y={5} textAnchor="middle" fontSize={14} fontWeight={800} fill={P.white}>
-            {badgeCount}
-          </text>
         </g>
       </g>
     </g>
@@ -152,7 +146,7 @@ export function RoleInboxStack({
 }
 
 /** Compact Owner figure used at the start (Scene 1) and the live rollout (Scene 8). */
-export function OwnerFigure({ label = "Owner" }: { label?: string }): ReactNode {
+export function OwnerFigure({ label }: { label: string }): ReactNode {
   return (
     <g>
       <ellipse cx={44} cy={186} rx={36} ry={7} fill={P.taupe} />

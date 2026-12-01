@@ -24,7 +24,7 @@ const NOOP_SUBSCRIBE = (): (() => void) => () => {};
 const CLIENT_READY = (): boolean => true;
 const SERVER_READY = (): boolean => false;
 
-const SCENE_COMPONENTS: Record<StorybookSceneId, () => ReactNode> = {
+export const SCENE_COMPONENTS: Record<StorybookSceneId, () => ReactNode> = {
   explore: SceneMuse,
   shape: SceneArchitect,
   "cold-read": SceneColdRead,

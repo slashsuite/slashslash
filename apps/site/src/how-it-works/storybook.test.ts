@@ -1,33 +1,16 @@
-import { createElement, type ReactNode } from "react";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
-import { SceneBuilder } from "./scenes-builder";
-import { SceneArchitect, SceneMuse } from "./scenes-early";
-import { SceneColdRead } from "./scenes-middle";
-import { SceneRollout, SceneSentinel } from "./scenes-release";
-import { SceneRetro } from "./scenes-retro";
-import { SceneChecks, SceneReviewer } from "./scenes-review";
+import { SCENE_COMPONENTS } from "./storybook";
 import { STORYBOOK_LABEL, STORYBOOK_PRODUCTS, STORYBOOK_SCENES, type StorybookSceneId } from "./storybook-data";
 
 /** The en dash and the em dash, written by code point so this file carries neither. */
 const LONG_DASHES = new RegExp(`[${String.fromCodePoint(0x2013, 0x2014)}]`);
 const BANNED_JARGON = /\b(worktree|git|spinoff|className|origin\/main|npm|cargo|polling|repositories|self-hosted)\b/i;
 
-const SCENES: Record<StorybookSceneId, () => ReactNode> = {
-  explore: SceneMuse,
-  shape: SceneArchitect,
-  "cold-read": SceneColdRead,
-  build: SceneBuilder,
-  review: SceneReviewer,
-  checks: SceneChecks,
-  ship: SceneSentinel,
-  rollout: SceneRollout,
-  retro: SceneRetro,
-};
-
 /** The words a scene draws: the content of every SVG text element in its markup. */
 const drawnWords = (id: StorybookSceneId): string[] =>
-  [...renderToStaticMarkup(createElement("svg", null, createElement(SCENES[id]))).matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(
+  [...renderToStaticMarkup(createElement("svg", null, createElement(SCENE_COMPONENTS[id]))).matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(
     (match) =>
       (match[1] ?? "")
         .replaceAll("&quot;", '"')

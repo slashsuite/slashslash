@@ -163,6 +163,9 @@ function draftA(): Draft {
   return result;
 }
 
+/** Headings that name a part of the copy file and are not shown on the page. */
+const UNSHOWN_HEADINGS = new Set(["Hero", "Filmstrip", "Close"]);
+
 /** Meet the team: each role card's id and image path, which the draft does not carry. */
 const ROLE_IMAGES: Record<string, string> = {
   muse: "/how-it-works/muse.webp",
@@ -251,6 +254,17 @@ describe("the approved copy, word for word on /how-it-works", () => {
       const markup = items.find((li) => li.includes(`>${lead.name}.</strong>`)) ?? "";
       const hrefs = [...markup.matchAll(/<a[^>]*href="([^"]*)"/g)].map((m) => m[1]);
       expect(hrefs, lead.name).toEqual(links.map((name) => `/${name.toLowerCase()}`));
+    }
+  });
+
+  test("every heading of the copy is on the page, as often as the copy has it", () => {
+    const shown = blocks(page);
+    for (const heading of new Set(draft.headings)) {
+      if (UNSHOWN_HEADINGS.has(heading)) continue;
+      const wanted = draft.headings.filter((h) => h === heading).length;
+      // A scene's title shows in the filmstrip as the start of its "Title: caption" line.
+      const found = shown.filter((text) => text === heading || text.startsWith(`${heading}: `)).length;
+      expect(found, heading).toBeGreaterThanOrEqual(wanted);
     }
   });
 

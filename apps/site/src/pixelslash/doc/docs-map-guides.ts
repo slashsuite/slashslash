@@ -86,6 +86,13 @@ export const HELP_PAGES: readonly DocPageDef[] = [
     file: "docs/help/faq.md",
   },
   {
+    slug: "what-it-costs",
+    title: "What it costs to run",
+    group: "help",
+    sections: [],
+    file: "docs/help/what-it-costs.md",
+  },
+  {
     slug: "coming-from-chromatic",
     title: "Coming from Chromatic",
     group: "help",

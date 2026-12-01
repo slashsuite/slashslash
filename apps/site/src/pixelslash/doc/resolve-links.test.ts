@@ -29,6 +29,7 @@ test("a docs file goes to its docs page, and the capability matrix to the compar
   expect(resolveHref("../ci/review-server.md", "docs/tutorials/first-review.md")).toBe("/pixelslash/docs/ci-review-server");
   expect(resolveHref("docs/cli.md", "SECURITY.md")).toBe("/pixelslash/docs");
   expect(resolveHref("../capabilities/matrix.html", "docs/help/faq.md")).toBe("/pixelslash/compare");
+  expect(resolveHref("../../docs/help/what-it-costs.md", "apps/web/SELF-HOST.md")).toBe("/pixelslash/docs/what-it-costs");
 });
 
 test("a heading of docs/cli.md goes to the docs page that shows it", () => {

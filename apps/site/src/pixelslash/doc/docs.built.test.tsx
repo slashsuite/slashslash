@@ -86,7 +86,7 @@ describe("the fetch", () => {
   test("takes docs/cli.md, every docs file of the map and every screenshot the docs show", () => {
     expect(PIXELSLASH_FILES).toContain("docs/cli.md");
     const files = DOC_PAGES.flatMap((page) => (page.file === undefined ? [] : [page.file]));
-    expect(files).toHaveLength(27);
+    expect(files).toHaveLength(28);
     for (const file of files) expect(PIXELSLASH_FILES).toContain(file);
     expect(PIXELSLASH_FILES.filter((path) => path.startsWith("apps/site/public/docs-images/"))).toHaveLength(17);
   });

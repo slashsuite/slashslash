@@ -8,9 +8,9 @@ Built to static HTML with [Astro](https://astro.build). The pages in `apps/site/
 - `/` is written for a CEO, COO or CFO: "See what a change really does, before your customers do." It
   explains, with no code on screen, how a change reaches customers today, what nobody checks, what that
   costs and what slashslash adds, then asks four questions.
-- `/developers` holds the developer detail: the seven stops of one feature, environment variables, the
-  effect of one flag, the tools with their status labels, how to run PixelSlash today, and its own
-  questions.
+- `/developers` holds the developer detail: a short intro that points to `/how-it-works`, quick-start
+  commands for every built product, self-hosting PixelSlash and ToggleSlash in one container, every
+  product in detail with its status label and licence line, and its own questions.
 - one home per tool: `/flakeslash`, `/toggleslash`, `/taskslash` and `/omnislash`, each built from the
   same tool page layout (`src/tools/ToolPage.astro`).
 - `/pixelslash` and its subpages: `/pixelslash/how-it-works`, `/pixelslash/compare`, `/pixelslash/pricing`,
@@ -108,9 +108,10 @@ section (the suite or one tool). The pages are React components grouped by page 
 in `src/illustrations/`, and the words are in `src/content/`. Only a few things run in the browser:
 
 - the light/dark toggle (an inline script in the layout),
-- the motion island (`src/illustrations/motion.tsx`, `client:load`) on `/` and `/developers`, which plays each
-  drawing once as it scrolls into view,
-- the today block on `/developers` (`client:visible`), with its copy buttons,
+- the motion island (`src/illustrations/motion.tsx`, `client:load`) on `/`, which plays each drawing once as it
+  scrolls into view,
+- the quick-start and self-host blocks on `/developers` (`Today` and `SelfHost`, `client:visible`), with their
+  copy buttons,
 - the hero command and the try-it block on each tool home (`HeroCode` and `TryIt`, `client:visible`),
 - the docs search on the PixelSlash docs pages (`DocsSearch`, `client:idle`).
 

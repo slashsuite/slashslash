@@ -154,18 +154,26 @@ function ListBlock({ token, doc }: { token: Tokens.List; doc: Doc }): ReactNode 
 
 function TableBlock({ token, doc }: { token: Tokens.Table; doc: Doc }): ReactNode {
   // The kit's Table needs a name for screen readers; a document's table has none, so its columns name it.
-  const label = token.header.map((cell) => plainText(cell.tokens)).join(", ");
+  const label = token.header
+    .map((cell) => plainText(cell.tokens))
+    .filter((text) => text.trim() !== "")
+    .join(", ");
   // A wide table scrolls sideways on a phone, in a box the kit's Table does not make focusable; the
   // table itself takes focus instead, so a keyboard can scroll it (axe: scrollable-region-focusable).
   return (
     <Table label={label} tabIndex={0}>
       <TableHead>
         <TableRow>
-          {withKeys(token.header, (cell) => cell.text).map(([key, cell]) => (
-            <TableHeaderCell key={key}>
-              <Inline tokens={cell.tokens} doc={doc} />
-            </TableHeaderCell>
-          ))}
+          {withKeys(token.header, (cell) => cell.text).map(([key, cell]) =>
+            // An empty corner cell heads nothing, so it is a plain cell (axe: empty-table-header).
+            cell.text.trim() === "" ? (
+              <TableCell key={key} />
+            ) : (
+              <TableHeaderCell key={key}>
+                <Inline tokens={cell.tokens} doc={doc} />
+              </TableHeaderCell>
+            ),
+          )}
         </TableRow>
       </TableHead>
       <TableBody>

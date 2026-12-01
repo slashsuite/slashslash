@@ -57,7 +57,7 @@ export const GROUPS = [
   {
     id: "help",
     title: "Help",
-    summary: "Exit codes, exact error messages, questions and migration.",
+    summary: "Exit codes, exact error messages, questions, costs and migration.",
   },
 ] as const;
 
@@ -108,6 +108,7 @@ export type DocPageDef = {
     | "docs/help/exit-codes.md"
     | "docs/help/troubleshooting.md"
     | "docs/help/faq.md"
+    | "docs/help/what-it-costs.md"
     | "docs/help/coming-from-chromatic.md";
 };
 

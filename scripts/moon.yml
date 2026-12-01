@@ -11,9 +11,15 @@ tasks:
       - "**/*"
       - "/docs/personas/**"
       - "/apps/*/src/**/*.{ts,tsx}"
+      - "/apps/site/src/**/*.{css,astro}"
       - "/apps/*/scripts/**/*.{ts,tsx}"
       - "/packages/*/src/**/*.{ts,tsx}"
       - "/packages/*/scripts/**/*.{ts,tsx}"
+    options:
+      runFromWorkspaceRoot: true
+  # The pure rules check-slop.ts uses, such as the font-size rule in font-size.ts.
+  test:
+    script: "bun test scripts"
     options:
       runFromWorkspaceRoot: true
   # The personas check runs here too, so a typecheck on its own cannot pass a bad persona file.

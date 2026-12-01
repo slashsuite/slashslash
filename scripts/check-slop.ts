@@ -1,9 +1,10 @@
 /**
- * The anti-slop rules Oxlint has no rule for: a TODO/FIXME with no ticket ref, and
- * commented-out code. Run from the repo root by `bun run lint` (the `scripts:lint` task); any hit
+ * The anti-slop rules Oxlint has no rule for: a TODO/FIXME with no ticket ref, commented-out code,
+ * and site text set under 14px (`font-size.ts`). Run from the repo root by `bun run lint` (the `scripts:lint` task); any hit
  * fails the gate.
  */
 import { globSync, readFileSync } from "node:fs";
+import { smallFontHits } from "./font-size";
 
 const TODO_WITHOUT_REF = /\b(TODO|FIXME|XXX|HACK)\b(?!\s*\(#?[\w-]*\d+\))/;
 // Two signals, so prose does not trip it: a statement keyword AND a trailing ; { } or ).
@@ -27,6 +28,9 @@ for (const path of files) {
         hits.push(`${path}:${i + 1}: commented-out code; delete it (git keeps it)`);
     });
 }
+// The site's styles, classes and inline styles never set text under 14px.
+for (const path of globSync("apps/site/src/**/*.{css,ts,tsx,astro}"))
+  hits.push(...smallFontHits(path, readFileSync(path, "utf8")));
 if (hits.length > 0) {
   console.error(hits.join("\n"));
   process.exit(1);

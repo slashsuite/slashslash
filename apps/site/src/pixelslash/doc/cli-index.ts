@@ -57,7 +57,7 @@ const HOME: Readonly<Record<string, string>> = {
   "install-browser": "install",
 };
 
-export type CommandFlag = { flag: string; takes: string; what: string };
+type CommandFlag = { flag: string; takes: string; what: string };
 export type CommandEntry = {
   command: string;
   summary: string;

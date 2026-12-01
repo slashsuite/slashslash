@@ -22,6 +22,7 @@ import { type MarkedToken, type Token, type Tokens, lexer } from "marked";
 import { Fragment, type ReactNode } from "react";
 import { decode, marked, plainText, slugger, stripTicketIds } from "#/pixelslash/doc/doc-text";
 import { resolveHref, resolveImageSrc } from "#/pixelslash/doc/resolve-links";
+import { withKeys } from "#/shell/keys";
 
 /*
  * A PixelSlash repository document (docs/cli.md, SECURITY.md, ...) rendered as React at build
@@ -63,7 +64,9 @@ export function parseDoc(markdown: string, source: string, page?: string): Doc {
 }
 
 function Inline({ tokens, doc }: { tokens: Token[] | undefined; doc: Doc }): ReactNode {
-  return marked(tokens).map((token, index) => <InlineToken key={index} token={token} doc={doc} />);
+  return withKeys(marked(tokens), (token) => token.raw).map(([key, token]) => (
+    <InlineToken key={key} token={token} doc={doc} />
+  ));
 }
 
 function InlineLink({ token, doc }: { token: Tokens.Link; doc: Doc }): ReactNode {
@@ -140,8 +143,8 @@ function HeadingBlock({ token, doc }: { token: Tokens.Heading; doc: Doc }): Reac
 }
 
 function ListBlock({ token, doc }: { token: Tokens.List; doc: Doc }): ReactNode {
-  const items = token.items.map((item, index) => (
-    <li key={index}>
+  const items = withKeys(token.items, (item) => item.raw).map(([key, item]) => (
+    <li key={key}>
       <Blocks tokens={marked(item.tokens)} doc={doc} />
     </li>
   ));
@@ -158,18 +161,18 @@ function TableBlock({ token, doc }: { token: Tokens.Table; doc: Doc }): ReactNod
     <Table label={label} tabIndex={0}>
       <TableHead>
         <TableRow>
-          {token.header.map((cell, index) => (
-            <TableHeaderCell key={index}>
+          {withKeys(token.header, (cell) => cell.text).map(([key, cell]) => (
+            <TableHeaderCell key={key}>
               <Inline tokens={cell.tokens} doc={doc} />
             </TableHeaderCell>
           ))}
         </TableRow>
       </TableHead>
       <TableBody>
-        {token.rows.map((row, rowIndex) => (
-          <TableRow key={rowIndex}>
-            {row.map((cell, index) => (
-              <TableCell key={index}>
+        {withKeys(token.rows, (row) => row.map((cell) => cell.text).join("|")).map(([rowKey, row]) => (
+          <TableRow key={rowKey}>
+            {withKeys(row, (cell) => cell.text).map(([key, cell]) => (
+              <TableCell key={key}>
                 <Inline tokens={cell.tokens} doc={doc} />
               </TableCell>
             ))}
@@ -211,9 +214,9 @@ const BLOCKS: Partial<Record<MarkedToken["type"], BlockRenderer>> = {
 };
 
 function Blocks({ tokens, doc }: { tokens: MarkedToken[]; doc: Doc }): ReactNode {
-  return tokens.map((token, index) => {
+  return withKeys(tokens, (token) => token.raw).map(([key, token]) => {
     const render = BLOCKS[token.type];
-    return render ? <Fragment key={index}>{render(token, doc)}</Fragment> : null;
+    return render ? <Fragment key={key}>{render(token, doc)}</Fragment> : null;
   });
 }
 

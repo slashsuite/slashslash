@@ -5,6 +5,7 @@ import { realpathSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
+/** @param {string} path */
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 
 // bunfig.toml links every package into Bun's one global store (~/.bun/install/cache/links), outside

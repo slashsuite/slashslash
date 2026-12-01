@@ -15,7 +15,6 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 import * as flakeslash from "#/content/flakeslash";
-import * as flow from "#/content/flow";
 import * as howItWorks from "#/content/how-it-works";
 import * as howItWorksRoles from "#/content/how-it-works-roles";
 import * as omnislash from "#/content/omnislash";
@@ -41,28 +40,28 @@ const REPO = resolve(SITE, "../..");
 const DIST = resolve(SITE, "dist");
 
 /** Every module that holds product claims, by the name a failure prints. */
-const MODULES: Record<string, object> = {
-  "content/products": products,
-  "content/story": story,
-  "content/flow": flow,
-  "content/how-it-works": howItWorks,
-  "content/how-it-works-roles": howItWorksRoles,
-  "how-it-works/storybook-data": howItWorksStorybook,
-  "content/toggleslash": toggleslash,
-  "content/flakeslash": flakeslash,
-  "content/taskslash": taskslash,
-  "content/omnislash": omnislash,
-  "home/tools": homeTools,
-  "tools/tools": tools,
-  "developers/self-host": developersSelfHost,
-  "developers/today": developersToday,
-  "developers/tools": developersTools,
-  "pixelslash/content/pages": psPages,
-  "pixelslash/content/pricing": psPricing,
-  "pixelslash/pages/home": psHome,
-  "pixelslash/pages/how-it-works": psHowItWorks,
-  "pixelslash/pages/compare": psCompare,
-};
+const ENTRIES: [string, object][] = [
+  ["content/products", products],
+  ["content/story", story],
+  ["content/how-it-works", howItWorks],
+  ["content/how-it-works-roles", howItWorksRoles],
+  ["how-it-works/storybook-data", howItWorksStorybook],
+  ["content/toggleslash", toggleslash],
+  ["content/flakeslash", flakeslash],
+  ["content/taskslash", taskslash],
+  ["content/omnislash", omnislash],
+  ["home/tools", homeTools],
+  ["tools/tools", tools],
+  ["developers/self-host", developersSelfHost],
+  ["developers/today", developersToday],
+  ["developers/tools", developersTools],
+  ["pixelslash/content/pages", psPages],
+  ["pixelslash/content/pricing", psPricing],
+  ["pixelslash/pages/home", psHome],
+  ["pixelslash/pages/how-it-works", psHowItWorks],
+  ["pixelslash/pages/compare", psCompare],
+];
+const MODULES: Record<string, object> = Object.fromEntries(ENTRIES);
 
 /** The modules that are only views of claims held elsewhere, so they may hold none of their own. */
 const VIEWS = new Set(["home/tools", "tools/tools", "developers/tools"]);

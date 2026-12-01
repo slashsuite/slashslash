@@ -1,7 +1,7 @@
 // Stands in for @slashsuite/ui-react link columns: a footer's lead block, then its titled columns of
 // links, side by side from md and stacked on a phone. Layout only; every colour is the kit's.
 import { Caption, Stack } from "@slashsuite/ui-react";
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 
 export type FooterColumn = {
   title: string;
@@ -17,8 +17,8 @@ export function FooterColumns({ lead, columns }: { lead: ReactNode; columns: Foo
         <Stack key={column.title} gap="xs">
           <Caption as="h2">{column.title}</Caption>
           <Stack as="ul" gap="xs">
-            {column.items.map((item, i) => (
-              <li key={i}>{item}</li>
+            {Children.map(column.items, (item) => (
+              <li>{item}</li>
             ))}
           </Stack>
         </Stack>

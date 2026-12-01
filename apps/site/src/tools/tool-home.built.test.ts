@@ -166,7 +166,8 @@ const prose = (part: string): string => text(part.replace(/<\/?(code|strong|span
 /** An island's props, which Astro writes as JSON with each value wrapped as [type, value]: 0 a plain value, 1 an array. */
 function unwrap(value: unknown): unknown {
   if (Array.isArray(value)) {
-    const [kind, inner]: unknown[] = value;
+    const kind: unknown = value[0];
+    const inner: unknown = value[1];
     return kind === 1 && Array.isArray(inner) ? inner.map(unwrap) : unwrap(inner);
   }
   if (typeof value === "object" && value !== null)

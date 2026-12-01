@@ -47,7 +47,7 @@ function groupItems(groupId: string, current: string | undefined): { label: stri
  * slug. The links are the quiet ink and the current page alone is the accent, so the nav says where the
  * reader is instead of drawing every link in the accent.
  */
-export function DocsNav({ current }: { current?: string }): ReactNode {
+function DocsNav({ current }: { current?: string }): ReactNode {
   return (
     <nav aria-label="Docs" data-testid="docs-nav">
       <Stack gap="md">
@@ -87,7 +87,7 @@ function ExitsLine(): ReactNode {
 }
 
 /** The file a page is cut from, on GitHub. */
-export function EditLink({ source }: { source: string }): ReactNode {
+function EditLink({ source }: { source: string }): ReactNode {
   return (
     <Text as="p" data-testid="docs-edit">
       <TextLink href={`${REPO_URL}/blob/main/${source}`} external>

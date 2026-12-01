@@ -6,18 +6,20 @@ const STATUS = {
   "coming-soon": { label: "Coming soon", tone: "warn" },
 } as const;
 
+const NO_ITEMS: readonly string[] = [];
+
 /** A card titled with a status pill, an optional summary, a bulleted list and optional links. */
 export function StatusCard({
   title,
   status,
   summary,
-  items = [],
+  items = NO_ITEMS,
   links,
 }: {
   title: string;
   status: keyof typeof STATUS;
   summary?: string | undefined;
-  items?: string[] | undefined;
+  items?: readonly string[] | undefined;
   links?: { label: string; href: string }[] | undefined;
 }): ReactNode {
   const { label, tone } = STATUS[status];

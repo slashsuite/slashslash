@@ -1,10 +1,10 @@
 import { Input, ListRow, Stack, Text } from "@slashsuite/ui-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Island } from "#/shell/island";
-import { type SearchEntry, type SearchHit, search } from "#/pixelslash/doc/search";
+import { isSearchEntries, type SearchEntry, type SearchHit, search } from "#/pixelslash/doc/search";
 
 /** The index pages/pixelslash/search-index.json.ts writes at build time. */
-export const INDEX_URL = "/pixelslash/search-index.json";
+const INDEX_URL = "/pixelslash/search-index.json";
 const HINT = "Search the docs (press /)";
 
 /** A key that types a character: a text field, a select or a contenteditable area. */
@@ -12,25 +12,10 @@ function isTextEntry(target: EventTarget | null): boolean {
   return target instanceof Element && target.closest("input, textarea, select, [contenteditable]") !== null;
 }
 
-function isEntries(value: unknown): value is SearchEntry[] {
-  return (
-    Array.isArray(value) &&
-    value.every(
-      (item) =>
-        typeof item === "object" &&
-        item !== null &&
-        "url" in item &&
-        typeof item.url === "string" &&
-        "text" in item &&
-        typeof item.text === "string",
-    )
-  );
-}
-
 async function fetchEntries(): Promise<SearchEntry[]> {
   const reply = await fetch(INDEX_URL);
   const body: unknown = reply.ok ? await reply.json() : null;
-  if (!isEntries(body)) throw new Error("the search index did not load");
+  if (!isSearchEntries(body)) throw new Error("the search index did not load");
   return body;
 }
 

@@ -105,24 +105,25 @@ for (const theme of THEMES) {
       const alone = grouped.filter((row) => row.length === 1).flat();
       expect(shared.length).toBeGreaterThan(1);
       expect(alone.length).toBeGreaterThan(0);
-      for (const index of shared) {
+      const lasts = await Promise.all(shared.map((index) => box(cells.nth(index).getByTestId("docs-index-link").last())));
+      shared.forEach((index, at) => {
         const card = cards[index] ?? { x: 0, y: 0, width: 0, height: 1 };
-        const last = await box(cells.nth(index).getByTestId("docs-index-link").last());
+        const last = lasts[at] ?? { x: 0, y: 0, width: 0, height: 0 };
         expect(bottom(last) - card.y).toBeGreaterThanOrEqual(FILLED * card.height);
-      }
-      for (const index of alone) {
+      });
+      const inks = await Promise.all(alone.map((index) => ink(cells.nth(index))));
+      alone.forEach((index, at) => {
         const card = cards[index] ?? { x: 0, y: 0, width: 0, height: 1 };
-        expect((await ink(cells.nth(index))).right).toBeGreaterThan(card.x + card.width / 2);
-      }
+        expect(inks[at]?.right ?? 0).toBeGreaterThan(card.x + card.width / 2);
+      });
     });
 
     test("no section on /pixelslash leans left with its right side bare", async ({ page }) => {
       await open(page, "/pixelslash");
       const sections = await page.getByRole("main").getByRole("region").all();
       expect(sections.length).toBeGreaterThan(0);
-      for (const section of sections) {
-        const whole = await box(section);
-        const drawn = await ink(section);
+      const measured = await Promise.all(sections.map(async (section) => ({ whole: await box(section), drawn: await ink(section) })));
+      for (const { whole, drawn } of measured) {
         const bare = right(whole) - drawn.right - (drawn.left - whole.x);
         expect(bare).toBeLessThanOrEqual(LEAN * whole.width);
       }

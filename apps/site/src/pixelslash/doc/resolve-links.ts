@@ -11,7 +11,7 @@ import { DOC_PAGES } from "#/pixelslash/doc/docs-map";
 export const DOCS = "/pixelslash/docs";
 
 /** A repository file this site renders, and the page it is shown on. */
-export const SITE_PATHS: Readonly<Record<string, string>> = {
+const SITE_PATHS: Readonly<Record<string, string>> = {
   "docs/cli.md": DOCS,
   ...Object.fromEntries(DOC_PAGES.flatMap((page) => (page.file ? [[page.file, `${DOCS}/${page.slug}`]] : []))),
   "SECURITY.md": "/pixelslash/security",

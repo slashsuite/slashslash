@@ -100,7 +100,7 @@ function parse(yaml: string): Doc[] {
   return Array.isArray(parsed) ? docList(parsed) : docList([parsed]);
 }
 
-const ALLOWED_VOLUMES = ["configMap", "csi", "downwardAPI", "emptyDir", "ephemeral", "persistentVolumeClaim", "projected", "secret"];
+const ALLOWED_VOLUMES = new Set(["configMap", "csi", "downwardAPI", "emptyDir", "ephemeral", "persistentVolumeClaim", "projected", "secret"]);
 const WRITABLE_PATHS = ["/data", "/run", "/tmp", "/home/app"];
 // s6-overlay refuses the root-owned emptyDir at /run without it (the image smoke runs it so).
 const S6_WRITABLE_RUN = "S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES";
@@ -119,7 +119,7 @@ function podProblems(spec: Doc): string[] {
 function volumeProblems(spec: Doc): string[] {
   return docList(spec["volumes"]).flatMap((volume) => {
     const types = Object.keys(volume).filter((k) => k !== "name");
-    return types.every((t) => ALLOWED_VOLUMES.includes(t)) ? [] : [`volume ${String(volume["name"])} is ${types.join(",")}`];
+    return types.every((t) => ALLOWED_VOLUMES.has(t)) ? [] : [`volume ${String(volume["name"])} is ${types.join(",")}`];
   });
 }
 

@@ -36,12 +36,19 @@ const built = (file: string): string => {
 
 const tokens = lexer(cliMarkdown);
 
+const isToken = (value: unknown): value is Token =>
+  typeof value === "object" && value !== null && "type" in value && typeof value.type === "string";
+
+/** A token's child tokens under `key` (a list's items, a block's inline tokens), or none. */
+function childTokens(token: Token, key: "items" | "tokens"): Token[] {
+  const children: unknown = Reflect.get(token, key);
+  return Array.isArray(children) ? children.filter(isToken) : [];
+}
+
 function codeBlocks(list: Token[]): string[] {
   return list.flatMap((token) => {
-    const own = token.type === "code" && "text" in token ? [token.text] : [];
-    const items = "items" in token && Array.isArray(token.items) ? codeBlocks(token.items) : [];
-    const inner = "tokens" in token && Array.isArray(token.tokens) ? codeBlocks(token.tokens) : [];
-    return [...own, ...items, ...inner];
+    const own = token.type === "code" && typeof token.text === "string" ? [token.text] : [];
+    return own.concat(codeBlocks(childTokens(token, "items")), codeBlocks(childTokens(token, "tokens")));
   });
 }
 

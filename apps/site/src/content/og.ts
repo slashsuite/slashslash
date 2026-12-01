@@ -11,7 +11,7 @@ import { PRODUCTS, type Product } from "#/content/products";
 import { STATEMENT } from "#/pixelslash/content/pricing";
 
 /** A tool's brand slug: its files in public/brand are `<tool>-mark.svg` and `<tool>-lockup-{light,dark}.svg`. */
-export type OgTool = "slash" | "pixelslash" | "flakeslash" | "toggleslash" | "taskslash" | "omnislash" | "uislash";
+type OgTool = "slash" | "pixelslash" | "flakeslash" | "toggleslash" | "taskslash" | "omnislash" | "uislash";
 
 export type OgCard = {
   /** The page's path, as in `PAGES`. */
@@ -27,7 +27,7 @@ export type OgCard = {
 };
 
 /** The card's file name for a page path. */
-export const ogSlug = (path: string): string => (path === "/" ? "slashslash" : path.slice(1).replaceAll("/", "-"));
+const ogSlug = (path: string): string => (path === "/" ? "slashslash" : path.slice(1).replaceAll("/", "-"));
 
 const question = (name: Product["name"]): string => {
   const product = PRODUCTS.find((item) => item.name === name);
@@ -67,7 +67,7 @@ const CARDS: Record<string, { tool: OgTool; headline: string }> = {
  * listed: `wornCard` gives every PixelSlash docs page the PixelSlash card and every UISlash component
  * page the UISlash card.
  */
-export const WEARS: Readonly<Record<string, string>> = {
+const WEARS: Readonly<Record<string, string>> = {
   "/404": "/",
   "/pixelslash/security": "/pixelslash",
   "/pixelslash/self-host": "/pixelslash",
@@ -88,7 +88,8 @@ export const OG_CARDS: readonly OgCard[] = PAGES.filter(({ path }) => wornCard(p
   return {
     path,
     slug: ogSlug(path),
-    ...card,
+    tool: card.tool,
+    headline: card.headline,
     alt: `The ${LOCKUP[card.tool]} logo above the words: ${card.headline}`,
   };
 });

@@ -59,18 +59,18 @@ test("the sitemap answers as XML and lists pages", async ({ request }) => {
 const PAGE_CONCURRENCY = 8;
 
 test("each page the sitemap lists answers 200 with itself as canonical", async ({ request }) => {
-  const queue = [...(await sitemapLocs(request))];
-  expect(queue, "the sitemap lists pages to ask").not.toHaveLength(0);
-  const check = async (): Promise<void> => {
-    for (let loc = queue.shift(); loc !== undefined; loc = queue.shift()) {
-      // The loc is the live URL; its path is asked of the host under test.
-      const path = new URL(loc).pathname;
-      const response = await request.get(path, { maxRedirects: 0 });
-      expect.soft(response.status(), `${path} answers 200`).toBe(200);
-      expect.soft(canonicalOf(await response.text()), `${path} names itself as canonical`).toBe(loc);
-    }
+  const pages = await sitemapLocs(request);
+  expect(pages, "the sitemap lists pages to ask").not.toHaveLength(0);
+  const check = async (loc: string): Promise<void> => {
+    // The loc is the live URL; its path is asked of the host under test.
+    const path = new URL(loc).pathname;
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect.soft(response.status(), `${path} answers 200`).toBe(200);
+    expect.soft(canonicalOf(await response.text()), `${path} names itself as canonical`).toBe(loc);
   };
-  await Promise.all(Array.from({ length: PAGE_CONCURRENCY }, check));
+  // PAGE_CONCURRENCY lanes side by side, each asking its share of the pages one after another.
+  const lanes = Array.from({ length: PAGE_CONCURRENCY }, (_unused, lane) => pages.filter((_loc, at) => at % PAGE_CONCURRENCY === lane));
+  await Promise.all(lanes.map((lane) => lane.reduce((done, loc) => done.then(() => check(loc)), Promise.resolve())));
 });
 
 /**

@@ -193,7 +193,7 @@ function useProductHighlight(selectScene: (index: number) => void): [string | nu
   return [highlight, pickProduct];
 }
 
-export function Storybook(): ReactNode {
+function Storybook(): ReactNode {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const ready = useSyncExternalStore(NOOP_SUBSCRIBE, CLIENT_READY, SERVER_READY);
   const total = STORYBOOK_SCENES.length;

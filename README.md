@@ -110,7 +110,7 @@ in `src/illustrations/`, and the words are in `src/content/`. Only a few things 
 - the light/dark toggle (an inline script in the layout),
 - the motion island (`src/illustrations/motion.tsx`, `client:load`) on `/` and `/developers`, which plays each
   drawing once as it scrolls into view,
-- the walkthrough and the today block on `/developers` (`client:visible`), with their copy buttons,
+- the today block on `/developers` (`client:visible`), with its copy buttons,
 - the hero command and the try-it block on each tool home (`HeroCode` and `TryIt`, `client:visible`),
 - the docs search on the PixelSlash docs pages (`DocsSearch`, `client:idle`).
 
@@ -123,15 +123,11 @@ the copy.
 start states sit under `.motion ...:not(.played)`, and every animation is inside
 `@media (prefers-reduced-motion: no-preference)`. A test refuses one outside it.
 
-**Real and imagined look different.** `Evidence` in `src/developers/evidence.tsx` draws four kinds: `real`
-(captured by running the tool), `quoted` (printed in the tool's docs), `made-up` and `idea` (dashed,
-labelled where they appear). Never give something unbuilt a `real` frame; a test refuses it.
-
 ## Things to change in one place
 
 - `src/content/site.ts`: the name, the address (`SITE_URL`, which makes the share image's URL absolute) and
   the contact line. Never put an email address or a phone number there.
-- `src/content/products.ts`: the seven products and their status labels. `src/content/flow.ts`: the seven stops.
+- `src/content/products.ts`: the seven products and their status labels.
 - `TOGGLESLASH_REPO_URL` in `src/content/site.ts` names the public ToggleSlash repository, and the page links it.
 
 ## Design system

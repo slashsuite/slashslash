@@ -3,7 +3,7 @@
 // self-hosting in one container, every product in detail with its licence line, and the ask. Today and
 // SelfHost hydrate when they scroll into view for their CodeBlock copy buttons; nothing else runs in the browser.
 import { type FactsProduct, licenceLine } from "#/content/facts";
-import { DEVELOPERS_DESCRIPTION, DEVELOPERS_TITLE } from "#/content/site";
+import { DEVELOPERS_DESCRIPTION, DEVELOPERS_HEADLINE } from "#/content/site";
 import { Ask } from "#/developers/ask";
 import { Intro } from "#/developers/intro";
 import { SelfHost } from "#/developers/self-host";
@@ -21,7 +21,7 @@ const LICENCES: Record<FactsProduct, string> = {
 };
 ---
 
-<Slash section="suite" title={DEVELOPERS_TITLE} description={DEVELOPERS_DESCRIPTION}>
+<Slash section="suite" title={DEVELOPERS_HEADLINE} description={DEVELOPERS_DESCRIPTION}>
   <Intro />
   <Today client:visible />
   <SelfHost client:visible />

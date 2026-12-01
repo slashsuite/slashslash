@@ -10,7 +10,7 @@
     "exactOptionalPropertyTypes": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "types": ["node"]
+    "types": ["node", "bun"]
   },
   "include": ["*.ts"]
 }

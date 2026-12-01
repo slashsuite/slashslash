@@ -71,10 +71,13 @@ function Inline({ tokens, doc }: { tokens: Token[] | undefined; doc: Doc }): Rea
 
 function InlineLink({ token, doc }: { token: Tokens.Link; doc: Doc }): ReactNode {
   const href = resolveHref(token.href, doc.source, doc.page);
+  // A bare URL as link text would push a phone's page sideways, as a long path would; let it break anywhere.
   return (
-    <TextLink href={href} external={/^https?:/.test(href)}>
-      <Inline tokens={token.tokens} doc={doc} />
-    </TextLink>
+    <span className="[overflow-wrap:anywhere]">
+      <TextLink href={href} external={/^https?:/.test(href)}>
+        <Inline tokens={token.tokens} doc={doc} />
+      </TextLink>
+    </span>
   );
 }
 

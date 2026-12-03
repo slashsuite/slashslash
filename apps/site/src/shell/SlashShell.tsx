@@ -120,8 +120,9 @@ function Footer(): ReactNode {
 
 /**
  * The one shell every Slash page sits in: the suite's lockup home, the tool switcher, the controls,
- * then on a tool's page its own pages as a second row, and one footer. Below md the switcher and
- * the second row fold into the kit's Menu. Rendered to static HTML: the theme toggle is wired by
+ * then on a tool's page its own pages, which from md sit in the header's one row after the tools, and
+ * one footer. Below md the switcher and the pages fold into the kit's Menu. The kit folds a row that
+ * runs short from md only once it hydrates, and this shell does not, so such a row scrolls sideways. Rendered to static HTML: the theme toggle is wired by
  * the layout's inline script, so the shell hydrates nothing.
  */
 export function SlashShell({
@@ -143,6 +144,7 @@ export function SlashShell({
   const switcher = (
     <Tabs
       label="Tools"
+      quietMarks
       items={TOOL_KEYS.map((key) => ({
         // The marks show from lg; below it the names stand alone, so every tool fits one row on a tablet.
         label: (
@@ -190,7 +192,8 @@ export function SlashShell({
         )
       }
       footer={<Footer />}
-      bleed
+      subnavPlacement="row"
+      bleed="full"
     >
       {children}
     </AppShell>

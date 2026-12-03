@@ -73,7 +73,9 @@ The browser tests prove behaviour only: each page answers, passes axe, loads wit
 never scrolls sideways (the one layout check, kept because content off the side of a phone cannot be
 reached), and the theme toggle, the docs search, the storybook, the hero's motion island and the UISlash
 menu work. How a page looks is the visual check's, never a spec's: no style, class, geometry, pixel or
-screenshot assertion goes in `apps/site/e2e/`.
+screenshot assertion goes in `apps/site/e2e/`. The one exception is the `pixelslash-*` specs, which measure
+what a PixelSlash page's ticket asks of its layout (a type scale, an even grid, a plan above the fold, a flag
+kept on one line), each reading of a computed style or a box carrying a lint disable that says why.
 
 ### Visual check
 

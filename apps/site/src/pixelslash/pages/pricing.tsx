@@ -1,12 +1,13 @@
 import {
+  BulletItem,
+  BulletList,
   Button,
   Callout,
   Card,
-  CardGrid,
-  Cluster,
   Display,
   Lead,
   PageHeading,
+  SideColumn,
   Stack,
   TextLink,
 } from "@slashsuite/ui-react";
@@ -24,35 +25,47 @@ import {
   STATEMENT,
 } from "#/pixelslash/content/pricing";
 
+const [PLAN, SELF_HOST] = CARDS;
+
 /**
- * The statement, its lead and the one action; then the facts and the commitment as one row of three
- * cards, so the row is full and no box stands alone beside the hero with blank space under it. The
- * licence brief follows, and the contact line ends the page.
+ * The one plan, read at a glance: what it costs, what it includes and the one action, in one card
+ * beside the statement and its lead (under them on a phone), so the whole offer sits in the first
+ * screen. The licence brief follows, and the contact line ends the page.
  */
 export function PricingPage(): ReactNode {
   return (
     <Stack width="full" gap="lg">
-      <Stack gap="sm">
-        <PageHeading>
-          <Display as="span">{STATEMENT.text}</Display>
-        </PageHeading>
-        <Lead>{LEAD.text}</Lead>
-        <Cluster gap="xs">
-          <Button href={psHref(ACTION.href)} size="lg" data-testid="pricing-action">
-            {ACTION.label} <span aria-hidden="true">→</span>
-          </Button>
-        </Cluster>
-      </Stack>
-      <CardGrid columns={3} data-testid="pricing-facts">
-        {CARDS.map((fact) => (
-          <Card key={fact.title} title={fact.title} icon={fact.icon}>
-            {"licence" in fact.body ? <LicenceLine product={fact.body.licence} inline /> : fact.body.text}
+      <SideColumn
+        aside={
+          <Card
+            title={PLAN.title}
+            titleStyle="name"
+            icon={PLAN.icon}
+            size="lg"
+            data-testid="pricing-plan"
+            footer={
+              <Button href={psHref(ACTION.href)} size="lg" data-testid="pricing-action">
+                {ACTION.label} <span aria-hidden="true">→</span>
+              </Button>
+            }
+          >
+            <BulletList>
+              <BulletItem>
+                <LicenceLine product={PLAN.body.licence} inline />
+              </BulletItem>
+              <BulletItem>{SELF_HOST.body.text}</BulletItem>
+              <BulletItem>{COMMITMENT.text}</BulletItem>
+            </BulletList>
           </Card>
-        ))}
-        <Card title="Our commitment" icon="check">
-          {COMMITMENT.text}
-        </Card>
-      </CardGrid>
+        }
+      >
+        <Stack gap="sm">
+          <PageHeading>
+            <Display as="span">{STATEMENT.text}</Display>
+          </PageHeading>
+          <Lead>{LEAD.text}</Lead>
+        </Stack>
+      </SideColumn>
       <Callout tone="neutral" title="The licence in brief" data-testid="licence-brief">
         <Stack gap="sm">
           <span data-testid="licence-brief-text">{LICENCE_BRIEF.text}</span>

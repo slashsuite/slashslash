@@ -6,7 +6,7 @@ const NO_EXTERNAL: readonly string[] = [];
 
 /**
  * A claim's words as the page shows them, for prose that carries code or links: `code` becomes a code span
- * and [words](href) a link. Everything else is plain text, so the claim's text
+ * and [words](href) a link, and a CLI flag (`--upload`) is kept on one line. Everything else is plain text, so the claim's text
  * is the page's text once the marks are taken out. A link opens as external only when its address is in
  * `external`, as the prose marked it before it became a claim.
  */
@@ -22,6 +22,24 @@ export function Rich({ text, external = NO_EXTERNAL }: { text: string; external?
           {link[1]}
         </TextLink>
       );
-    return <Fragment key={key}>{part}</Fragment>;
+    return <Fragment key={key}>{flagsKept(part)}</Fragment>;
   });
+}
+
+/** A CLI flag in running text: `--` then a word, which may hold hyphens of its own. */
+const FLAG = /(?<![\w-])(--[A-Za-z][\w-]*)/;
+
+/** Plain text with each CLI flag kept on one line, so the browser never breaks it at one of its hyphens. */
+function flagsKept(text: string): ReactNode {
+  const parts = text.split(FLAG);
+  if (parts.length === 1) return text;
+  return withKeys(parts, (part) => part).map(([key, part]) =>
+    FLAG.test(part) ? (
+      <span key={key} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      <Fragment key={key}>{part}</Fragment>
+    ),
+  );
 }

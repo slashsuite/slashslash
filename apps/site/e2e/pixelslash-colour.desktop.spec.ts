@@ -1,11 +1,11 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { CARDS } from "../src/pixelslash/content/pricing.ts";
+import { CARDS, COMMITMENT } from "../src/pixelslash/content/pricing.ts";
 import { open } from "./ready.ts";
 
 /*
  * PixelSlash's docs landing and pricing in a real browser, in both themes: the docs index lists are the
  * quiet ink with the accent kept to their markers, every accent on pricing resolves to one colour, and the
- * pricing cards' bodies share one ink. The rest of their look is the visual check's.
+ * pricing plan's lines share one ink. The rest of their look is the visual check's.
  */
 
 const THEMES = ["light", "dark"] as const;
@@ -19,14 +19,14 @@ const inks = (locator: Locator): Promise<string[]> =>
     nodes.map((node) => getComputedStyle(node).color),
   );
 
-/** The ink of each pricing card's body: the licence line's words, or the card's own text. */
+/** The ink of each line the plan card includes: the licence line's words, the self-host line and the commitment. */
 async function cardBodies(page: Page): Promise<string[]> {
-  const facts = page.getByTestId("pricing-facts");
-  const bodies = CARDS.map((card) =>
-    "licence" in card.body
-      ? colour(page, "[data-testid=pricing-facts] [data-licence-line]")
-      : inks(facts.getByText(card.body.text)),
-  );
+  const plan = page.getByTestId("pricing-plan");
+  const bodies = [
+    colour(page, "[data-testid=pricing-plan] [data-licence-line]"),
+    ...CARDS.flatMap((card) => ("text" in card.body ? [inks(plan.getByText(card.body.text))] : [])),
+    inks(plan.getByText(COMMITMENT.text)),
+  ];
   return (await Promise.all(bodies)).flat();
 }
 
@@ -52,10 +52,10 @@ for (const theme of THEMES) {
       expect(current).not.toBe(ink);
     });
 
-    test("pricing has one accent and its card bodies share one ink", async ({ page }) => {
+    test("pricing has one accent and its plan's lines share one ink", async ({ page }) => {
       await open(page, "/pixelslash/pricing");
       const links = await colour(page, "[data-testid=licence-brief] a, [data-testid=contact-line] a");
-      const icons = await colour(page, "[data-testid=pricing-facts] svg");
+      const icons = await colour(page, "[data-testid=pricing-plan] svg");
       expect(links.length).toBeGreaterThan(0);
       expect(icons.length).toBeGreaterThan(0);
       expect(new Set([...links, ...icons]).size).toBe(1);
@@ -64,7 +64,7 @@ for (const theme of THEMES) {
       const [brief] = await colour(page, "[data-testid=licence-brief]");
       expect(contact).toBe(brief);
       const bodies = await cardBodies(page);
-      expect(bodies.length).toBeGreaterThan(1);
+      expect(bodies).toHaveLength(3);
       expect(new Set(bodies).size).toBe(1);
     });
   });

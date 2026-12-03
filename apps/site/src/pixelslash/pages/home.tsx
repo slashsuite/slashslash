@@ -3,12 +3,12 @@ import {
   CallToAction,
   Card,
   CardGrid,
-  CardGridRow,
   CodeBlock,
   Container,
   Lead,
   Pill,
   Section,
+  SideColumn,
   Stack,
   Step,
   Steps,
@@ -26,6 +26,7 @@ import { LicenceLine } from "#/shell/licence-line";
 import { Rich } from "#/shell/rich-text";
 import { SECTIONS } from "#/shell/sections";
 import { SlashDemo } from "#/pixelslash/demo";
+import { CardGridSpan } from "#/stand-ins/card-grid-span";
 import { CentredHero, CentredRow } from "#/stand-ins/centred-hero";
 
 /*
@@ -246,10 +247,10 @@ function Hero(): ReactNode {
 
 function HowItRuns(): ReactNode {
   return (
-    <Section size="lg" title="Three steps, all on your machine">
-      <Text>
-        {IN_PLACE.text} <TextLink href={psHref("/compare")}>Where it is still behind</TextLink>.
-      </Text>
+    <Section
+      title="Three steps, all on your machine"
+      description={<>{IN_PLACE.text} <TextLink href={psHref("/compare")}>Where it is still behind</TextLink>.</>}
+    >
       <Steps size="lg">
         {STEPS.map((step) => (
           <Step key={step.title} title={step.title}>
@@ -261,39 +262,44 @@ function HowItRuns(): ReactNode {
   );
 }
 
-/** The feature cards, three to a row; one left alone in the last row spans it (`CardGridRow`). */
+/** The feature cards that span two columns, by index, and the breakpoint each spans from. */
+const SPANS = new Map([[0, "sm"], [FEATURES.length - 1, "lg"]] as const);
+
+/**
+ * The feature cards, two columns from sm and three from lg. Seven fill no even grid, so the first spans two
+ * from sm and the last from lg (`CardGridSpan`): at lg a wide card and a narrow one, three, then a narrow one
+ * and a wide one; at sm the first alone, then pairs.
+ */
 function Features(): ReactNode {
-  const cards = FEATURES.map((feature) => (
-    <Card key={feature.title} href={psHref(feature.href)} icon={feature.icon} size="lg" title={feature.title}>
-      <Rich text={feature.body.text} />
-    </Card>
+  const cards = FEATURES.map((feature, index) => (
+    <CardGridSpan key={feature.title} from={SPANS.get(index)}>
+      <Card href={psHref(feature.href)} icon={feature.icon} size="lg" title={feature.title} titleStyle="name">
+        <Rich text={feature.body.text} />
+      </Card>
+    </CardGridSpan>
   ));
   return (
-    <Section size="lg" title="What it does">
-      <CardGrid columns={3} data-testid="feature-grid">
-        {cards.length % 3 === 1 ? [...cards.slice(0, -1), <CardGridRow key="wide">{cards.at(-1)}</CardGridRow>] : cards}
-      </CardGrid>
+    <Section title="What it does">
+      <CardGrid columns={3} data-testid="feature-grid">{cards}</CardGrid>
     </Section>
   );
 }
 
 function Install(): ReactNode {
+  const about = (
+    <Stack gap="sm">
+      <Text><Rich text={INSTALL.npm.text} /></Text>
+      <Text>
+        <Rich text={INSTALL.clone.text} />{" "}
+        {REPO_PUBLIC ? <TextLink href={REPO_URL}>the repository</TextLink> : "the repository"}.
+      </Text>
+    </Stack>
+  );
   return (
-    <Section size="lg" title="Install it from npm">
-      <div className="grid items-start gap-10 lg:grid-cols-[2fr_3fr]">
-        <Stack gap="sm">
-          <Text>
-            <Rich text={INSTALL.npm.text} />
-          </Text>
-          <Text>
-            <Rich text={INSTALL.clone.text} />{" "}
-            {REPO_PUBLIC ? <TextLink href={REPO_URL}>the repository</TextLink> : "the repository"}.
-          </Text>
-        </Stack>
-        <div className="min-w-0">
-          <CodeBlock label="bash" language="bash" lines={[...COMMANDS]} overflow="wrap" copy />
-        </div>
-      </div>
+    <Section title="Install it from npm">
+      <SideColumn side="start" asideWidth="third" aside={about}>
+        <CodeBlock label="bash" language="bash" lines={[...COMMANDS]} overflow="wrap" copy />
+      </SideColumn>
     </Section>
   );
 }
@@ -307,9 +313,7 @@ function Local(): ReactNode {
       actions={
         <>
           <Button href={psHref("/how-it-works")}>How it works</Button>
-          <Button href={psHref("/security")} variant="outline">
-            Security
-          </Button>
+          <Button href={psHref("/security")} variant="outline">Security</Button>
         </>
       }
     />

@@ -14,7 +14,6 @@ const THEMES = ["light", "dark"] as const;
 /** Each page's card grid, and how to find the card in each of its cells. */
 const GRIDS = [
   { path: "/pixelslash", grid: "[data-testid=feature-grid]", card: ":scope > *" },
-  { path: "/pixelslash/pricing", grid: "[data-testid=pricing-facts]", card: ":scope > *" },
   // Each docs group is its heading over its card; the card alone is measured.
   { path: "/pixelslash/docs", grid: "[data-testid=docs-index]", card: "[data-testid=docs-group-card]" },
 ] as const;

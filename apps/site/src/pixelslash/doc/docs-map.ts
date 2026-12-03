@@ -5,7 +5,9 @@
  * here is cut out of its H2 and shown on this page instead. A test (docs.built.test.tsx) fails when an
  * H2 of cli.md is on no page, on two, or a listed heading no longer exists, so this cannot rot.
  *
- * Ported from PixelSlash's site, words, slugs, groups and order unchanged. Plain data only:
+ * Ported from PixelSlash's site, words, slugs, groups and order unchanged, except that the /docs landing
+ * lists the first page of the CI and the review groups under Get started (`START_WITH`), so its order
+ * there differs from PixelSlash's own site; the nav and the previous and next links keep it. Plain data only:
  * scripts/fetch-sources.ts reads it to fetch each page's file, pages/pixelslash/docs/[slug].astro
  * builds a page per entry, and the Concepts and Help pages live in docs-map-guides.ts so this list
  * stays readable.
@@ -305,6 +307,19 @@ export const SELF_HOST_HREF = "/pixelslash/self-host";
 export const EXTRA_NAV: readonly { group: GroupId; title: string; href: string }[] = [
   { group: "ci", title: "Self-host the review app", href: SELF_HOST_HREF },
 ];
+
+/**
+ * The groups whose first listed page the /docs landing shows under Get started instead of under its own
+ * group, so a newcomer finds getting started, CI and the review app first. The nav keeps every page in
+ * its own group.
+ */
+export const START_WITH: readonly GroupId[] = ["ci", "review"];
+
+/** The group the /docs landing lists `page` under: Get started for the first page of a `START_WITH` group, else its own. */
+export function indexGroup(page: DocPageDef): GroupId {
+  const first = LISTED_PAGES.find((listed) => listed.group === page.group);
+  return START_WITH.includes(page.group) && first?.slug === page.slug ? "start" : page.group;
+}
 
 export function findPage(slug: string): DocPageDef | undefined {
   return DOC_PAGES.find((page) => page.slug === slug);

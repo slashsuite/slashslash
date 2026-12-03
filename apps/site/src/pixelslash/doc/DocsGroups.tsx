@@ -1,6 +1,6 @@
 import { Card, Icon, Stack, SubsectionHeading, Text, TextLink } from "@slashsuite/ui-react";
 import type { ReactNode } from "react";
-import { EXTRA_NAV, GROUPS, LISTED_PAGES } from "#/pixelslash/doc/docs-map";
+import { EXTRA_NAV, GROUPS, LISTED_PAGES, indexGroup } from "#/pixelslash/doc/docs-map";
 import { DOCS } from "#/pixelslash/doc/resolve-links";
 
 /** A group with more than this many listed links always spans the row. */
@@ -73,11 +73,12 @@ function GroupBody({ summary, links, long }: { summary: string; links: readonly 
  * more than 4 links in two columns, and sets 4 or fewer beside its summary, so its right half is never empty. Each group is a grid of its heading over a card that fills the
  * rest, so the cards in one row end level. Each link is the quiet ink with an accent chevron, so the landing is not a wall of
  * accent where everything looks clickable at once. A site page that sits in the docs nav (`EXTRA_NAV`) is a link in its group's card
- * after the group's pages, drawn as a page link is, and counts towards the group's length.
+ * after the group's pages, drawn as a page link is, and counts towards the group's length. Get started also
+ * lists the first page of the CI and review groups (`indexGroup`).
  */
 export function DocsGroupGrid(): ReactNode {
   const links = GROUPS.map((group) => [
-    ...LISTED_PAGES.filter((page) => page.group === group.id).map((page) => ({
+    ...LISTED_PAGES.filter((page) => indexGroup(page) === group.id).map((page) => ({
       key: page.slug,
       href: `${DOCS}/${page.slug}`,
       title: page.title,

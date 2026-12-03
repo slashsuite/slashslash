@@ -1,4 +1,4 @@
-import { Container, Text, TextLink } from "@slashsuite/ui-react";
+import { Text, TextLink } from "@slashsuite/ui-react";
 import { type CSSProperties, type KeyboardEvent, type ReactNode, useRef, useState, useSyncExternalStore } from "react";
 import { SceneBuilder } from "#/how-it-works/scenes-builder";
 import { SceneArchitect, SceneMuse } from "#/how-it-works/scenes-early";
@@ -287,9 +287,7 @@ function Storybook(): ReactNode {
 export function StorybookSection(): ReactNode {
   return (
     <section className="py-12" aria-label={STORYBOOK_LABEL} data-home-section="storybook">
-      <Container>
-        <Storybook />
-      </Container>
+      <Storybook />
     </section>
   );
 }

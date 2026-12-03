@@ -1,4 +1,4 @@
-import { Container, Section, Text } from "@slashsuite/ui-react";
+import { Section, Text } from "@slashsuite/ui-react";
 import type { ReactNode } from "react";
 import { STANDS, VIEW, VIEW_QUESTIONS } from "#/content/story";
 import { ContactLine } from "#/shell/contact-line";
@@ -13,11 +13,9 @@ import { Rich } from "#/shell/rich-text";
 export function HomeSection({ id, title, children }: { id: string; title: string; children: ReactNode }): ReactNode {
   return (
     <div className="py-12" data-home-section={id}>
-      <Container>
-        <Section id={id} title={title} level={2}>
-          {children}
-        </Section>
-      </Container>
+      <Section id={id} title={title} level={2}>
+        {children}
+      </Section>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Button, Card, Container, Lead, ListRow, Pill, Stack, Step, Steps, Text } from "@slashsuite/ui-react";
+import { Button, Card, Lead, ListRow, Pill, Stack, Step, Steps, Text } from "@slashsuite/ui-react";
 import type { ReactNode } from "react";
 import type { Claim } from "#/content/facts";
 import { STAGES, STAGE_TONE } from "#/content/stages";
@@ -18,23 +18,21 @@ import { CentredHero, CentredRow } from "#/stand-ins/centred-hero";
 function HomeHero(): ReactNode {
   return (
     <section className="hero-ground" aria-label="Introduction">
-      <Container>
-        <div className="pt-12 pb-8 md:pt-16">
-          <CentredHero title={HERO.title.text}>
-            <Lead>{HERO.lead.text}</Lead>
-            <CentredRow>
-              <Button href="/how-it-works" size="lg">
-                See how it works
-              </Button>
-              <Button href="#tools" variant="outline" size="lg">
-                Explore the products
-              </Button>
-            </CentredRow>
-          </CentredHero>
-          {/* The full column, so the strip lines up with the pipeline below. */}
-          <HeroPanes />
-        </div>
-      </Container>
+      <div className="pt-12 pb-8 md:pt-16">
+        <CentredHero title={HERO.title.text}>
+          <Lead>{HERO.lead.text}</Lead>
+          <CentredRow>
+            <Button href="/how-it-works" size="lg">
+              See how it works
+            </Button>
+            <Button href="#tools" variant="outline" size="lg">
+              Explore the products
+            </Button>
+          </CentredRow>
+        </CentredHero>
+        {/* The full column, so the strip lines up with the pipeline below. */}
+        <HeroPanes />
+      </div>
     </section>
   );
 }

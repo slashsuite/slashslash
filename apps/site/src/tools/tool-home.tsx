@@ -6,7 +6,6 @@ import {
   CardGrid,
   Cluster,
   Code,
-  Container,
   Lead,
   Pill,
   Section,
@@ -73,29 +72,27 @@ function Licence({ tool, licence }: { tool: Tool; licence: Claim | undefined }):
 function Hero({ tool, heroCode }: { tool: Tool; heroCode: ReactNode }): ReactNode {
   return (
     <section id={tool.key} className="hero-ground">
-      <Container>
-        <div className="pt-12 pb-4 md:pt-16">
-          <CentredHero overline={<Lockup tool={tool} />} title={promiseOf(tool)}>
-            <StageLine tool={tool} />
-            <Lead>{tool.lead.text}</Lead>
-            <Licence tool={tool} licence={tool.licence} />
-            <CentredRow>
-              <Button href="#try-it" size="lg">
-                Try it
+      <div className="pt-12 pb-4 md:pt-16">
+        <CentredHero overline={<Lockup tool={tool} />} title={promiseOf(tool)}>
+          <StageLine tool={tool} />
+          <Lead>{tool.lead.text}</Lead>
+          <Licence tool={tool} licence={tool.licence} />
+          <CentredRow>
+            <Button href="#try-it" size="lg">
+              Try it
+            </Button>
+            {tool.heroLink === undefined ? null : (
+              <Button href={tool.heroLink.href} variant="outline" size="lg">
+                {tool.heroLink.label}
               </Button>
-              {tool.heroLink === undefined ? null : (
-                <Button href={tool.heroLink.href} variant="outline" size="lg">
-                  {tool.heroLink.label}
-                </Button>
-              )}
-              <Button href={tool.repo} variant="outline" size="lg">
-                Repository on GitHub
-              </Button>
-            </CentredRow>
-            {heroCode === undefined ? null : <div className="min-w-0 text-left">{heroCode}</div>}
-          </CentredHero>
-        </div>
-      </Container>
+            )}
+            <Button href={tool.repo} variant="outline" size="lg">
+              Repository on GitHub
+            </Button>
+          </CentredRow>
+          {heroCode === undefined ? null : <div className="min-w-0 text-left">{heroCode}</div>}
+        </CentredHero>
+      </div>
     </section>
   );
 }
@@ -167,44 +164,42 @@ export function ToolHome({
     <>
       <Hero tool={tool} heroCode={heroCode} />
       <div className="py-16">
-        <Container>
-          <Stack gap="xl">
-            {tool.proof === undefined ? null : (
-              <Section id="proof" size="lg" title={tool.proof.title}>
-                <Card size="lg">
-                  <Text>
-                    <Words text={tool.proof.text.text} />
-                  </Text>
-                </Card>
-              </Section>
-            )}
-            <WorksToday tool={tool} />
-            {tool.compared === undefined ? null : (
-              <Section id="compared" size="lg" title={tool.compared.title}>
-                <Text>{tool.compared.text.text}</Text>
-              </Section>
-            )}
-            <TryItSection tool={tool} tryIt={tryIt} />
-            <Section id="planned" size="lg" title={tool.headings?.planned ?? "Planned, not built"} description={tool.planned.lead}>
-              <Card>
-                <BulletList>
-                  {tool.planned.items.map((item) => (
-                    <BulletItem key={item.text}>{item.text}</BulletItem>
-                  ))}
-                </BulletList>
+        <Stack gap="xl">
+          {tool.proof === undefined ? null : (
+            <Section id="proof" size="lg" title={tool.proof.title}>
+              <Card size="lg">
+                <Text>
+                  <Words text={tool.proof.text.text} />
+                </Text>
               </Card>
             </Section>
-            <Section id="docs" size="lg" title="Read more">
-              <Cluster gap="sm">
-                {tool.links.map((link) => (
-                  <Button key={link.href} href={link.href} variant="outline">
-                    {link.label}
-                  </Button>
-                ))}
-              </Cluster>
+          )}
+          <WorksToday tool={tool} />
+          {tool.compared === undefined ? null : (
+            <Section id="compared" size="lg" title={tool.compared.title}>
+              <Text>{tool.compared.text.text}</Text>
             </Section>
-          </Stack>
-        </Container>
+          )}
+          <TryItSection tool={tool} tryIt={tryIt} />
+          <Section id="planned" size="lg" title={tool.headings?.planned ?? "Planned, not built"} description={tool.planned.lead}>
+            <Card>
+              <BulletList>
+                {tool.planned.items.map((item) => (
+                  <BulletItem key={item.text}>{item.text}</BulletItem>
+                ))}
+              </BulletList>
+            </Card>
+          </Section>
+          <Section id="docs" size="lg" title="Read more">
+            <Cluster gap="sm">
+              {tool.links.map((link) => (
+                <Button key={link.href} href={link.href} variant="outline">
+                  {link.label}
+                </Button>
+              ))}
+            </Cluster>
+          </Section>
+        </Stack>
       </div>
     </>
   );

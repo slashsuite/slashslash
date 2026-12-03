@@ -1,4 +1,4 @@
-import { Container, Section } from "@slashsuite/ui-react";
+import { Section } from "@slashsuite/ui-react";
 import type { ReactNode } from "react";
 
 /**
@@ -18,17 +18,15 @@ export function DevSection({
 }): ReactNode {
   return (
     <div className="py-12" data-dev-section={id}>
-      <Container>
-        <Section
-          id={id}
-          size="lg"
-          level={2}
-          title={title}
-          description={lead}
-        >
-          {children}
-        </Section>
-      </Container>
+      <Section
+        id={id}
+        size="lg"
+        level={2}
+        title={title}
+        description={lead}
+      >
+        {children}
+      </Section>
     </div>
   );
 }

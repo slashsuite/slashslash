@@ -1,7 +1,7 @@
 ---
 // /uislash/<slug>: one component page from the pinned uislash docs data and stories.
 import type { GetStaticPaths } from "astro";
-import { Container, copyScript } from "@slashsuite/ui-react";
+import { copyScript } from "@slashsuite/ui-react";
 import { componentPageOf, componentPages } from "@uislash-src/packages/ui-react/docs/components/index";
 import Slash from "#/layouts/Slash.astro";
 import { ComponentPage, contentsOf, neighbourLinksOf } from "#/uislash/ComponentPage";
@@ -24,18 +24,16 @@ const neighbours = neighbourLinksOf(page);
   <script slot="head" is:inline set:html={copyScript} />
   <SearchIsland slot="controls" client:load label="Search components" items={UISLASH_SEARCH_ITEMS} />
   <div class="py-8">
-    <Container>
-      <DocsFrame
-        client:load
-        pathname={Astro.url.pathname}
-        title={page.name}
-        description={page.summary}
-        contents={contentsOf(page)}
-        previous={neighbours.previous}
-        next={neighbours.next}
-      >
-        <ComponentPage page={page} />
-      </DocsFrame>
-    </Container>
+    <DocsFrame
+      client:load
+      pathname={Astro.url.pathname}
+      title={page.name}
+      description={page.summary}
+      contents={contentsOf(page)}
+      previous={neighbours.previous}
+      next={neighbours.next}
+    >
+      <ComponentPage page={page} />
+    </DocsFrame>
   </div>
 </Slash>

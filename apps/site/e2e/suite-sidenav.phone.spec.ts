@@ -1,4 +1,5 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { allVisible, GROUPS, PIXELSLASH_PAGES, SUMMARY } from "./sidenav.ts";
 
 /*
  * The site nav on a phone with script off: the Menu opens with Enter as a native popover and holds
@@ -8,17 +9,6 @@ import { expect, test, type Locator } from "@playwright/test";
  */
 
 test.use({ javaScriptEnabled: false });
-
-/** The groups in the site nav, in order: the suite's own pages, then each tool's. */
-const GROUPS = ["slashslash.build", "OmniSlash", "UISlash", "TaskSlash", "FlakeSlash", "PixelSlash", "ToggleSlash"];
-/** A group's summary, which reads its name alone. */
-const SUMMARY = new RegExp(`^(${GROUPS.map((name) => name.replace(".", "\\.")).join("|")})$`);
-const PIXELSLASH_PAGES = ["Overview", "How it works", "Compare", "Pricing", "Docs"];
-
-/** Every element `locator` matches is visible. */
-async function allVisible(locator: Locator): Promise<void> {
-  await Promise.all((await locator.all()).map(async (each) => expect(each).toBeVisible()));
-}
 
 test("the Menu on /pixelslash/pricing holds every group and works without script", async ({ page }) => {
   await page.goto("/pixelslash/pricing");

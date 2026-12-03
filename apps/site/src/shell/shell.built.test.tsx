@@ -6,7 +6,7 @@ import { PAGES } from "#/content/pages";
 import { PRODUCTS } from "#/content/products";
 import { HERO } from "#/content/story";
 import { renderToStaticMarkup } from "react-dom/server";
-import { SECTIONS, TOOL_KEYS, markFor } from "#/shell/sections";
+import { SECTIONS, markFor } from "#/shell/sections";
 import { SlashShell } from "#/shell/SlashShell";
 
 // The shell as it is built: the 404 page's header, rail and footer, the header and footer on every
@@ -36,8 +36,8 @@ const links = (html: string): { href: string; text: string }[] =>
 
 const notFound = (): string => built("404.html");
 
-/** The rail's groups in order: the suite's own pages, then each tool's. */
-const GROUPS = ["suite", ...TOOL_KEYS] as const;
+/** The rail's groups in order, written out so a reorder of SECTIONS fails here: the suite's own pages, then each tool's in pipeline order. */
+const GROUPS = ["suite", "omnislash", "uislash", "taskslash", "flakeslash", "pixelslash", "toggleslash"] as const;
 
 describe("the shell on the 404 page", () => {
   // What a reader with JavaScript off gets: no script swaps the scope.

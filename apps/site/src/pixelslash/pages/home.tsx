@@ -3,7 +3,6 @@ import {
   CallToAction,
   Card,
   CardGrid,
-  CardGridRow,
   CodeBlock,
   Container,
   Lead,
@@ -26,6 +25,7 @@ import { LicenceLine } from "#/shell/licence-line";
 import { Rich } from "#/shell/rich-text";
 import { SECTIONS } from "#/shell/sections";
 import { SlashDemo } from "#/pixelslash/demo";
+import { CardGridSpan } from "#/stand-ins/card-grid-span";
 import { CentredHero, CentredRow } from "#/stand-ins/centred-hero";
 
 /*
@@ -261,18 +261,25 @@ function HowItRuns(): ReactNode {
   );
 }
 
-/** The feature cards, three to a row; one left alone in the last row spans it (`CardGridRow`). */
+/** The feature cards that span two columns, by index, and the breakpoint each spans from. */
+const SPANS = new Map([[0, "sm"], [FEATURES.length - 1, "lg"]] as const);
+
+/**
+ * The feature cards, two columns from sm and three from lg. Seven fill no even grid, so the first spans two
+ * from sm and the last from lg (`CardGridSpan`): at lg a wide card and a narrow one, three, then a narrow one
+ * and a wide one; at sm the first alone, then pairs.
+ */
 function Features(): ReactNode {
-  const cards = FEATURES.map((feature) => (
-    <Card key={feature.title} href={psHref(feature.href)} icon={feature.icon} size="lg" title={feature.title}>
-      <Rich text={feature.body.text} />
-    </Card>
+  const cards = FEATURES.map((feature, index) => (
+    <CardGridSpan key={feature.title} from={SPANS.get(index)}>
+      <Card href={psHref(feature.href)} icon={feature.icon} size="lg" title={feature.title} titleStyle="name">
+        <Rich text={feature.body.text} />
+      </Card>
+    </CardGridSpan>
   ));
   return (
     <Section title="What it does">
-      <CardGrid columns={3} data-testid="feature-grid">
-        {cards.length % 3 === 1 ? [...cards.slice(0, -1), <CardGridRow key="wide">{cards.at(-1)}</CardGridRow>] : cards}
-      </CardGrid>
+      <CardGrid columns={3} data-testid="feature-grid">{cards}</CardGrid>
     </Section>
   );
 }
@@ -307,9 +314,7 @@ function Local(): ReactNode {
       actions={
         <>
           <Button href={psHref("/how-it-works")}>How it works</Button>
-          <Button href={psHref("/security")} variant="outline">
-            Security
-          </Button>
+          <Button href={psHref("/security")} variant="outline">Security</Button>
         </>
       }
     />

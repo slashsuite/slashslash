@@ -23,6 +23,9 @@ const GRIDS = [
 /** How much wider a section's bare right side may be than its left, as a share of its width. */
 const LEAN = 0.25;
 
+/** A tablet, where the feature grid has two columns. */
+const TABLET = { width: 800, height: 900 } as const;
+
 /** Tolerance in CSS pixels. */
 const SLACK = 2;
 
@@ -94,6 +97,23 @@ for (const theme of THEMES) {
         }
       });
     }
+
+    test("no feature card fills a row alone, and at a tablet width every row still fills the grid", async ({ page }) => {
+      await open(page, "/pixelslash");
+      const [features] = GRIDS;
+      const measure = async (): Promise<{ whole: Box; cards: Box[] }> => ({
+        whole: await box(page.locator(features.grid)),
+        cards: await boxes(page.locator(features.grid).locator(features.card)),
+      });
+      const wide = await measure();
+      expect(wide.cards).toHaveLength(7);
+      for (const card of wide.cards) expect(wide.whole.width - card.width).toBeGreaterThan(SLACK);
+      await page.setViewportSize(TABLET);
+      const { whole, cards } = await measure();
+      for (const row of rows(cards).map((r) => r.map((i) => cards[i] ?? whole))) {
+        expect(right(whole) - Math.max(...row.map(right))).toBeLessThanOrEqual(SLACK);
+      }
+    });
 
     test("no docs group card is near empty, beside a full one or across the row", async ({ page }) => {
       await open(page, "/pixelslash/docs");

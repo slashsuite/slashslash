@@ -246,7 +246,7 @@ function Hero(): ReactNode {
 
 function HowItRuns(): ReactNode {
   return (
-    <Section size="lg" title="Three steps, all on your machine">
+    <Section title="Three steps, all on your machine">
       <Text>
         {IN_PLACE.text} <TextLink href={psHref("/compare")}>Where it is still behind</TextLink>.
       </Text>
@@ -269,7 +269,7 @@ function Features(): ReactNode {
     </Card>
   ));
   return (
-    <Section size="lg" title="What it does">
+    <Section title="What it does">
       <CardGrid columns={3} data-testid="feature-grid">
         {cards.length % 3 === 1 ? [...cards.slice(0, -1), <CardGridRow key="wide">{cards.at(-1)}</CardGridRow>] : cards}
       </CardGrid>
@@ -279,7 +279,7 @@ function Features(): ReactNode {
 
 function Install(): ReactNode {
   return (
-    <Section size="lg" title="Install it from npm">
+    <Section title="Install it from npm">
       <div className="grid items-start gap-10 lg:grid-cols-[2fr_3fr]">
         <Stack gap="sm">
           <Text>

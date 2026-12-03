@@ -6,10 +6,10 @@ import { PAGES } from "#/content/pages";
 import { PRODUCTS } from "#/content/products";
 import { HERO } from "#/content/story";
 import { renderToStaticMarkup } from "react-dom/server";
-import { SECTIONS, markFor } from "#/shell/sections";
+import { SECTIONS, TOOL_KEYS, markFor } from "#/shell/sections";
 import { SlashShell } from "#/shell/SlashShell";
 
-// The shell as it is built: the 404 page's header, switcher and footer, the header and footer on every
+// The shell as it is built: the 404 page's header, rail and footer, the header and footer on every
 // page, and the stylesheet that defines every section's scopes.
 
 const DIST = resolve(import.meta.dirname, "../../dist");
@@ -36,6 +36,9 @@ const links = (html: string): { href: string; text: string }[] =>
 
 const notFound = (): string => built("404.html");
 
+/** The rail's groups in order: the suite's own pages, then each tool's. */
+const GROUPS = ["suite", ...TOOL_KEYS] as const;
+
 describe("the shell on the 404 page", () => {
   // What a reader with JavaScript off gets: no script swaps the scope.
   test("<html> is built in the suite's light scope, and not its dark one", () => {
@@ -54,17 +57,23 @@ describe("the shell on the 404 page", () => {
     expect(links(headers[0] ?? "")[0]).toEqual({ href: "/", text: SECTIONS.suite.name });
   });
 
-  test("the switcher, named Tools, links each tool's home in pipeline order and no other", () => {
-    const nav = elements(notFound(), "nav").find((n) => /aria-label="Tools"/.test(n));
-    expect(nav, "no nav named Tools").toBeDefined();
-    expect(links(nav ?? "")).toEqual([
-      { href: "/omnislash", text: "OmniSlash" },
-      { href: "/uislash", text: "UISlash" },
-      { href: "/taskslash", text: "TaskSlash" },
-      { href: "/flakeslash", text: "FlakeSlash" },
-      { href: "/pixelslash", text: "PixelSlash" },
-      { href: "/toggleslash", text: "ToggleSlash" },
-    ]);
+  test("one rail, named Site, whose groups are the suite then each tool in pipeline order, each with its pages, and no nav named Tools", () => {
+    const html = notFound();
+    const rails = elements(html, "aside").filter((aside) => /aria-label="Site"/.test(aside));
+    expect(rails).toHaveLength(1);
+    const rail = rails[0] ?? "";
+    expect(elements(rail, "summary").map(text)).toEqual(GROUPS.map((key) => SECTIONS[key].name));
+    expect(elements(rail, "details").map((group) => links(group).map((link) => link.href))).toEqual(
+      GROUPS.map((key) => SECTIONS[key].pages.map((page) => page.href)),
+    );
+    expect(elements(html, "nav").filter((nav) => /aria-label="Tools"/.test(nav))).toEqual([]);
+  });
+
+  test("the suite's group is the one open in the rail, and none of its pages is current", () => {
+    const rail = elements(notFound(), "aside").find((aside) => /aria-label="Site"/.test(aside)) ?? "";
+    const open = elements(rail, "details").filter((group) => /^<details\b[^>]*\sopen/.test(group));
+    expect(open.map((group) => text(elements(group, "summary")[0] ?? ""))).toEqual([SECTIONS.suite.name]);
+    expect(rail).not.toContain('aria-current="page"');
   });
 
   test("the footer names each tool's own licence in its facts file's words: UISlash and TaskSlash are MIT, the others Elastic License 2.0", () => {
@@ -153,17 +162,18 @@ describe("the shell on a tool's page", () => {
       <p>page</p>
     </SlashShell>,
   );
-  const current = (label: string): string[] =>
-    elements(html, "nav")
-      .filter((nav) => nav.includes(`aria-label="${label}"`))
-      .flatMap((nav) => links(nav.replace(/<a\b(?![^>]*aria-current="page")[^>]*>[\s\S]*?<\/a>/g, "")))
-      .map((link) => link.href);
+  const rail = elements(html, "aside").find((aside) => /aria-label="Site"/.test(aside)) ?? "";
 
-  test("the tool's tab is current in the switcher", () => {
-    expect(new Set(current("Tools"))).toEqual(new Set([SECTIONS.pixelslash.home]));
+  test("the tool's group is the only one open in the rail", () => {
+    const open = elements(rail, "details").filter((group) => /^<details\b[^>]*\sopen/.test(group));
+    expect(open.map((group) => text(elements(group, "summary")[0] ?? ""))).toEqual([SECTIONS.pixelslash.name]);
   });
 
-  test("the page's entry is current in the tool's own row", () => {
-    expect(new Set(current(SECTIONS.pixelslash.name))).toEqual(new Set(["/pixelslash/pricing"]));
+  test("the page's entry is the only current link in the rail", () => {
+    const current = [...rail.matchAll(/<a\b[^>]*>/g)]
+      .map((m) => m[0])
+      .filter((a) => /\saria-current="page"/.test(a))
+      .map((a) => a.match(/\bhref="([^"]*)"/)?.[1]);
+    expect(current).toEqual(["/pixelslash/pricing"]);
   });
 });

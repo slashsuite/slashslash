@@ -1,7 +1,7 @@
 /**
  * The site's sections: the suite and each tool with a page. Each names the pair of @slashsuite/themes
- * scopes its pages wear (light and dark), its mark, its home and, for a tool, its own pages for the
- * second header row. The shell, the layout and the head script read only this.
+ * scopes its pages wear (light and dark), its mark, its home and its own pages, its group in the
+ * shell's rail. The shell, the layout and the head script read only this.
  */
 import { FLAKESLASH_REPO_URL } from "#/content/flakeslash";
 import { SITE_NAME } from "#/content/site";
@@ -21,7 +21,7 @@ export type Section = {
   mark: string;
   name: string;
   home: string;
-  /** The tool's own pages, the header's second row. Empty for the suite. */
+  /** The section's own pages, the links of its group in the rail. */
   pages: readonly SubPage[];
 };
 
@@ -116,7 +116,7 @@ export function isSectionKey(key: string): key is SectionKey {
   return Object.hasOwn(SECTIONS, key);
 }
 
-/** The tools in the switcher: every section but the suite, in SECTIONS' order. */
+/** The tools in the rail, after the suite: every section but the suite, in SECTIONS' order. */
 export const TOOL_KEYS = Object.keys(SECTIONS)
   .filter(isSectionKey)
   .filter((key): key is Exclude<SectionKey, "suite"> => key !== "suite");

@@ -1,4 +1,4 @@
-import { AppShell, AppShellBrand, Caption, Cluster, ColourSchemeToggle, Show, Tabs, TextLink } from "@slashsuite/ui-react";
+import { AppShell, AppShellBrand, Caption, Cluster, ColourSchemeToggle, TextLink, type AppShellNavGroup } from "@slashsuite/ui-react";
 import type { ReactNode } from "react";
 import { licenceOf } from "#/content/facts";
 import { PRODUCTS } from "#/content/products";
@@ -7,6 +7,9 @@ import { LANDING_HEADLINE } from "#/content/story";
 import { TRADEMARK } from "#/pixelslash/content/trademark";
 import { FooterColumns } from "#/stand-ins/footer-columns";
 import { SECTIONS, TOOL_KEYS, isSectionKey, markFor, type SectionKey } from "#/shell/sections";
+
+/** The groups in the rail: the suite's own pages first, then each tool's in pipeline order. */
+const GROUP_KEYS = ["suite", ...TOOL_KEYS] as const satisfies readonly SectionKey[];
 
 /** A mark beside a name: decoration, so the name alone is read out. */
 function Marked({ mark, children }: { mark: string; children: ReactNode }): ReactNode {
@@ -18,15 +21,9 @@ function Marked({ mark, children }: { mark: string; children: ReactNode }): Reac
   );
 }
 
-/** The suite's lockup: its mark and its name, one link home. In the header, the wordmark folds at tablet widths (md to lg) so all six tools fit one row. */
-function Lockup({ compactOnTablet = false }: { compactOnTablet?: boolean }): ReactNode {
-  return (
-    <AppShellBrand
-      href="/"
-      logo={<img src={SECTIONS.suite.mark} alt="" width={24} height={24} />}
-      label={compactOnTablet ? <span className="md:sr-only lg:not-sr-only">{SITE_NAME}</span> : SITE_NAME}
-    />
-  );
+/** The suite's lockup: its mark and its name, one link home. */
+function Lockup(): ReactNode {
+  return <AppShellBrand href="/" logo={<img src={SECTIONS.suite.mark} alt="" width={24} height={24} />} label={SITE_NAME} />;
 }
 
 /** Every product with its mark: a tool with a page links there, a planned one says so, any other is named only. */
@@ -119,11 +116,12 @@ function Footer(): ReactNode {
 }
 
 /**
- * The one shell every Slash page sits in: the suite's lockup home, the tool switcher, the controls,
- * then on a tool's page its own pages, which from md sit in the header's one row after the tools, and
- * one footer. Below md the switcher and the pages fold into the kit's Menu. The kit folds a row that
- * runs short from md only once it hydrates, and this shell does not, so such a row scrolls sideways. Rendered to static HTML: the theme toggle is wired by
- * the layout's inline script, so the shell hydrates nothing.
+ * The one shell every Slash page sits in. The top bar holds the suite's lockup home, the page's own
+ * controls and the theme toggle. The suite and each tool, with its pages, are groups in the kit's
+ * sidenav: a rail left of the page from lg, and in the Menu below it. The page's group is open and its
+ * page marked current; every other group opens from its summary. Rendered to static HTML that works
+ * with no script: the groups are native details, and the theme toggle is wired by the layout's inline
+ * script, so the shell hydrates nothing.
  */
 export function SlashShell({
   section,
@@ -132,7 +130,7 @@ export function SlashShell({
   children,
 }: {
   section: SectionKey;
-  /** The page's own path, to mark its sub-nav entry current. */
+  /** The page's own path, to mark its entry in the rail current. */
   path: string;
   /** Optional extra header controls placed before the colour scheme toggle (e.g. SiteSearch on /uislash). */
   controls?: ReactNode;
@@ -141,46 +139,29 @@ export function SlashShell({
   const current = SECTIONS[section];
   const light = current.day;
   const dark = current.night;
-  const switcher = (
-    <Tabs
-      label="Tools"
-      quietMarks
-      items={TOOL_KEYS.map((key) => ({
-        // The marks show from lg; below it the names stand alone, so every tool fits one row on a tablet.
-        label: (
-          <Cluster as="span" gap="xs" wrap={false}>
-            <Show from="lg" as="span">
-              <img src={SECTIONS[key].mark} alt="" width={16} height={16} />
-            </Show>
-            {SECTIONS[key].name}
-          </Cluster>
-        ),
-        href: SECTIONS[key].home,
-        selected: key === section,
-      }))}
-    />
-  );
-  const subnav =
-    current.pages.length > 0 ? (
-      <Tabs
-        label={current.name}
-        items={current.pages.map((page) => {
-          const tab = {
-            label: page.label,
-            href: page.href,
-            // A tab is current on its own page and, but for the section's home, on the pages under it (each docs page under Docs).
-            selected: page.href === path || (page.href !== current.home && path.startsWith(`${page.href}/`)),
-          };
-          return "external" in page ? Object.assign(tab, { external: true }) : tab;
-        })}
-      />
-    ) : undefined;
+  const sidenav: AppShellNavGroup[] = GROUP_KEYS.map((key) => {
+    const group = SECTIONS[key];
+    return {
+      label: group.name,
+      mark: <img src={group.mark} alt="" width={16} height={16} />,
+      current: key === section,
+      items: group.pages.map((page) => {
+        const item = {
+          label: page.label,
+          href: page.href,
+          // Current only in the page's own group: on its own page and, but for the section's home, on the pages under it (each docs page under Docs).
+          selected:
+            key === section && (page.href === path || (page.href !== group.home && path.startsWith(`${page.href}/`))),
+        };
+        return "external" in page ? Object.assign(item, { external: true }) : item;
+      }),
+    };
+  });
   const toggle = <ColourSchemeToggle schemes={{ light, dark }} size="sm" data-scheme-toggle="" />;
   return (
     <AppShell
-      brand={<Lockup compactOnTablet />}
-      nav={switcher}
-      {...(subnav ? { subnav } : {})}
+      brand={<Lockup />}
+      sidenav={sidenav}
       controls={
         controls !== undefined ? (
           <Cluster as="span" gap="xs" wrap={false}>
@@ -192,7 +173,6 @@ export function SlashShell({
         )
       }
       footer={<Footer />}
-      subnavPlacement="row"
       bleed="full"
     >
       {children}

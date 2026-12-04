@@ -1,0 +1,191 @@
+name: Facts pin
+
+# Keeps apps/site/facts.sha.json on each product's main. Every hour it compares each product's pin with
+# that product's main; when FACTS.md has changed there, it moves that product's pin on branch
+# bot/facts-pin, opens a pull request, runs the full gate here, merges the pull request when the gate
+# is green and starts the deploy. A pin whose FACTS.md did not change stays where it is. The products
+# are the keys of facts.sha.json, each fetched from slashsuite/<product>, as fetch-sources.ts does.
+#
+# The site's tests hold every product claim to these files, so a FACTS.md that drops a claim the site
+# still makes turns the gate red: the pull request stays open with the failure in its body.
+#
+# Events made with GITHUB_TOKEN start no workflow runs (but for a dispatch), so ci.yml never runs on
+# the bot's pull request and the merge starts no deploy. That is why this job runs the gate itself
+# and dispatches deploy.yml. It changes the pin file and nothing else.
+#
+# By hand: `gh workflow run facts-pin.yml`.
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: facts-pin
+  cancel-in-progress: false
+
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    env:
+      PINS: apps/site/facts.sha.json
+      BRANCH: bot/facts-pin
+      # As in ci.yml: moon diffs against the base branch, which needs the full history, and reads
+      # the shared cache with the read token only.
+      MOON_BASE: origin/main
+      MOON_REMOTE_TOKEN: ${{ secrets.MOON_CACHE_READ_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: .bun-version
+
+      - name: Check
+        id: check
+        run: |
+          set -euo pipefail
+          # Through a file, so a failing jq stops the job instead of leaving the list empty.
+          jq -r 'keys_unsorted[]' "$PINS" > "$RUNNER_TEMP/products.txt"
+          mapfile -t PRODUCTS < "$RUNNER_TEMP/products.txt"
+          if [ "${#PRODUCTS[@]}" -eq 0 ]; then
+            echo "::error::$PINS names no products"
+            exit 1
+          fi
+          cp "$PINS" "$RUNNER_TEMP/pins.json"
+          : > "$RUNNER_TEMP/moved.md"
+          MOVED=()
+          for P in "${PRODUCTS[@]}"; do
+            REPO="https://github.com/slashsuite/$P"
+            OLD=$(jq -r --arg p "$P" '.[$p]' "$PINS")
+            NEW=$(git ls-remote "$REPO" refs/heads/main | cut -f1)
+            if [[ ! $NEW =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::could not read $P main: '$NEW'"
+              exit 1
+            fi
+            if [ "$OLD" = "$NEW" ]; then
+              echo "$P: up to date at $NEW"
+              continue
+            fi
+            # Commits and trees only, enough to tell whether FACTS.md changed. The pin is fetched by
+            # name as well, so a pin that is no longer on main still compares.
+            BARE="$RUNNER_TEMP/$P.git"
+            git init -q --bare "$BARE"
+            git -C "$BARE" fetch -q --filter=blob:none "$REPO" refs/heads/main "$OLD"
+            if [ -z "$(git -C "$BARE" diff --name-only --no-renames "$OLD" "$NEW" -- FACTS.md)" ]; then
+              echo "$P: FACTS.md did not change between $OLD and $NEW"
+              continue
+            fi
+            echo "$P: FACTS.md changed, $OLD to $NEW"
+            jq --arg p "$P" --arg sha "$NEW" '.[$p] = $sha' "$RUNNER_TEMP/pins.json" > "$RUNNER_TEMP/pins.next.json"
+            mv "$RUNNER_TEMP/pins.next.json" "$RUNNER_TEMP/pins.json"
+            echo "- $P: $REPO/compare/$OLD...$NEW" >> "$RUNNER_TEMP/moved.md"
+            MOVED+=("$P ${NEW:0:7}")
+          done
+          if [ "${#MOVED[@]}" -eq 0 ]; then
+            echo "facts pin: no FACTS.md changed"
+            echo "bump=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          LIST=$(printf '%s, ' "${MOVED[@]}")
+          {
+            echo "bump=true"
+            echo "moved=${LIST%, }"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Bump the pins
+        id: bump
+        if: steps.check.outputs.bump == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOVED: ${{ steps.check.outputs.moved }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # One bot branch only, always rebuilt from main.
+          git checkout -B "$BRANCH" origin/main
+          cp "$RUNNER_TEMP/pins.json" "$PINS"
+          if git diff --quiet; then
+            echo "facts pin: up to date"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          TITLE="build(site): pin the facts of $MOVED"
+          {
+            echo "$TITLE"
+            echo
+            echo "FACTS.md changed:"
+            cat "$RUNNER_TEMP/moved.md"
+          } > "$RUNNER_TEMP/message.txt"
+          git add "$PINS"
+          git commit -q -F "$RUNNER_TEMP/message.txt"
+          git push -q --force origin "$BRANCH"
+          tail -n +3 "$RUNNER_TEMP/message.txt" > "$RUNNER_TEMP/body.md"
+          PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$PR" ]; then
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr edit "$PR" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi
+          {
+            echo "pushed=true"
+            echo "head=$(git rev-parse HEAD)"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Gate
+        if: steps.bump.outputs.pushed == 'true'
+        run: |
+          set -euo pipefail
+          # The push is done, so the gate runs with no write credential: drop the one checkout stored.
+          # checkout v6 and later keep it in a file under RUNNER_TEMP that the local config includes,
+          # so remove the includes and the file as well as any header set the old way.
+          git config --local --unset-all "http.https://github.com/.extraheader" || true
+          { git config --local --name-only --get-regexp '^includeif\.' || true; } | sort -u | while read -r key; do
+            git config --local --unset-all "$key"
+          done
+          rm -f "$RUNNER_TEMP"/git-credentials-*.config
+          if git config --get-regexp '\.extraheader$'; then
+            echo "a git credential is still configured" >&2
+            exit 1
+          fi
+          bun install --frozen-lockfile
+          bunx moon run --concurrency 3 :lint :typecheck :build :test 2>&1 | tee "$RUNNER_TEMP/gate.log"
+
+      - name: Merge and deploy
+        id: merge
+        if: steps.bump.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ steps.bump.outputs.head }}
+        run: |
+          set -euo pipefail
+          gh pr merge "$BRANCH" --squash --delete-branch --match-head-commit "$HEAD"
+          # Merged: a failure from here on fails the job but must not report a failed gate on the PR.
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+          gh workflow run deploy.yml --ref main
+
+      - name: Report a red gate on the pull request
+        if: failure() && steps.bump.outputs.pushed == 'true' && steps.merge.outputs.merged != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          {
+            cat "$RUNNER_TEMP/body.md"
+            echo
+            echo "## The gate or the merge failed"
+            echo
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo '```'
+            tail -n 60 "$RUNNER_TEMP/gate.log" 2>/dev/null || echo "no gate output"
+            echo '```'
+          } > "$RUNNER_TEMP/failed.md"
+          gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/failed.md"

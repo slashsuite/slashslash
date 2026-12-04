@@ -68,7 +68,7 @@ workflow; the other is moved by hand:
 
 - `apps/site/pixelslash.sha`: the PixelSlash files the `/pixelslash` pages read (`pixelslash-pin.yml`).
 - `apps/site/facts.sha.json`: each product's `FACTS.md`, which every product claim on the site is
-  tested against.
+  tested against (`facts-pin.yml`).
 - `apps/site/uislash.sha.json`: the UISlash docs behind `/uislash`, and the `ui-react` and `themes`
   versions they must match.
 

@@ -1,13 +1,4 @@
-import {
-  Text,
-  CodeBlock,
-  Image,
-  ProseLayout,
-  Section,
-  Step,
-  Steps,
-  TextLink,
-} from "@slashsuite/ui-react";
+import { Text, CodeBlock, Image, ProseLayout, Section, Step, Steps, TextLink } from "@slashsuite/ui-react";
 import type { ReactNode } from "react";
 import report from "@pixelslash-src/apps/site/src/content/report.json";
 import type { Claim } from "#/content/facts";
@@ -77,11 +68,7 @@ export const HOW_IT_WORKS: {
   },
   upload: {
     text: "pixelslash upload sends the shots to a PixelSlash review server. It diffs them against the default branch, holds the build for review and reports a GitHub check, and pixelslash status --wait blocks CI until someone accepts or rejects it.",
-    facts: [
-      "pixelslash/upload-to-review-app",
-      "pixelslash/github-status-and-comment",
-      "pixelslash/block-ci-on-review",
-    ],
+    facts: ["pixelslash/upload-to-review-app", "pixelslash/github-status-and-comment", "pixelslash/block-ci-on-review"],
   },
 };
 
@@ -121,9 +108,8 @@ export function HowItWorksPage(): ReactNode {
           width="full"
         />
         <Text>
-          A real run, not a mock-up: the repository's own fixtures/pages/live.html against
-          local.html, shot in Chromium at {report.width}×{report.height}. It printed {report.changedPixels} changed
-          pixels and {REPORT_REGIONS}.
+          A real run, not a mock-up: the repository's own fixtures/pages/live.html against local.html, shot in Chromium at {report.width}×{report.height}. It
+          printed {report.changedPixels} changed pixels and {REPORT_REGIONS}.
         </Text>
         <CodeBlock language="bash" label="bash" copy>
           {[
@@ -140,8 +126,7 @@ export function HowItWorksPage(): ReactNode {
       </Section>
       <Section title="Then, if you want a person to decide">
         <Text>
-          {HOW_IT_WORKS.upload.text}{" "}
-          <TextLink href={psHref("/self-host")}>Self-host the server</TextLink> or{" "}
+          {HOW_IT_WORKS.upload.text} <TextLink href={psHref("/self-host")}>Self-host the server</TextLink> or{" "}
           <TextLink href={psHref("/docs/upload#uploading-to-a-server")}>read how uploads work</TextLink>.
         </Text>
       </Section>

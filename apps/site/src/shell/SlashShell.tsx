@@ -150,8 +150,7 @@ export function SlashShell({
           label: page.label,
           href: page.href,
           // Current only in the page's own group: on its own page and, but for the section's home, on the pages under it (each docs page under Docs).
-          selected:
-            key === section && (page.href === path || (page.href !== group.home && path.startsWith(`${page.href}/`))),
+          selected: key === section && (page.href === path || (page.href !== group.home && path.startsWith(`${page.href}/`))),
         };
         return "external" in page ? Object.assign(item, { external: true }) : item;
       }),

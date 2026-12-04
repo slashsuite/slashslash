@@ -9,12 +9,11 @@ export function Intro(): ReactNode {
       <Stack gap="sm">
         <PageHeading id="for-developers">{DEVELOPERS_HEADLINE}</PageHeading>
         <Lead>
-          Every built Slash product runs locally or on infrastructure you control. Start with one command-line tool,
-          or self-host the server apps in one container.
+          Every built Slash product runs locally or on infrastructure you control. Start with one command-line tool, or self-host the server apps in one
+          container.
         </Lead>
         <Text tone="muted">
-          Looking for how the agent roles and products fit together from ticket to merge? Read{" "}
-          <TextLink href="/how-it-works">how it works</TextLink>.
+          Looking for how the agent roles and products fit together from ticket to merge? Read <TextLink href="/how-it-works">how it works</TextLink>.
         </Text>
       </Stack>
     </div>

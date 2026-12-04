@@ -24,10 +24,7 @@ function snapshot(dir: string): Record<string, number> {
 /** Creates a minimal site directory with uislash.sha.json and an installed @slashsuite/ui-react package.json. */
 function makeSiteFixture(pinVersion: string, installedVersion: string): string {
   const dir = mkdtempSync(resolve(tmpdir(), "uislash-pin-"));
-  writeFileSync(
-    resolve(dir, "uislash.sha.json"),
-    JSON.stringify({ sha: "e85986c14eecae2c7892cc8843d9da3573cb4624", "ui-react": pinVersion, themes: "0.3.2" }),
-  );
+  writeFileSync(resolve(dir, "uislash.sha.json"), JSON.stringify({ sha: "e85986c14eecae2c7892cc8843d9da3573cb4624", "ui-react": pinVersion, themes: "0.3.2" }));
   const pkgDir = resolve(dir, "node_modules/@slashsuite/ui-react");
   mkdirSync(pkgDir, { recursive: true });
   writeFileSync(resolve(pkgDir, "package.json"), JSON.stringify({ name: "@slashsuite/ui-react", version: installedVersion }));
@@ -64,8 +61,6 @@ test("assertUiReactVersionMatches fails naming both versions when uislash.sha.js
 });
 
 test("collectStoryStems collects PascalCase and lowercase story stems from pairs, fullPage, and stories", () => {
-  const stems = collectStoryStems([
-    `export const pages = [{ pairs: ["Button/Primary", "ui/EmptyNote"], fullPage: "Layout/Full", stories: ["extraStem"] }];`,
-  ]);
+  const stems = collectStoryStems([`export const pages = [{ pairs: ["Button/Primary", "ui/EmptyNote"], fullPage: "Layout/Full", stories: ["extraStem"] }];`]);
   expect([...stems].toSorted()).toEqual(["Button", "Layout", "extraStem", "ui"]);
 });

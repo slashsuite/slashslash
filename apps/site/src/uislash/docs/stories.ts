@@ -11,16 +11,18 @@ type Examples = Record<string, ComponentType | undefined> & {
   Frame?: ComponentType<{ children: ReactNode }>;
 };
 
-const modules = import.meta.glob<Examples>(
-  "../../../.sources/uislash/packages/ui-react/docs/examples/**/*.examples.tsx",
-  { eager: true },
-);
-const sources = import.meta.glob<string>(
-  "../../../.sources/uislash/packages/ui-react/docs/examples/**/*.examples.tsx",
-  { eager: true, query: "?raw", import: "default" },
-);
+const modules = import.meta.glob<Examples>("../../../.sources/uislash/packages/ui-react/docs/examples/**/*.examples.tsx", { eager: true });
+const sources = import.meta.glob<string>("../../../.sources/uislash/packages/ui-react/docs/examples/**/*.examples.tsx", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
 
-const stemOf = (path: string): string => path.split("/").at(-1)?.replace(/\.examples\.tsx$/, "") ?? path;
+const stemOf = (path: string): string =>
+  path
+    .split("/")
+    .at(-1)
+    ?.replace(/\.examples\.tsx$/, "") ?? path;
 const byStem = new Map(Object.entries(modules).map(([path, mod]) => [stemOf(path), mod]));
 const rawByStem = new Map(Object.entries(sources).map(([path, raw]) => [stemOf(path), raw]));
 

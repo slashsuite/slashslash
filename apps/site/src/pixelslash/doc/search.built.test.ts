@@ -66,9 +66,7 @@ describe("the search island", () => {
   });
 
   test("is on no other page", () => {
-    const others = globSync("**/*.html", { cwd: DIST }).filter(
-      (file) => file !== "pixelslash/docs.html" && !file.startsWith("pixelslash/docs/"),
-    );
+    const others = globSync("**/*.html", { cwd: DIST }).filter((file) => file !== "pixelslash/docs.html" && !file.startsWith("pixelslash/docs/"));
     expect(others).toContain("index.html");
     expect(others).toContain("pixelslash.html");
     for (const file of others) expect(read(file), file).not.toMatch(ISLAND);

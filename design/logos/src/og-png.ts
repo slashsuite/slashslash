@@ -20,7 +20,9 @@ function textChunk(key: string, value: string): Buffer {
   return out;
 }
 
-for (const name of readdirSync(DIR).filter((file) => file.endsWith(".svg")).toSorted()) {
+for (const name of readdirSync(DIR)
+  .filter((file) => file.endsWith(".svg"))
+  .toSorted()) {
   const svg = readFileSync(join(DIR, name), "utf8");
   const png = new Resvg(svg, { fitTo: { mode: "width", value: 1200 }, font: { loadSystemFonts: false } }).render();
   if (png.width !== 1200 || png.height !== 630) throw new Error(`${name} renders at ${png.width}x${png.height}`);

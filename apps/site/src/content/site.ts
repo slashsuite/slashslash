@@ -10,8 +10,7 @@ export const SITE_NAME = "slashslash.build";
 export const DEVELOPERS_HEADLINE = "Run the Slash suite on your own machine";
 
 /** The /developers page lead, also its description in search results and link previews. */
-export const DEVELOPERS_DESCRIPTION =
-  "Install commands, self-hosting with Docker, Proxmox or Helm, licences and release stages for every Slash product.";
+export const DEVELOPERS_DESCRIPTION = "Install commands, self-hosting with Docker, Proxmox or Helm, licences and release stages for every Slash product.";
 
 /** The site's own address with no trailing slash, for the share image's absolute URL. */
 export const SITE_URL = "https://slashslash.build";
@@ -29,8 +28,7 @@ export const CONTACT = {
 
 export const SELF_HOST_REPO_URL = "https://github.com/slashsuite/slashslash/tree/main/self-host";
 export const PIXELSLASH_SITE_URL = "https://pixelslash.dev";
-export const PIXELSLASH_COMMAND =
-  "npx @slashsuite/pixelslash --live-png main.png --local-png branch.png --out out";
+export const PIXELSLASH_COMMAND = "npx @slashsuite/pixelslash --live-png main.png --local-png branch.png --out out";
 export const FLAKESLASH_REPO_URL = "https://github.com/slashsuite/flakeslash";
 export const FLAKESLASH_DASHBOARD_URL = "https://flakeslash.slashslash.build";
 

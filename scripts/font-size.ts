@@ -28,8 +28,7 @@ function hasSmallSize(value: string): boolean {
 /** Every size on one line that is under 14px, as written. */
 function smallSizes(line: string): string[] {
   const small: string[] = [];
-  for (const [match, value] of [...line.matchAll(DECLARATION), ...line.matchAll(ARBITRARY)])
-    if (value && hasSmallSize(value)) small.push(match.trim());
+  for (const [match, value] of [...line.matchAll(DECLARATION), ...line.matchAll(ARBITRARY)]) if (value && hasSmallSize(value)) small.push(match.trim());
   for (const [match, value] of line.matchAll(INLINE)) {
     if (!value) continue;
     const unitless = /^\d*\.?\d+$/.test(value);
@@ -41,11 +40,5 @@ function smallSizes(line: string): string[] {
 
 /** One message per size in `text` that sets text under 14px. */
 export function smallFontHits(path: string, text: string): string[] {
-  return text
-    .split("\n")
-    .flatMap((line, i) =>
-      smallSizes(line).map(
-        (match) => `${path}:${i + 1}: text under 14px (${match}); use 0.875rem (14px) or more`,
-      ),
-    );
+  return text.split("\n").flatMap((line, i) => smallSizes(line).map((match) => `${path}:${i + 1}: text under 14px (${match}); use 0.875rem (14px) or more`));
 }

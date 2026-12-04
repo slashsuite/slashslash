@@ -18,6 +18,5 @@ const results = await Promise.all(
     }
   }),
 );
-if (process.argv.includes("--print"))
-  for (const r of results) console.log(`${r.name.padEnd(12)} ${r.healthy ? "healthy" : "unhealthy"} (${r.url}: ${r.said})`);
+if (process.argv.includes("--print")) for (const r of results) console.log(`${r.name.padEnd(12)} ${r.healthy ? "healthy" : "unhealthy"} (${r.url}: ${r.said})`);
 process.exit(results.every((r) => r.healthy) ? 0 : 1);

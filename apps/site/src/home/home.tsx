@@ -45,11 +45,7 @@ function ToolRow({ tool, does }: { tool: ToolCard; does: Claim }): ReactNode {
   return (
     // On a linked row the kit puts data-* on the stretched link, not the row, so the name rides a wrapper.
     <div data-tool={tool.name}>
-      <ListRow
-        {...(tool.href === undefined ? {} : { href: tool.href })}
-        leading={<img src={tool.mark} alt="" width={28} height={28} />}
-        secondary={does.text}
-      >
+      <ListRow {...(tool.href === undefined ? {} : { href: tool.href })} leading={<img src={tool.mark} alt="" width={28} height={28} />} secondary={does.text}>
         <span className="inline-flex flex-wrap items-center gap-2">
           <strong>{tool.name}</strong>
           <Pill tone={STAGE_TONE[tool.stage]} dot round>

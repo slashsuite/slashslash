@@ -12,9 +12,7 @@ const question = (name: string) => PRODUCTS.find((product) => product.name === n
 
 describe("the share card list", () => {
   test("has exactly one card per page that wears its own, in PAGES order", () => {
-    expect(OG_CARDS.map((item) => item.path)).toEqual(
-      PAGES.map((page) => page.path).filter((path) => wornCard(path) === undefined),
-    );
+    expect(OG_CARDS.map((item) => item.path)).toEqual(PAGES.map((page) => page.path).filter((path) => wornCard(path) === undefined));
   });
 
   test("gives the docs pages the PixelSlash card and no card of their own", () => {

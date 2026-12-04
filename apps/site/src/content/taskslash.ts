@@ -20,13 +20,7 @@ export const TASKSLASH_INTRO: { title: string; lead: Claim } = {
   title: "TaskSlash",
   lead: {
     text: "Running several coding agents in parallel means builds, typechecks and browser runs hit the same machine at once until tests time out for reasons that have nothing to do with the code. TaskSlash puts a small daemon in front of them, measures what each job costs in its own systemd scope, and starts each job only when the machine has room.",
-    facts: [
-      "taskslash/what-it-is",
-      "taskslash/daemon-queue",
-      "taskslash/measured-runs",
-      "taskslash/admission-by-capacity",
-      "taskslash/linux-systemd",
-    ],
+    facts: ["taskslash/what-it-is", "taskslash/daemon-queue", "taskslash/measured-runs", "taskslash/admission-by-capacity", "taskslash/linux-systemd"],
   },
 };
 

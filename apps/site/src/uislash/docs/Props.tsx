@@ -1,13 +1,4 @@
-import {
-  Caption,
-  Code,
-  Divider,
-  KeyValue,
-  KeyValueList,
-  Stack,
-  SubsectionHeading,
-  Text,
-} from "@slashsuite/ui-react";
+import { Caption, Code, Divider, KeyValue, KeyValueList, Stack, SubsectionHeading, Text } from "@slashsuite/ui-react";
 import propsJson from "@uislash-src/packages/ui-react/docs/props.json";
 import typesJson from "@uislash-src/packages/ui-react/docs/types.json";
 import type { ReactNode } from "react";

@@ -64,9 +64,7 @@ export function parseDoc(markdown: string, source: string, page?: string): Doc {
 }
 
 function Inline({ tokens, doc }: { tokens: Token[] | undefined; doc: Doc }): ReactNode {
-  return withKeys(marked(tokens), (token) => token.raw).map(([key, token]) => (
-    <InlineToken key={key} token={token} doc={doc} />
-  ));
+  return withKeys(marked(tokens), (token) => token.raw).map(([key, token]) => <InlineToken key={key} token={token} doc={doc} />);
 }
 
 function InlineLink({ token, doc }: { token: Tokens.Link; doc: Doc }): ReactNode {

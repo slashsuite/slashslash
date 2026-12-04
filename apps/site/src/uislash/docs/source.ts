@@ -12,8 +12,7 @@ export type StoryParts = {
   caption: string | undefined;
 };
 
-const parse = (raw: string) =>
-  ts.createSourceFile("example.tsx", raw, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+const parse = (raw: string) => ts.createSourceFile("example.tsx", raw, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 
 function exportedExample(file: ts.SourceFile, name: string): ts.VariableStatement | undefined {
   return file.statements.filter(ts.isVariableStatement).find((statement) => {
@@ -78,9 +77,7 @@ function importsFor(file: ts.SourceFile, snippet: string): string {
 function localNames(file: ts.SourceFile): string[] {
   return file.statements.flatMap((statement) => {
     if (ts.isVariableStatement(statement)) {
-      return statement.declarationList.declarations.flatMap((decl) =>
-        ts.isIdentifier(decl.name) ? [decl.name.text] : [],
-      );
+      return statement.declarationList.declarations.flatMap((decl) => (ts.isIdentifier(decl.name) ? [decl.name.text] : []));
     }
     return ts.isFunctionDeclaration(statement) && statement.name ? [statement.name.text] : [];
   });

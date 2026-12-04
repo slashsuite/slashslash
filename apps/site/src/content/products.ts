@@ -49,12 +49,7 @@ export const PRODUCTS: readonly Product[] = [
       },
       {
         text: "Open source under the MIT licence. Includes status pages, a reusable GitHub Actions PR review workflow, component docs at `/uislash` and a plain-text `/uislash/llms.txt` reference for coding agents.",
-        facts: [
-          "uislash/licence",
-          "uislash/status-pages",
-          "uislash/ui-review-workflow",
-          "uislash/component-docs",
-        ],
+        facts: ["uislash/licence", "uislash/status-pages", "uislash/ui-review-workflow", "uislash/component-docs"],
       },
     ],
     page: "/uislash",

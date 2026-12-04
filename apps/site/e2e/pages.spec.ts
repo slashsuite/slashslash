@@ -17,8 +17,7 @@ type Theme = (typeof THEMES)[number];
 const ROUTES = [...PAGES.map((page) => ({ path: page.path, status: 200 })), { path: "/no-such-page", status: 404 }];
 
 /** Whether the page has more below the fold. */
-const moreBelow = (page: Page): Promise<boolean> =>
-  page.evaluate(() => window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 1);
+const moreBelow = (page: Page): Promise<boolean> => page.evaluate(() => window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 1);
 
 /**
  * Down one viewport, and again until nothing is left below. scrollBy, not mouse.wheel: it scrolls the
@@ -35,11 +34,7 @@ async function scrollDown(page: Page): Promise<void> {
 /** Down one viewport at a time, so every lazy loader fires, then waits for the images to settle. */
 async function scrollToBottom(page: Page): Promise<void> {
   await scrollDown(page);
-  await expect
-    .poll(() =>
-      page.evaluate(() => [...document.images].filter((i) => i.getClientRects().length > 0).every((i) => i.complete)),
-    )
-    .toBe(true);
+  await expect.poll(() => page.evaluate(() => [...document.images].filter((i) => i.getClientRects().length > 0).every((i) => i.complete))).toBe(true);
 }
 
 type Route = { path: string; status: number };
@@ -69,9 +64,7 @@ async function checkPage(fixtures: Fixtures, route: Route, theme: Theme): Promis
 
   await test.step("passes axe", async () => {
     const axe = await new AxeBuilder({ page }).disableRules(axeExcluded).analyze();
-    const violations = axe.violations.flatMap((v) =>
-      v.nodes.map((n) => `${v.id}: ${n.target.join(" ")} (${n.any.map((c) => c.message).join("; ")})`),
-    );
+    const violations = axe.violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(" ")} (${n.any.map((c) => c.message).join("; ")})`));
     expect(violations).toEqual([]);
   });
 

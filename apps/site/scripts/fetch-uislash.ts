@@ -5,18 +5,7 @@
  * Fails, naming both versions, when node_modules/@slashsuite/ui-react differs from uislash.sha.json.
  */
 import { spawnSync } from "node:child_process";
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, posix, resolve } from "node:path";
 
@@ -49,11 +38,7 @@ function readUislashPin(path: string): UislashPin {
 }
 
 const DOCS_COMPONENTS = "packages/ui-react/docs/components";
-const DOCS_DATA = [
-  "packages/ui-react/docs/props.json",
-  "packages/ui-react/docs/types.json",
-  "packages/ui-react/docs/ui.ts",
-] as const;
+const DOCS_DATA = ["packages/ui-react/docs/props.json", "packages/ui-react/docs/types.json", "packages/ui-react/docs/ui.ts"] as const;
 const EXAMPLES_ROOT = "packages/ui-react/docs/examples";
 
 function isRecord(value: unknown): value is Record<string, unknown> {

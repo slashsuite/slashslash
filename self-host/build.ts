@@ -55,8 +55,7 @@ export function build(tag: string, version = `${readVersion()}-dev`): void {
     const sha = pin(name);
     const image = productImage(name);
     if (run(["image", "inspect", image], true) !== 0) {
-      if (run(["build", "-f", dockerfile, "-t", image, `${repo(name)}#${sha}`]) !== 0)
-        throw new Error(`building ${name} at ${sha} failed`);
+      if (run(["build", "-f", dockerfile, "-t", image, `${repo(name)}#${sha}`]) !== 0) throw new Error(`building ${name} at ${sha} failed`);
     } else {
       console.log(`${image} is already built`);
     }
@@ -64,8 +63,7 @@ export function build(tag: string, version = `${readVersion()}-dev`): void {
     contexts.push("--build-context", `${name}-src=${repo(name)}#${sha}`);
     buildArgs.push("--build-arg", `${name.toUpperCase()}_REVISION=${sha}`);
   }
-  if (run(["build", "-f", "self-host/Dockerfile", ...contexts, ...buildArgs, "-t", tag, "."]) !== 0)
-    throw new Error("building the self-host image failed");
+  if (run(["build", "-f", "self-host/Dockerfile", ...contexts, ...buildArgs, "-t", tag, "."]) !== 0) throw new Error("building the self-host image failed");
 }
 
 function flag(name: string): string | undefined {

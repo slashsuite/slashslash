@@ -16,12 +16,7 @@ function GatehouseBridge(): ReactNode {
       <rect x={24} y={196} width={26} height={10} rx={2} fill={P.white} stroke={P.ink} strokeWidth={2} />
       <rect x={58} y={244} width={26} height={10} rx={2} fill={P.white} stroke={P.ink} strokeWidth={2} />
       <path d="M126 246 V148 A42 42 0 0 1 210 148 V246 Z" fill={P.ink} {...INK_STROKE} />
-      <path
-        className="sb-sent-portal-glow"
-        d="M134 246 V150 A34 34 0 0 1 202 150 V246 Z"
-        fill={P.goldSoft}
-        fillOpacity={0.68}
-      />
+      <path className="sb-sent-portal-glow" d="M134 246 V150 A34 34 0 0 1 202 150 V246 Z" fill={P.goldSoft} fillOpacity={0.68} />
       <path d="M100 230 Q236 224 360 298 L100 298 Z" fill={P.taupe} {...INK_STROKE} />
       <path d="M100 216 Q236 210 370 288 L360 298 Q236 224 100 230 Z" fill={P.white} {...INK_STROKE} />
       <path d="M134 298 A58 58 0 0 1 250 298 Z" fill={P.ink} />
@@ -46,12 +41,7 @@ function GatehouseBridge(): ReactNode {
 function SentinelFigure(): ReactNode {
   return (
     <g transform="translate(466 66)">
-      <path
-        className="sb-sent-scarf"
-        d="M114 96 Q164 114 202 152 L182 164 Q146 130 104 114 Z"
-        fill={P.terracotta}
-        {...INK_STROKE}
-      />
+      <path className="sb-sent-scarf" d="M114 96 Q164 114 202 152 L182 164 Q146 130 104 114 Z" fill={P.terracotta} {...INK_STROKE} />
       <rect x={68} y={258} width={22} height={40} fill={P.ink} {...INK_STROKE} />
       <rect x={102} y={258} width={22} height={40} fill={P.ink} {...INK_STROKE} />
       <g className="sb-sent-lantern-arm">
@@ -182,17 +172,7 @@ function TogglePanel(): ReactNode {
   );
 }
 
-function UserWindow({
-  x,
-  y,
-  wave,
-  label,
-}: {
-  x: number;
-  y: number;
-  wave: 1 | 2 | 3;
-  label: string;
-}): ReactNode {
+function UserWindow({ x, y, wave, label }: { x: number; y: number; wave: 1 | 2 | 3; label: string }): ReactNode {
   return (
     <g transform={`translate(${x} ${y})`}>
       <g className={`sb-rol-win-${wave}`}>

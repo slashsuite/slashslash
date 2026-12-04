@@ -28,20 +28,22 @@ function read(file: string): string {
 
 /** Visible text: tags and scripts dropped, the escapes React and Astro write undone, spaces folded. */
 function text(html: string): string {
-  return html
-    .replace(/<(script|style|template)[\s\S]*?<\/\1>/g, " ")
-    // Inline links and code sit inside sentences, so neither opening nor closing tags add spaces.
-    .replace(/<\/?(a|code)\b[^>]*>/g, "")
-    .replace(/<\/(span|strong|em)>/g, "")
-    .replace(/<[^>]+>/g, " ")
-    .replaceAll("&#39;", "'")
-    .replaceAll("&#x27;", "'")
-    .replaceAll("&quot;", '"')
-    .replaceAll("&lt;", "<")
-    .replaceAll("&gt;", ">")
-    .replaceAll("&amp;", "&")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    html
+      .replace(/<(script|style|template)[\s\S]*?<\/\1>/g, " ")
+      // Inline links and code sit inside sentences, so neither opening nor closing tags add spaces.
+      .replace(/<\/?(a|code)\b[^>]*>/g, "")
+      .replace(/<\/(span|strong|em)>/g, "")
+      .replace(/<[^>]+>/g, " ")
+      .replaceAll("&#39;", "'")
+      .replaceAll("&#x27;", "'")
+      .replaceAll("&quot;", '"')
+      .replaceAll("&lt;", "<")
+      .replaceAll("&gt;", ">")
+      .replaceAll("&amp;", "&")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 const html = read("index.html");
@@ -151,9 +153,7 @@ describe("/", () => {
   });
 
   test("hydrates only the motion island", () => {
-    const islands = [...html.matchAll(/<astro-island[^>]*component-export="([^"]*)"[^>]*client="([^"]*)"/g)].map(
-      (m) => `${m[1]}:${m[2]}`,
-    );
+    const islands = [...html.matchAll(/<astro-island[^>]*component-export="([^"]*)"[^>]*client="([^"]*)"/g)].map((m) => `${m[1]}:${m[2]}`);
     expect(islands).toEqual(["Motion:load"]);
   });
 });
@@ -173,9 +173,7 @@ function strings(value: unknown): string[] {
   if (Array.isArray(value)) return value.flatMap(strings);
   // A claim's fact ids and repository paths are citations, and a link's href an address, not words on the page.
   if (value !== null && typeof value === "object")
-    return Object.entries(value).flatMap(([key, item]) =>
-      key === "facts" || key === "repo" || key === "external" ? [] : strings(item),
-    );
+    return Object.entries(value).flatMap(([key, item]) => (key === "facts" || key === "repo" || key === "external" ? [] : strings(item)));
   return [];
 }
 
@@ -255,7 +253,11 @@ describe("the home from the pipeline on", () => {
     for (const file of files) {
       const css = readFileSync(resolve(SRC, file), "utf8");
       const starts = [...css.matchAll(/[^{}]*:not\(\.played\)[^{}]*\{/g)].flatMap((m) =>
-        m[0].replace(/\/\*[\s\S]*?\*\//g, "").replace("{", "").split(",").map((part) => part.trim()),
+        m[0]
+          .replace(/\/\*[\s\S]*?\*\//g, "")
+          .replace("{", "")
+          .split(",")
+          .map((part) => part.trim()),
       );
       expect(starts.length, file).toBeGreaterThan(0);
       for (const selector of starts.filter((part) => part.includes(":not(.played)"))) {

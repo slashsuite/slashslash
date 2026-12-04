@@ -33,12 +33,14 @@ function unescape(text: string): string {
 }
 
 /** Markup with scripts, styles and React's empty text-join comments dropped. */
-const stripped = (markup: string): string =>
-  markup.replace(/<(script|style|template)[\s\S]*?<\/\1>/g, " ").replace(/<!--[\s\S]*?-->/g, "");
+const stripped = (markup: string): string => markup.replace(/<(script|style|template)[\s\S]*?<\/\1>/g, " ").replace(/<!--[\s\S]*?-->/g, "");
 
 /** Code spans and links sit inside a sentence, so their tags add no space; other closing inline tags neither. */
 const glued = (markup: string): string =>
-  markup.replace(/<\/?(a|code)\b[^>]*>/g, "").replace(/<\/(span|strong|em)>/g, "").replace(/<(span|strong|em)\b[^>]*>/g, "");
+  markup
+    .replace(/<\/?(a|code)\b[^>]*>/g, "")
+    .replace(/<\/(span|strong|em)>/g, "")
+    .replace(/<(span|strong|em)\b[^>]*>/g, "");
 
 /** The page's visible body text: tags and scripts dropped, escapes undone, spaces folded. */
 function words(page: string): string {

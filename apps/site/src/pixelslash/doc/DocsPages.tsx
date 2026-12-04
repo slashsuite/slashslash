@@ -1,15 +1,4 @@
-import {
-  Breadcrumbs,
-  Button,
-  Callout,
-  Card,
-  CardGrid,
-  Overline,
-  ProseLayout,
-  Stack,
-  Text,
-  TextLink,
-} from "@slashsuite/ui-react";
+import { Breadcrumbs, Button, Callout, Card, CardGrid, Overline, ProseLayout, Stack, Text, TextLink } from "@slashsuite/ui-react";
 import type { ReactNode } from "react";
 import { OnThisPage } from "#/pixelslash/doc/DocPage";
 import { DocsGroupGrid } from "#/pixelslash/doc/DocsGroups";
@@ -60,10 +49,7 @@ function DocsNav({ current }: { current?: string }): ReactNode {
             <ul className="flex flex-col gap-1 text-sm/6">
               {groupItems(group.id, current).map((item) => (
                 <li key={item.href}>
-                  <TextLink
-                    href={item.href}
-                    {...(item.active ? { "aria-current": "page" as const } : { tone: "quiet" as const })}
-                  >
+                  <TextLink href={item.href} {...(item.active ? { "aria-current": "page" as const } : { tone: "quiet" as const })}>
                     {item.label}
                   </TextLink>
                 </li>
@@ -80,8 +66,7 @@ function DocsNav({ current }: { current?: string }): ReactNode {
 function ExitsLine(): ReactNode {
   return (
     <Text as="p" data-testid="docs-exits">
-      This command can end with a non-zero exit code. <TextLink href={`${DOCS}/exit-codes`}>Exit codes</TextLink> says
-      what each number means.
+      This command can end with a non-zero exit code. <TextLink href={`${DOCS}/exit-codes`}>Exit codes</TextLink> says what each number means.
     </Text>
   );
 }
@@ -175,11 +160,7 @@ export function DocsIndexPage({ search }: { search?: ReactNode }): ReactNode {
   if (first === undefined) throw new Error(`docs: no page ${FIRST_STEP.slug}`);
   return (
     <WithNav search={search}>
-      <ProseLayout
-        width="full"
-        title="Docs"
-        description="Install PixelSlash, run a first compare, then look up whatever you are doing next."
-      >
+      <ProseLayout width="full" title="Docs" description="Install PixelSlash, run a first compare, then look up whatever you are doing next.">
         <Callout
           tone="neutral"
           title="New here? Start with the first compare"

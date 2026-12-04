@@ -7,8 +7,7 @@ import { BUILD_COMMIT_PATTERN } from "./build-commit";
 const DIST = resolve(import.meta.dirname, "../../dist");
 
 const pages = (): string[] => {
-  if (!existsSync(resolve(DIST, "404.html")))
-    throw new Error(`No built page in ${DIST}. Run the build first: bun run build.`);
+  if (!existsSync(resolve(DIST, "404.html"))) throw new Error(`No built page in ${DIST}. Run the build first: bun run build.`);
   return globSync("**/*.html", { cwd: DIST }).toSorted();
 };
 

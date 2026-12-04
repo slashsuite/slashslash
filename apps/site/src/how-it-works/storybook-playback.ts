@@ -57,10 +57,7 @@ function useMotionAndVisibility(containerRef: { current: HTMLElement | null }): 
   return { osAllowsMotion, inView, hasEntered, tabVisible };
 }
 
-export function useStorybookPlayback(
-  containerRef: { current: HTMLElement | null },
-  sceneCount: number,
-): StorybookPlayback {
+export function useStorybookPlayback(containerRef: { current: HTMLElement | null }, sceneCount: number): StorybookPlayback {
   const { osAllowsMotion, inView, hasEntered, tabVisible } = useMotionAndVisibility(containerRef);
   const [index, setIndex] = useState(0);
   const [userPref, setUserPref] = useState<boolean | null>(null);
@@ -74,8 +71,7 @@ export function useStorybookPlayback(
 
   useEffect(() => {
     if (!running) return undefined;
-    const remainingMs =
-      timerStateRef.current.runKey === runKey ? timerStateRef.current.remainingMs : SCENE_DURATION_MS;
+    const remainingMs = timerStateRef.current.runKey === runKey ? timerStateRef.current.remainingMs : SCENE_DURATION_MS;
     timerStateRef.current = { runKey, remainingMs };
 
     const startedAt = Date.now();

@@ -1,29 +1,10 @@
-import {
-  BulletItem,
-  BulletList,
-  Button,
-  Callout,
-  Card,
-  Display,
-  Lead,
-  PageHeading,
-  SideColumn,
-  Stack,
-  TextLink,
-} from "@slashsuite/ui-react";
+import { BulletItem, BulletList, Button, Callout, Card, Display, Lead, PageHeading, SideColumn, Stack, TextLink } from "@slashsuite/ui-react";
 import type { ReactNode } from "react";
 import { psHref } from "#/pixelslash/paths";
 import { ContactLine } from "#/shell/contact-line";
 import { LicenceLine } from "#/shell/licence-line";
 import { REPO_PUBLIC, REPO_URL } from "#/pixelslash/content/links";
-import {
-  ACTION,
-  CARDS,
-  COMMITMENT,
-  LEAD,
-  LICENCE_BRIEF,
-  STATEMENT,
-} from "#/pixelslash/content/pricing";
+import { ACTION, CARDS, COMMITMENT, LEAD, LICENCE_BRIEF, STATEMENT } from "#/pixelslash/content/pricing";
 
 const [PLAN, SELF_HOST] = CARDS;
 

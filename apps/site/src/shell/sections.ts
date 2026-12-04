@@ -120,4 +120,3 @@ export function isSectionKey(key: string): key is SectionKey {
 export const TOOL_KEYS = Object.keys(SECTIONS)
   .filter(isSectionKey)
   .filter((key): key is Exclude<SectionKey, "suite"> => key !== "suite");
-

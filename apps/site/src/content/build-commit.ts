@@ -32,8 +32,7 @@ function git(cwd: string, args: string[]): string | undefined {
 function givenCommit(env: Record<string, string | undefined>): string | undefined {
   const given = env["BUILD_COMMIT"]?.trim();
   if (!given) return undefined;
-  if (!BUILD_COMMIT_PATTERN.test(given))
-    throw new Error(`BUILD_COMMIT is "${given}", not a 40-character hex sha (optionally ending -dirty).`);
+  if (!BUILD_COMMIT_PATTERN.test(given)) throw new Error(`BUILD_COMMIT is "${given}", not a 40-character hex sha (optionally ending -dirty).`);
   return given;
 }
 

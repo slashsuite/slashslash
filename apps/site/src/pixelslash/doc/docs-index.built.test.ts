@@ -52,8 +52,6 @@ describe("the built docs index", () => {
       const lead = LISTED_PAGES.find((page) => page.group === group);
       expect(first, group).toContain(`href="/pixelslash/docs/${lead?.slug ?? ""}"`);
     }
-    for (const page of LISTED_PAGES.filter((item) => item.group === "start"))
-      expect(first).toContain(`href="/pixelslash/docs/${page.slug}"`);
+    for (const page of LISTED_PAGES.filter((item) => item.group === "start")) expect(first).toContain(`href="/pixelslash/docs/${page.slug}"`);
   });
-
 });

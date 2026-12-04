@@ -1,0 +1,4 @@
+{
+  "printWidth": 160,
+  "ignorePatterns": ["**/*.md", "**/*.lock", "**/.astro/**", "**/.sources/**", "**/dist/**", "docs/role-state-machine.json", "self-host/chart/templates/**"]
+}

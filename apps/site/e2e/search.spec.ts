@@ -12,10 +12,7 @@ const ERROR = 'has no "entries": needs Storybook 7 or later';
 
 const field = (page: Page): Locator => page.getByRole("searchbox", { name: "Search the docs" });
 
-test("search finds an exact error message, and the only request it makes is the index on this origin", async ({
-  page,
-  baseURL,
-}) => {
+test("search finds an exact error message, and the only request it makes is the index on this origin", async ({ page, baseURL }) => {
   const origin = new URL(baseURL ?? "").origin;
   await open(page, "/pixelslash/docs/install");
   const requests: string[] = [];

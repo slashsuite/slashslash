@@ -81,9 +81,7 @@ export const SUMMARY = {
 };
 
 /** data.json's method sentence with its placeholders filled, as build.py fills them. */
-export const METHOD = data.method
-  .replace("{commit}", `${data.ours_commit} (audited ${data.audited})`)
-  .replace("{date}", data.updated);
+export const METHOD = data.method.replace("{commit}", `${data.ours_commit} (audited ${data.audited})`).replace("{date}", data.updated);
 
 /** The rows grouped under their heading, in data.json's order. */
 export function groups(rows: Row[] = ROWS): { group: string; rows: Row[] }[] {

@@ -14,8 +14,7 @@ const SRC_PAGES = resolve(import.meta.dirname, "../pages");
 const builtFile = (path: string): string => (path === "/" ? "index.html" : `${path.slice(1)}.html`);
 
 function builtHtml(): string {
-  if (!existsSync(BUILT))
-    throw new Error(`No built page at ${BUILT}. Run the build first: bun run build.`);
+  if (!existsSync(BUILT)) throw new Error(`No built page at ${BUILT}. Run the build first: bun run build.`);
   return readFileSync(BUILT, "utf8");
 }
 
@@ -27,13 +26,18 @@ function builtHtml(): string {
 function builtPages(): string[] {
   builtHtml();
   const pages = globSync("**/*.html", { cwd: CLIENT }).filter(
-    (page) =>
-      page !== "pixelslash.html" &&
-      !page.startsWith("pixelslash/") &&
-      page !== "uislash.html" &&
-      !page.startsWith("uislash/"),
+    (page) => page !== "pixelslash.html" && !page.startsWith("pixelslash/") && page !== "uislash.html" && !page.startsWith("uislash/"),
   );
-  expect(pages.toSorted()).toEqual(["404.html", "developers.html", "flakeslash.html", "how-it-works.html", "index.html", "omnislash.html", "taskslash.html", "toggleslash.html"]);
+  expect(pages.toSorted()).toEqual([
+    "404.html",
+    "developers.html",
+    "flakeslash.html",
+    "how-it-works.html",
+    "index.html",
+    "omnislash.html",
+    "taskslash.html",
+    "toggleslash.html",
+  ]);
   return pages.map((page) => readFileSync(resolve(CLIENT, page), "utf8"));
 }
 
@@ -47,8 +51,7 @@ function visibleText(html: string): string {
 
 const descriptionOf = (html: string): string | undefined => html.match(/name="description" content="([^"]*)"/)?.[1];
 
-const canonical = (page: string): string | undefined =>
-  readFileSync(resolve(CLIENT, page), "utf8").match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+const canonical = (page: string): string | undefined => readFileSync(resolve(CLIENT, page), "utf8").match(/<link rel="canonical" href="([^"]+)"/)?.[1];
 
 describe("built page", () => {
   test("PixelSlash's pages take their stage from the product's stage in the shared table", () => {
@@ -69,8 +72,7 @@ describe("built page", () => {
 
   // Agents and tokens were ruled out too, until the story put agents at the heart of the home (story.test.ts).
   test("keeps out the words the brief rules out, and the comparisons nobody checked", () => {
-    const forbidden =
-      /salary|\bclients?\b|employer|job hunt|notice period|Unleash|Flagsmith|GrowthBook|PostHog|Piranha|OpenFeature|LaunchDarkly MCP/i;
+    const forbidden = /salary|\bclients?\b|employer|job hunt|notice period|Unleash|Flagsmith|GrowthBook|PostHog|Piranha|OpenFeature|LaunchDarkly MCP/i;
     for (const html of builtPages()) expect(visibleText(html).match(forbidden)?.[0]).toBeUndefined();
   });
 
@@ -127,9 +129,7 @@ describe("built page", () => {
 
 describe("is open to search engines", () => {
   test("robots.txt allows every crawler and names the sitemap", () => {
-    expect(readFileSync(resolve(CLIENT, "robots.txt"), "utf8")).toBe(
-      `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
-    );
+    expect(readFileSync(resolve(CLIENT, "robots.txt"), "utf8")).toBe(`User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
   });
 
   test("the page list names every .astro page under src/pages but the 404 page", () => {
@@ -139,9 +139,7 @@ describe("is open to search engines", () => {
 
   test("the sitemap lists exactly the page list on the live site", () => {
     const sitemap = readFileSync(resolve(CLIENT, "sitemap.xml"), "utf8");
-    expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])).toEqual(
-      PAGES.map((page) => `${SITE_URL}${page.path}`),
-    );
+    expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])).toEqual(PAGES.map((page) => `${SITE_URL}${page.path}`));
   });
 
   test("no page asks crawlers to stay out", () => {

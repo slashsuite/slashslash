@@ -59,8 +59,6 @@ function entriesOf(doc: Doc, base: string, pageTitle: string): SearchEntry[] {
 /** Every entry: the docs pages in nav order, then the pages outside the map that the docs nav links. */
 export function buildSearchIndex(): SearchEntry[] {
   const docs = LISTED_PAGES.flatMap((page) => entriesOf(docFor(page.slug), `${DOCS}/${page.slug}`, page.title));
-  const extra = EXTRA_NAV.flatMap((item) =>
-    item.href === SELF_HOST_HREF ? entriesOf(SELF_HOST_DOC, item.href, item.title) : [],
-  );
+  const extra = EXTRA_NAV.flatMap((item) => (item.href === SELF_HOST_HREF ? entriesOf(SELF_HOST_DOC, item.href, item.title) : []));
   return [...docs, ...extra];
 }

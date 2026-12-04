@@ -6,16 +6,7 @@
  */
 import type { Claim } from "#/content/facts";
 
-export type StorybookSceneId =
-  | "explore"
-  | "shape"
-  | "cold-read"
-  | "build"
-  | "review"
-  | "checks"
-  | "ship"
-  | "rollout"
-  | "retro";
+export type StorybookSceneId = "explore" | "shape" | "cold-read" | "build" | "review" | "checks" | "ship" | "rollout" | "retro";
 
 /** Every product the storybook shows, in the order the product bar lists them, each linked to its page. */
 export const STORYBOOK_PRODUCTS = [
@@ -31,8 +22,7 @@ export const STORYBOOK_PRODUCTS = [
 export type SceneProduct = (typeof STORYBOOK_PRODUCTS)[number]["name"];
 
 /** The page a product in the bar links to. */
-export const productHref = (name: SceneProduct): string =>
-  STORYBOOK_PRODUCTS.find((product) => product.name === name)?.href ?? "/";
+export const productHref = (name: SceneProduct): string => STORYBOOK_PRODUCTS.find((product) => product.name === name)?.href ?? "/";
 
 export type StorybookScene = {
   id: StorybookSceneId;
@@ -215,7 +205,8 @@ export const STORYBOOK_SCENES: readonly StorybookScene[] = [
       text: "A Reviewer reads the brief on its own, with none of your chat behind it. Any question the brief leaves open sends it back to the Architect to fix. When the open question is one only you can answer, the Architect brings it to you. When only trying can answer a question, the Architect runs a small trial first, and what it learns goes back into the ticket.",
       facts: ["omnislash/drilled-ticket-gate", "omnislash/role-state-machine"],
     },
-    altSummary: "A Reviewer reads the ticket alone and marks it with a question. Three paths lead from it: back to the Architect, to you when only you can answer, and to a small trial whose result goes back into the ticket.",
+    altSummary:
+      "A Reviewer reads the ticket alone and marks it with a question. Three paths lead from it: back to the Architect, to you when only you can answer, and to a small trial whose result goes back into the ticket.",
     labels: SCENE_LABELS["cold-read"],
   },
   {
@@ -227,7 +218,8 @@ export const STORYBOOK_SCENES: readonly StorybookScene[] = [
       text: "Your saved basket gets a Builder of its own, in its own copy of the code, beside builders on other tickets. Before it starts, the files it plans to touch are compared with theirs. When two builds clash, the lower priority one pauses until the other lands, then picks up from the new code. On the computer they share, [TaskSlash](/taskslash) holds each build and test in a queue until there is room for it.",
       facts: ["omnislash/agent-build-worktree", "omnislash/parallel-conflict-checks", "omnislash/branch-conflicts", "taskslash/admission-by-capacity"],
     },
-    altSummary: "A Builder works in its own copy of the code beside builders on other tickets. A badge shows the files were compared, one other build is paused at lower priority, and a TaskSlash queue lets each build and test run when there is room.",
+    altSummary:
+      "A Builder works in its own copy of the code beside builders on other tickets. A badge shows the files were compared, one other build is paused at lower priority, and a TaskSlash queue lets each build and test run when there is room.",
     labels: SCENE_LABELS.build,
   },
   {
@@ -239,7 +231,8 @@ export const STORYBOOK_SCENES: readonly StorybookScene[] = [
       text: "Before the change goes up for merging, Reviewers read it and presume every changed line is wrong. They read and never edit. The Builder fixes each finding or answers it, and the review goes another round. Only when no finding is left open does the Builder open a pull request, the proposed change to the live code.",
       facts: ["omnislash/review-merge-skills", "omnislash/review-run"],
     },
-    altSummary: "Two Reviewers look over the built change with a magnifying glass. A finding goes to the Builder, who fixes it, and the line turns green once no finding is open.",
+    altSummary:
+      "Two Reviewers look over the built change with a magnifying glass. A finding goes to the Builder, who fixes it, and the line turns green once no finding is open.",
     labels: SCENE_LABELS.review,
   },
   {
@@ -249,9 +242,17 @@ export const STORYBOOK_SCENES: readonly StorybookScene[] = [
     products: ["PixelSlash", "FlakeSlash", "UISlash", "OmniSlash"],
     caption: {
       text: "The project's checks run in order and stop at the first one that fails. [PixelSlash](/pixelslash) shows what changed on screen between the old pages and the new ones, and you go through the changes with a few keys: a to accept, r to reject. [FlakeSlash](/flakeslash) names the tests that pass and fail on the same code. [UISlash](/uislash) components take no custom styling, and a check fails any pull request that breaks its rules. When a check fails, the Builder fixes it before it can hand off.",
-      facts: ["omnislash/gate-file", "pixelslash/upload-to-review-app", "pixelslash/review-app-keyboard", "flakeslash/flake-same-commit", "uislash/no-styling-escape", "uislash/ui-review-workflow"],
+      facts: [
+        "omnislash/gate-file",
+        "pixelslash/upload-to-review-app",
+        "pixelslash/review-app-keyboard",
+        "flakeslash/flake-same-commit",
+        "uislash/no-styling-escape",
+        "uislash/ui-review-workflow",
+      ],
     },
-    altSummary: "The built change passes three checks. PixelSlash shows a before and after with the keys a to accept and r to reject, FlakeSlash names one flaky test, and UISlash confirms no custom styling. The Builder fixes what fails before it hands off.",
+    altSummary:
+      "The built change passes three checks. PixelSlash shows a before and after with the keys a to accept and r to reject, FlakeSlash names one flaky test, and UISlash confirms no custom styling. The Builder fixes what fails before it hands off.",
     labels: SCENE_LABELS.checks,
   },
   {
@@ -263,7 +264,8 @@ export const STORYBOOK_SCENES: readonly StorybookScene[] = [
       text: "Every build ends with one of four verdicts: ready to merge, needs you, blocked, or partly done. Only the first two reach the Sentinel. The Builder hands off and stops. It never merges its own work. Its note lands in the Sentinel's inbox with the notes of every other builder on the team, read oldest first. The Sentinel checks each claim for itself. Red checks, an unmet item on the done list or a claim it cannot reproduce go back to the Builder. When the change clashes with newer work, the Sentinel brings it up to date itself. When every answer is yes, it merges, deploys and closes the ticket.",
       facts: ["omnislash/role-state-machine", "omnislash/role-inbox", "omnislash/role-delivery", "omnislash/review-merge-skills"],
     },
-    altSummary: "Handoff notes stack in the Sentinel's inbox, oldest first. The Sentinel checks the built change by lantern light at a gatehouse, sends a red check back to the Builder, and lets the passing change cross to be merged and shipped.",
+    altSummary:
+      "Handoff notes stack in the Sentinel's inbox, oldest first. The Sentinel checks the built change by lantern light at a gatehouse, sends a red check back to the Builder, and lets the passing change cross to be merged and shipped.",
     labels: SCENE_LABELS.ship,
   },
   {
@@ -275,7 +277,8 @@ export const STORYBOOK_SCENES: readonly StorybookScene[] = [
       text: "Your saved basket is shipped. The agents stop here. If you want some customers to see a feature before others, [ToggleSlash](/toggleslash) lets you turn it on for a share of users and off again while your app runs, from its dashboard or its command line. That step is yours.",
       facts: ["toggleslash/targeting", "toggleslash/dashboard", "toggleslash/cli"],
     },
-    altSummary: "The Owner holds a ToggleSlash switch that turns a feature on for a share of users, from its dashboard or its command line, while some app windows light up.",
+    altSummary:
+      "The Owner holds a ToggleSlash switch that turns a feature on for a share of users, from its dashboard or its command line, while some app windows light up.",
     labels: SCENE_LABELS.rollout,
   },
   {

@@ -3,12 +3,7 @@
  * made from the same sources as the pages (`packages/ui-react/docs/components/`,
  * `packages/ui-react/docs/examples/` and `packages/ui-react/docs/props.json`), so the two cannot drift.
  */
-import {
-  componentPageOf,
-  componentPages,
-  sectionOfPage,
-  type ComponentPage,
-} from "@uislash-src/packages/ui-react/docs/components/index";
+import { componentPageOf, componentPages, sectionOfPage, type ComponentPage } from "@uislash-src/packages/ui-react/docs/components/index";
 import { UISLASH_THEMES } from "../themes";
 import { UISLASH_UI } from "../ui";
 import { pairOf } from "./pairs";
@@ -66,10 +61,7 @@ function functionsOf(page: ComponentPage): string[] {
     ? []
     : [
         `### Functions\n${functions
-          .map(
-            (fn) =>
-              `- ${fn.name}: \`${docOf(fn.name).signature ?? fn.name}\`. ${fn.text}${fn.example === undefined ? "" : `\n${fence(fn.example)}`}`,
-          )
+          .map((fn) => `- ${fn.name}: \`${docOf(fn.name).signature ?? fn.name}\`. ${fn.text}${fn.example === undefined ? "" : `\n${fence(fn.example)}`}`)
           .join("\n")}`,
       ];
 }
@@ -86,11 +78,7 @@ function siblingsOf(page: ComponentPage): string[] {
   const { siblings = [] } = page;
   return siblings.length === 0
     ? []
-    : [
-        `### Use instead\n${siblings
-          .map(({ slug, when }) => `- ${componentPageOf(slug).name} (/uislash/${slug}): ${when}`)
-          .join("\n")}`,
-      ];
+    : [`### Use instead\n${siblings.map(({ slug, when }) => `- ${componentPageOf(slug).name} (/uislash/${slug}): ${when}`).join("\n")}`];
 }
 
 function sectionOf(page: ComponentPage): string {
@@ -117,18 +105,11 @@ function sectionOf(page: ComponentPage): string {
 function setupOf(): string {
   const { install, themes: themesCopy } = UISLASH_UI;
   const steps = install.steps.map((step, i) => {
-    const code =
-      step.code !== undefined ? `\n\`\`\`${step.language}\n${[step.code].flat().join("\n")}\n\`\`\`` : "";
+    const code = step.code !== undefined ? `\n\`\`\`${step.language}\n${[step.code].flat().join("\n")}\n\`\`\`` : "";
     return `${i + 1}. ${step.text}${code}`;
   });
-  const list = UISLASH_THEMES.map(
-    (theme) => `- ${theme.title}: \`${theme.specifier}\`; ${themesCopy.scopeLabel}: \`${theme.scopeClass}\`.`,
-  );
-  return [
-    `## ${install.title}`,
-    steps.join("\n\n"),
-    `### ${themesCopy.title}\n${themesCopy.intro}\n${list.join("\n")}`,
-  ].join("\n\n");
+  const list = UISLASH_THEMES.map((theme) => `- ${theme.title}: \`${theme.specifier}\`; ${themesCopy.scopeLabel}: \`${theme.scopeClass}\`.`);
+  return [`## ${install.title}`, steps.join("\n\n"), `### ${themesCopy.title}\n${themesCopy.intro}\n${list.join("\n")}`].join("\n\n");
 }
 
 /** The whole file. */

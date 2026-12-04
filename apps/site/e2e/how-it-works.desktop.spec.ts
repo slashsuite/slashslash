@@ -37,7 +37,10 @@ test("the storybook autoplays in view and pauses when scrolled away", async ({ p
   // Selecting a scene mid-way through Scene 3 resets the timer to a full 6500ms for the chosen scene
   await page.clock.runFor(4000);
   await expect(book).toHaveAttribute("data-scene", "cold-read");
-  await book.getByRole("group", { name: "Storybook scenes" }).getByRole("button", { name: /Parallel builds$/ }).click();
+  await book
+    .getByRole("group", { name: "Storybook scenes" })
+    .getByRole("button", { name: /Parallel builds$/ })
+    .click();
   await expect(book).toHaveAttribute("data-scene", "build");
   await page.clock.runFor(6000);
   await expect(book).toHaveAttribute("data-scene", "build");

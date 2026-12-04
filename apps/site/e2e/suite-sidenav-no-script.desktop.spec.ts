@@ -20,7 +20,10 @@ for (const width of [1024, 1280, 1440] as const) {
     await expect(uislash.first()).toBeHidden();
     // A summary has no role to focus it by, so the keyboard walks there as a reader does: from the
     // toggle, the last control in the top bar, past the suite's and OmniSlash's summaries.
-    await page.getByRole("banner").getByRole("button", { name: /^Switch to/ }).focus();
+    await page
+      .getByRole("banner")
+      .getByRole("button", { name: /^Switch to/ })
+      .focus();
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");

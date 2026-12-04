@@ -84,11 +84,7 @@ export function splitCli(markdown: string, pages: readonly DocPageDef[] = DOC_PA
     anchorPage: new Map(),
   };
   const preamble: MarkedToken[] = [];
-  const out = new Map<string, MarkedToken[]>(
-    pages
-      .filter((page) => page.file === undefined && page.kind === undefined)
-      .map((page) => [page.slug, []]),
-  );
+  const out = new Map<string, MarkedToken[]>(pages.filter((page) => page.file === undefined && page.kind === undefined).map((page) => [page.slug, []]));
 
   for (const token of tokens) {
     if (token.type === "heading") visitHeading(walk, token);

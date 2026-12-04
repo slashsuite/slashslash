@@ -90,11 +90,7 @@ function textFiles(dir: string, out: string[] = []): string[] {
 
 describe("the brand files in dist/brand", () => {
   test("all 27 direction C files are there: nine marks and eighteen lockups", () => {
-    const names = Object.keys(TOOLS).flatMap((slug) => [
-      `${slug}-mark.svg`,
-      `${slug}-lockup-light.svg`,
-      `${slug}-lockup-dark.svg`,
-    ]);
+    const names = Object.keys(TOOLS).flatMap((slug) => [`${slug}-mark.svg`, `${slug}-lockup-light.svg`, `${slug}-lockup-dark.svg`]);
     expect(names).toHaveLength(27);
     for (const name of names) expect(existsSync(join(DIST, "brand", name)), name).toBe(true);
   });

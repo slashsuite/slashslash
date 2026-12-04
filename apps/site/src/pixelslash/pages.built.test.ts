@@ -50,12 +50,10 @@ function decode(text: string): string {
 }
 
 /** The stylesheets a page links, by their address. */
-const stylesheets = (html: string): string[] =>
-  [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1] ?? "");
+const stylesheets = (html: string): string[] => [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1] ?? "");
 
 /** Every h1's text in a piece of HTML. */
-const headings = (html: string): string[] =>
-  [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => decode(m[1] ?? ""));
+const headings = (html: string): string[] => [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => decode(m[1] ?? ""));
 
 /** A page's root-relative image sources. */
 const images = (html: string): string[] => [...html.matchAll(/<img[^>]*\ssrc="(\/[^"]+)"/g)].map((m) => m[1] ?? "");
@@ -92,21 +90,14 @@ const DOCS = SERVED.flatMap(({ file, doc }) => (doc === undefined ? [] : [{ file
 const here = (path: string): string => (path === "/" ? "/pixelslash" : `/pixelslash${path}`);
 
 /** Every link written in the fetched documents. */
-const DOC_LINKS = [securitySource, selfHostSource].flatMap((source) =>
-  [...source.matchAll(/\]\((https?:[^)\s]+)\)/g)].map((m) => m[1] ?? ""),
-);
+const DOC_LINKS = [securitySource, selfHostSource].flatMap((source) => [...source.matchAll(/\]\((https?:[^)\s]+)\)/g)].map((m) => m[1] ?? ""));
 
 /**
  * The off-site origins the pages cite: home's link to Bun, compare's tool sources from data.json, and
  * the links the fetched documents write.
  */
 const CITED = new Set(
-  [
-    "https://bun.sh",
-    ...data.tools.map((tool) => ("src" in tool ? tool.src : "")),
-    ...Object.values(data.links),
-    ...DOC_LINKS,
-  ]
+  ["https://bun.sh", ...data.tools.map((tool) => ("src" in tool ? tool.src : "")), ...Object.values(data.links), ...DOC_LINKS]
     .filter((link) => link.startsWith("https:"))
     .map((link) => new URL(link).origin),
 );
@@ -268,8 +259,7 @@ describe("every PixelSlash page", () => {
       const html = read(file);
       expect(html, file).not.toMatch(/<script[^>]*\ssrc=/);
       expect(html, file).not.toMatch(/<link[^>]*rel="modulepreload"/);
-      for (const [, body] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))
-        expect(body, file).not.toMatch(/\bimport\s*[{(*"'\w]/);
+      for (const [, body] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)) expect(body, file).not.toMatch(/\bimport\s*[{(*"'\w]/);
     }
   });
 

@@ -296,17 +296,13 @@ export const DOC_PAGES: readonly DocPageDef[] = [
 ];
 
 /** The pages a reader is shown: every page but the unlisted ones. The nav, the landing and the sitemap use this. */
-export const LISTED_PAGES: readonly DocPageDef[] = DOC_PAGES.filter(
-  (page) => page.unlisted !== true,
-);
+export const LISTED_PAGES: readonly DocPageDef[] = DOC_PAGES.filter((page) => page.unlisted !== true);
 
 /** The self-host guide's address: the docs nav links it, and the docs search indexes it. */
 export const SELF_HOST_HREF = "/pixelslash/self-host";
 
 /** Pages of the site that are not docs pages but sit in the docs nav, under the group they belong to. */
-export const EXTRA_NAV: readonly { group: GroupId; title: string; href: string }[] = [
-  { group: "ci", title: "Self-host the review app", href: SELF_HOST_HREF },
-];
+export const EXTRA_NAV: readonly { group: GroupId; title: string; href: string }[] = [{ group: "ci", title: "Self-host the review app", href: SELF_HOST_HREF }];
 
 /**
  * The groups whose first listed page the /docs landing shows under Get started instead of under its own

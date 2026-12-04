@@ -11,13 +11,7 @@ function NightSkyAccents(): ReactNode {
     <g>
       <g transform="translate(86 58)">
         <circle cx={0} cy={0} r={24} fill={P.goldSoft} fillOpacity={0.7} />
-        <path
-          d="M8 -14 A15 15 0 1 0 8 14 C-1 11 -1 -11 8 -14 Z"
-          fill={P.gold}
-          stroke={P.ink}
-          strokeWidth={2.2}
-          strokeLinejoin="round"
-        />
+        <path d="M8 -14 A15 15 0 1 0 8 14 C-1 11 -1 -11 8 -14 Z" fill={P.gold} stroke={P.ink} strokeWidth={2.2} strokeLinejoin="round" />
       </g>
       <g transform="translate(142 42)">
         <g className="sb-twinkle-a" stroke={P.terracotta} strokeWidth={2} strokeLinecap="round">
@@ -118,17 +112,7 @@ function RetroBoard(): ReactNode {
   );
 }
 
-function RetroMember({
-  x,
-  label,
-  nodClass,
-  children,
-}: {
-  x: number;
-  label: string;
-  nodClass: string;
-  children: ReactNode;
-}): ReactNode {
+function RetroMember({ x, label, nodClass, children }: { x: number; label: string; nodClass: string; children: ReactNode }): ReactNode {
   return (
     <g transform={`translate(${x} 230)`}>
       <ellipse cx={0} cy={134} rx={32} ry={5.5} fill={P.taupe} />

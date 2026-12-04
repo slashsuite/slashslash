@@ -6,8 +6,7 @@ import * as story from "#/content/story";
 function collectStrings(value: unknown, out: string[] = []): string[] {
   if (typeof value === "string") out.push(value);
   else if (Array.isArray(value)) for (const item of value) collectStrings(item, out);
-  else if (value !== null && typeof value === "object")
-    for (const item of Object.values(value)) collectStrings(item, out);
+  else if (value !== null && typeof value === "object") for (const item of Object.values(value)) collectStrings(item, out);
   return out;
 }
 
@@ -17,8 +16,7 @@ const strings = collectStrings(story);
 const sentences = (text: string): string[] => text.split(/(?<=\.)\s+/);
 
 /** The tools a sentence names, in the story's own list of tools. */
-const namedIn = (text: string): StoryToolName[] =>
-  story.STORY_TOOLS.filter((tool) => text.includes(tool));
+const namedIn = (text: string): StoryToolName[] => story.STORY_TOOLS.filter((tool) => text.includes(tool));
 
 type StoryToolName = (typeof story.STORY_TOOLS)[number];
 
@@ -33,8 +31,7 @@ const placedAt = (tool: StoryToolName): string[] =>
 
 describe("suite story copy", () => {
   test("no string counts the tools", () => {
-    const counted =
-      /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|all (two|three|four|five|six))\s+(Slash\s+)?(tools?|products?)\b/i;
+    const counted = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|all (two|three|four|five|six))\s+(Slash\s+)?(tools?|products?)\b/i;
     expect(strings.filter((text) => counted.test(text))).toEqual([]);
   });
 
@@ -43,8 +40,7 @@ describe("suite story copy", () => {
   });
 
   test("no string uses a word the live site rules out (the live ban, less agent and token)", () => {
-    const forbidden =
-      /salary|\bclients?\b|employer|job hunt|notice period|Unleash|Flagsmith|GrowthBook|PostHog|Piranha|OpenFeature|LaunchDarkly MCP/i;
+    const forbidden = /salary|\bclients?\b|employer|job hunt|notice period|Unleash|Flagsmith|GrowthBook|PostHog|Piranha|OpenFeature|LaunchDarkly MCP/i;
     expect(strings.filter((text) => forbidden.test(text))).toEqual([]);
   });
 
@@ -60,13 +56,7 @@ describe("suite story copy", () => {
   });
 
   test("the pipeline runs in one order: planned, written, built and tested, reviewed, released", () => {
-    expect(story.PIPELINE.stages.map((stage) => stage.name)).toEqual([
-      "Planned",
-      "Written",
-      "Built and tested",
-      "Reviewed",
-      "Released",
-    ]);
+    expect(story.PIPELINE.stages.map((stage) => stage.name)).toEqual(["Planned", "Written", "Built and tested", "Reviewed", "Released"]);
   });
 
   test("each tool's row ends with a full stop, and a planned tool says what it will do", () => {
@@ -93,5 +83,4 @@ describe("suite story copy", () => {
     const opened = story.STANDS.start.items.map((item) => item.text.slice(0, item.text.indexOf(":")));
     expect(opened.toSorted()).toEqual(alpha.toSorted());
   });
-
 });

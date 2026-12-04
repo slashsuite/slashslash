@@ -1,19 +1,4 @@
-import {
-  Button,
-  CallToAction,
-  Card,
-  CardGrid,
-  CodeBlock,
-  Lead,
-  Pill,
-  Section,
-  SideColumn,
-  Stack,
-  Step,
-  Steps,
-  Text,
-  TextLink,
-} from "@slashsuite/ui-react";
+import { Button, CallToAction, Card, CardGrid, CodeBlock, Lead, Pill, Section, SideColumn, Stack, Step, Steps, Text, TextLink } from "@slashsuite/ui-react";
 import type { ComponentProps, ReactNode } from "react";
 import type { Claim } from "#/content/facts";
 import { STAGES, STAGE_TONE } from "#/content/stages";
@@ -58,12 +43,7 @@ export const IN_PLACE: Claim = {
 export const INSTALL: { npm: Claim; clone: Claim } = {
   npm: {
     text: "Install from npm as `@slashsuite/pixelslash` (CLI, runs on [Bun](https://bun.sh)) or `@slashsuite/pixelslash-playwright` (Playwright helper, runs on Node). PNG mode needs no browser; for URL capture run `install-browser` once per machine.",
-    facts: [
-      "pixelslash/npm-cli",
-      "pixelslash/npm-playwright-helper",
-      "pixelslash/compare-two-pngs",
-      "pixelslash/compare-two-urls",
-    ],
+    facts: ["pixelslash/npm-cli", "pixelslash/npm-playwright-helper", "pixelslash/compare-two-pngs", "pixelslash/compare-two-urls"],
   },
   clone: {
     text: "To run it from a clone instead, `bun install` and then `bun run pixelslash -- …` in a checkout of",
@@ -246,7 +226,11 @@ function HowItRuns(): ReactNode {
   return (
     <Section
       title="Three steps, all on your machine"
-      description={<>{IN_PLACE.text} <TextLink href={psHref("/compare")}>Where it is still behind</TextLink>.</>}
+      description={
+        <>
+          {IN_PLACE.text} <TextLink href={psHref("/compare")}>Where it is still behind</TextLink>.
+        </>
+      }
     >
       <Steps size="lg">
         {STEPS.map((step) => (
@@ -260,7 +244,10 @@ function HowItRuns(): ReactNode {
 }
 
 /** The feature cards that span two columns, by index, and the breakpoint each spans from. */
-const SPANS = new Map([[0, "sm"], [FEATURES.length - 1, "lg"]] as const);
+const SPANS = new Map([
+  [0, "sm"],
+  [FEATURES.length - 1, "lg"],
+] as const);
 
 /**
  * The feature cards, two columns from sm and three from lg. Seven fill no even grid, so the first spans two
@@ -277,7 +264,9 @@ function Features(): ReactNode {
   ));
   return (
     <Section title="What it does">
-      <CardGrid columns={3} data-testid="feature-grid">{cards}</CardGrid>
+      <CardGrid columns={3} data-testid="feature-grid">
+        {cards}
+      </CardGrid>
     </Section>
   );
 }
@@ -285,10 +274,11 @@ function Features(): ReactNode {
 function Install(): ReactNode {
   const about = (
     <Stack gap="sm">
-      <Text><Rich text={INSTALL.npm.text} /></Text>
       <Text>
-        <Rich text={INSTALL.clone.text} />{" "}
-        {REPO_PUBLIC ? <TextLink href={REPO_URL}>the repository</TextLink> : "the repository"}.
+        <Rich text={INSTALL.npm.text} />
+      </Text>
+      <Text>
+        <Rich text={INSTALL.clone.text} /> {REPO_PUBLIC ? <TextLink href={REPO_URL}>the repository</TextLink> : "the repository"}.
       </Text>
     </Stack>
   );
@@ -310,7 +300,9 @@ function Local(): ReactNode {
       actions={
         <>
           <Button href={psHref("/how-it-works")}>How it works</Button>
-          <Button href={psHref("/security")} variant="outline">Security</Button>
+          <Button href={psHref("/security")} variant="outline">
+            Security
+          </Button>
         </>
       }
     />

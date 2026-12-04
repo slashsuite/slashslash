@@ -54,10 +54,7 @@ export const CAPTURE_PAGES: readonly DocPageDef[] = [
     slug: "capture-a11y",
     title: "Accessibility and layout metrics",
     group: "capture",
-    sections: [
-      "Accessibility checks: violations that are new on Branch",
-      "Layout metrics per shot",
-    ],
+    sections: ["Accessibility checks: violations that are new on Branch", "Layout metrics per shot"],
   },
   {
     slug: "playwright",

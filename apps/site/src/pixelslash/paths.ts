@@ -22,4 +22,3 @@ export function psHref(path: string): string {
 export function psAsset(path: string): string {
   return `/pixelslash${path}`;
 }
-

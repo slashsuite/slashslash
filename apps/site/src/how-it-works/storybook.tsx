@@ -66,12 +66,7 @@ function StorybookHeader({
         <button type="button" className="sb-btn" onClick={onPrev} aria-label="Previous scene">
           Previous
         </button>
-        <button
-          type="button"
-          className="sb-btn sb-btn-primary"
-          onClick={onTogglePlay}
-          aria-label={isPlaying ? "Pause animation" : "Play animation"}
-        >
+        <button type="button" className="sb-btn sb-btn-primary" onClick={onTogglePlay} aria-label={isPlaying ? "Pause animation" : "Play animation"}>
           {isPlaying ? "Pause" : "Play"}
         </button>
         <button type="button" className="sb-btn" onClick={onNext} aria-label="Next scene">
@@ -82,8 +77,7 @@ function StorybookHeader({
   );
 }
 
-const captionText = (scene: StorybookScene): string =>
-  typeof scene.caption === "string" ? scene.caption : scene.caption.text;
+const captionText = (scene: StorybookScene): string => (typeof scene.caption === "string" ? scene.caption : scene.caption.text);
 
 function StorybookCaption({ scene }: { scene: StorybookScene }): ReactNode {
   return (
@@ -117,13 +111,7 @@ function StorybookCaption({ scene }: { scene: StorybookScene }): ReactNode {
 }
 
 /** The product bar: pick a product to mark the scenes it appears in and jump to the first of them. */
-function StorybookProducts({
-  highlight,
-  onPick,
-}: {
-  highlight: string | null;
-  onPick: (name: string) => void;
-}): ReactNode {
+function StorybookProducts({ highlight, onPick }: { highlight: string | null; onPick: (name: string) => void }): ReactNode {
   return (
     <div className="sb-products" role="group" aria-label="Show the scenes a product appears in">
       {STORYBOOK_PRODUCTS.map((product) => (
@@ -159,9 +147,7 @@ function StorybookChapters({
           type="button"
           className="sb-chapter-btn"
           data-storybook-chapter={item.id}
-          data-highlight={
-            highlight !== null && item.products.some((product) => product === highlight) ? "true" : undefined
-          }
+          data-highlight={highlight !== null && item.products.some((product) => product === highlight) ? "true" : undefined}
           aria-current={idx === activeIndex ? "step" : undefined}
           onClick={() => onSelect(idx)}
         >
@@ -207,8 +193,7 @@ function Storybook(): ReactNode {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const ready = useSyncExternalStore(NOOP_SUBSCRIBE, CLIENT_READY, SERVER_READY);
   const total = STORYBOOK_SCENES.length;
-  const { index, isPlaying, stageAnimated, stagePaused, liveText, runKey, selectScene, togglePlay } =
-    useStorybookPlayback(containerRef, total);
+  const { index, isPlaying, stageAnimated, stagePaused, liveText, runKey, selectScene, togglePlay } = useStorybookPlayback(containerRef, total);
 
   const [highlight, pickProduct] = useProductHighlight(selectScene);
 
@@ -221,16 +206,8 @@ function Storybook(): ReactNode {
     else if (event.key === "ArrowLeft") selectScene(index - 1);
   };
 
-  const stageClass = ["sb-stage", stageAnimated ? "is-animated" : "", stageAnimated && stagePaused ? "is-paused" : ""]
-    .filter(Boolean)
-    .join(" ");
-  const fillClass = [
-    "sb-progress-fill",
-    stageAnimated ? "is-running" : "",
-    stageAnimated && stagePaused ? "is-paused" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const stageClass = ["sb-stage", stageAnimated ? "is-animated" : "", stageAnimated && stagePaused ? "is-paused" : ""].filter(Boolean).join(" ");
+  const fillClass = ["sb-progress-fill", stageAnimated ? "is-running" : "", stageAnimated && stagePaused ? "is-paused" : ""].filter(Boolean).join(" ");
 
   return (
     <div
@@ -254,22 +231,12 @@ function Storybook(): ReactNode {
       />
       <figure className="sb-figure">
         <div className="sb-stage-wrap">
-          <svg
-            key={`${scene.id}-${runKey}`}
-            className={stageClass}
-            viewBox="0 0 800 420"
-            role="img"
-            aria-label={scene.altSummary}
-          >
+          <svg key={`${scene.id}-${runKey}`} className={stageClass} viewBox="0 0 800 420" role="img" aria-label={scene.altSummary}>
             <rect x={0} y={0} width={800} height={420} fill={PALETTE.paper} />
             <SceneIllustration />
           </svg>
           <div className="sb-progress-track" aria-hidden="true">
-            <div
-              key={`bar-${scene.id}-${runKey}`}
-              className={fillClass}
-              style={vars({ "--sb-duration": `${SCENE_DURATION_MS}ms` })}
-            />
+            <div key={`bar-${scene.id}-${runKey}`} className={fillClass} style={vars({ "--sb-duration": `${SCENE_DURATION_MS}ms` })} />
           </div>
         </div>
         <StorybookCaption scene={scene} />

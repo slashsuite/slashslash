@@ -148,12 +148,8 @@ describe("the facts files", () => {
 
   test("a file of another shape fails, naming the product and the line", () => {
     const good = readFileSync(resolve(SITE, ".sources/facts/taskslash.md"), "utf8");
-    expect(() => parseFacts("taskslash", good.replace("## Planned", "## Later"))).toThrow(
-      /^taskslash FACTS\.md line \d+: expected the heading "## Planned"/,
-    );
-    expect(() => parseFacts("taskslash", good.replace("- `run-command`:", "- run-command:"))).toThrow(
-      /^taskslash FACTS\.md line \d+: expected a fact line/,
-    );
+    expect(() => parseFacts("taskslash", good.replace("## Planned", "## Later"))).toThrow(/^taskslash FACTS\.md line \d+: expected the heading "## Planned"/);
+    expect(() => parseFacts("taskslash", good.replace("- `run-command`:", "- run-command:"))).toThrow(/^taskslash FACTS\.md line \d+: expected a fact line/);
   });
 });
 
@@ -194,8 +190,7 @@ describe("every product claim", () => {
   test("reads as planned when it cites a Planned fact or names an unbuilt tool", () => {
     const wrong = ALL.filter(
       (claim) =>
-        (claim.facts.some((id) => factKind(id) === "planned") || claim.planned !== undefined) &&
-        !(claim.plannedContext || READS_PLANNED.test(claim.text)),
+        (claim.facts.some((id) => factKind(id) === "planned") || claim.planned !== undefined) && !(claim.plannedContext || READS_PLANNED.test(claim.text)),
     );
     expect(wrong.map((claim) => `${claim.where}: "${claim.text}"`)).toEqual([]);
   });

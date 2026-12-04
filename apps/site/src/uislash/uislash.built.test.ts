@@ -32,10 +32,7 @@ function visibleText(html: string): string {
 }
 
 const propsMap = new Map<string, number>(
-  Object.entries(propsJson).map(([name, doc]) => [
-    name,
-    "props" in doc && Array.isArray(doc.props) ? doc.props.length : 0,
-  ]),
+  Object.entries(propsJson).map(([name, doc]) => [name, "props" in doc && Array.isArray(doc.props) ? doc.props.length : 0]),
 );
 
 /** Topics in the pinned uislash docs examples that intentionally ship only a Do example (no Dont export). */
@@ -43,10 +40,7 @@ const ONE_SIDED_TOPICS = new Set(["Switch/Row", "ListRow/RowActions"]);
 
 function expectedExamples(slug: string): number {
   const page = componentPageOf(slug);
-  const fromPairs = page.pairs.reduce(
-    (total, topic) => total + (ONE_SIDED_TOPICS.has(topic) ? 1 : 2),
-    0,
-  );
+  const fromPairs = page.pairs.reduce((total, topic) => total + (ONE_SIDED_TOPICS.has(topic) ? 1 : 2), 0);
   return fromPairs + (page.fullPage !== undefined ? 1 : 0);
 }
 
@@ -167,9 +161,7 @@ describe("built /uislash pages", () => {
   test("a Use instead cell with code in its words wraps as prose, with no wrapper of its own", () => {
     const html = readDist("uislash/callout.html");
     const table = /Use instead[\s\S]*?(<table[\s\S]*?<\/table>)/.exec(html)?.[1] ?? "";
-    const cells = [...table.matchAll(/<td([^>]*)>([\s\S]*?)<\/td>/g)].filter(([, , body]) =>
-      body?.includes("<code"),
-    );
+    const cells = [...table.matchAll(/<td([^>]*)>([\s\S]*?)<\/td>/g)].filter(([, , body]) => body?.includes("<code"));
     expect(cells.length).toBeGreaterThan(0);
     for (const [, attrs, body] of cells) {
       expect(attrs).toContain("min-w-48");

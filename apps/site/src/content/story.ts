@@ -122,25 +122,14 @@ export const PIPELINE: { title: string; lead: string; stages: readonly PipelineS
           tool: "TaskSlash",
           does: {
             text: "Queues builds, tests and browser runs on one Linux machine and starts each job only when its measured CPU, memory and disk writes fit what is free. Planned: scheduling across a pool of machines and CI runners.",
-            facts: [
-              "taskslash/daemon-queue",
-              "taskslash/measured-runs",
-              "taskslash/admission-by-capacity",
-              "taskslash/machine-pool",
-              "taskslash/ci-runners",
-            ],
+            facts: ["taskslash/daemon-queue", "taskslash/measured-runs", "taskslash/admission-by-capacity", "taskslash/machine-pool", "taskslash/ci-runners"],
           },
         },
         {
           tool: "FlakeSlash",
           does: {
             text: "Scans GitHub Actions history and proves which jobs both failed and passed on the same commit, grouping failures into issues with redacted log excerpts and no AI model required.",
-            facts: [
-              "flakeslash/scan-github-actions",
-              "flakeslash/flake-same-commit",
-              "flakeslash/issue-grouping",
-              "flakeslash/redacted-excerpts",
-            ],
+            facts: ["flakeslash/scan-github-actions", "flakeslash/flake-same-commit", "flakeslash/issue-grouping", "flakeslash/redacted-excerpts"],
           },
         },
         {
@@ -243,21 +232,11 @@ export const STANDS: {
       },
       {
         text: "FlakeSlash: run `flakeslash scan` from a checkout against your GitHub Actions history, or sign in with GitHub at [flakeslash.slashslash.build](https://flakeslash.slashslash.build).",
-        facts: [
-          "flakeslash/scan-github-actions",
-          "flakeslash/cli-from-checkout",
-          "flakeslash/hosted-dashboard",
-          "flakeslash/dashboard-sign-in",
-        ],
+        facts: ["flakeslash/scan-github-actions", "flakeslash/cli-from-checkout", "flakeslash/hosted-dashboard", "flakeslash/dashboard-sign-in"],
       },
       {
         text: "PixelSlash: install `@slashsuite/pixelslash` from npm to diff two URLs or PNGs locally, or upload shots to the hosted review app at [pixelslash.dev](https://pixelslash.dev).",
-        facts: [
-          "pixelslash/npm-cli",
-          "pixelslash/compare-two-urls",
-          "pixelslash/compare-two-pngs",
-          "pixelslash/hosted-review-app",
-        ],
+        facts: ["pixelslash/npm-cli", "pixelslash/compare-two-urls", "pixelslash/compare-two-pngs", "pixelslash/hosted-review-app"],
       },
       {
         text: "ToggleSlash: install `@slashsuite/toggleslash` and `@slashsuite/toggleslash-sdk` from npm, or run `bun run stack` from a checkout to start the server, dashboard and example app on one machine.",

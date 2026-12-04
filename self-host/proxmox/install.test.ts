@@ -16,17 +16,14 @@ describe("arguments", () => {
     expect(r.out).toContain("--upgrade CTID [VERSION]");
   });
 
-  test.each([
-    [["--bogus"]],
-    [["--upgrade"]],
-    [["--upgrade", "140", "0.1.1", "extra"]],
-    [["--uninstall"]],
-    [["--uninstall", "140", "--force"]],
-  ])("%j is a usage error (exit 2)", (args) => {
-    const r = h.sh(args);
-    expect(r.code).toBe(2);
-    expect(r.err).toContain("Usage:");
-  });
+  test.each([[["--bogus"]], [["--upgrade"]], [["--upgrade", "140", "0.1.1", "extra"]], [["--uninstall"]], [["--uninstall", "140", "--force"]]])(
+    "%j is a usage error (exit 2)",
+    (args) => {
+      const r = h.sh(args);
+      expect(r.code).toBe(2);
+      expect(r.err).toContain("Usage:");
+    },
+  );
 
   test("a CTID that is not a number is refused", () => {
     const r = h.sh(["--upgrade", "abc"]);
@@ -66,9 +63,7 @@ describe("install", () => {
     );
     expect(r.out).toContain("PixelSlash:  http://192.168.0.40:3000");
     expect(r.out).toContain("ToggleSlash: http://192.168.0.40:8080");
-    expect(r.out).toContain(
-      "pct exec 140 -- docker exec slashslash slashslash secret toggleslash-admin-token",
-    );
+    expect(r.out).toContain("pct exec 140 -- docker exec slashslash slashslash secret toggleslash-admin-token");
   });
 
   test("the default data mount is a volume, owned from inside the container", () => {
@@ -132,10 +127,7 @@ describe("install", () => {
 test("ShellCheck finds nothing", () => {
   // The distro's shellcheck when it works (CI's runner has one), else the pinned PyPI build.
   const local = Bun.spawnSync(["shellcheck", "--version"], { stderr: "ignore", stdout: "ignore" });
-  const cmd =
-    local.exitCode === 0
-      ? ["shellcheck", SCRIPT]
-      : ["uvx", "--from", "shellcheck-py==0.11.0.1", "shellcheck", SCRIPT];
+  const cmd = local.exitCode === 0 ? ["shellcheck", SCRIPT] : ["uvx", "--from", "shellcheck-py==0.11.0.1", "shellcheck", SCRIPT];
   const p = Bun.spawnSync(cmd);
   expect(p.stdout.toString() + p.stderr.toString()).toBe("");
   expect(p.exitCode).toBe(0);

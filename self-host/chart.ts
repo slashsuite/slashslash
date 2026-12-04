@@ -70,17 +70,28 @@ async function tool(name: keyof typeof TOOLS): Promise<string> {
 
 const DEFAULTS = ["--namespace", "slashslash", "--set", "existingSecret=slashslash-github"];
 const EVERYTHING = [
-  "--namespace", "slashslash",
-  "--set", "github.clientId=example-id",
-  "--set", "github.clientSecret=example-secret",
-  "--set", "toggleslash.adminToken=example-token",
-  "--set", "ingress.enabled=true",
-  "--set", "ingress.host=example.com",
-  "--set", "ingress.className=nginx",
-  "--set", "ingress.tls.enabled=true",
-  "--set", "ingress.annotations.example\\.com/note=checked",
-  "--set", "persistence.storageClassName=fast",
-  "--set", "resources.requests.memory=1Gi",
+  "--namespace",
+  "slashslash",
+  "--set",
+  "github.clientId=example-id",
+  "--set",
+  "github.clientSecret=example-secret",
+  "--set",
+  "toggleslash.adminToken=example-token",
+  "--set",
+  "ingress.enabled=true",
+  "--set",
+  "ingress.host=example.com",
+  "--set",
+  "ingress.className=nginx",
+  "--set",
+  "ingress.tls.enabled=true",
+  "--set",
+  "ingress.annotations.example\\.com/note=checked",
+  "--set",
+  "persistence.storageClassName=fast",
+  "--set",
+  "resources.requests.memory=1Gi",
 ];
 
 type Doc = Record<string, unknown>;
@@ -152,9 +163,7 @@ function containerMountProblems(container: Doc): string[] {
 }
 
 function containerProblems(container: Doc): string[] {
-  return [...containerSecurityProblems(container), ...containerMountProblems(container)].map(
-    (what) => `container ${String(container["name"])}: ${what}`,
-  );
+  return [...containerSecurityProblems(container), ...containerMountProblems(container)].map((what) => `container ${String(container["name"])}: ${what}`);
 }
 
 /**
@@ -169,11 +178,9 @@ function restrictedProblems(docs: Doc[]): string[] {
   });
   if (pods.length === 0) return ["no pod template in the render"];
   return pods.flatMap(({ name, spec }) =>
-    [
-      ...podProblems(spec),
-      ...volumeProblems(spec),
-      ...[...docList(spec["initContainers"]), ...docList(spec["containers"])].flatMap(containerProblems),
-    ].map((what) => `${name}: ${what}`),
+    [...podProblems(spec), ...volumeProblems(spec), ...[...docList(spec["initContainers"]), ...docList(spec["containers"])].flatMap(containerProblems)].map(
+      (what) => `${name}: ${what}`,
+    ),
   );
 }
 

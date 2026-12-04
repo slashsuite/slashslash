@@ -99,14 +99,46 @@ describe("the approved copy, word for word on the built pages", () => {
 
   // Key product copy claims checked word for word on the built pages.
   const PRODUCT_CLAIMS: [string, string, string][] = [
-    ["pixelslash.html", "P1", "Your visual tests flag real changes, not rendering noise. One Rust crate compiled to WebAssembly separates anti-aliasing, faint noise and sub-pixel shifts from real changes and clusters regions. CLI and review app run the same module, with no JavaScript fallback."],
-    ["pixelslash.html", "P2", "pixelslash mcp runs an MCP server so a coding agent can inspect builds and changed shots and accept or reject changes directly."],
-    ["pixelslash.html", "P3", "pixelslash upload sends shots to pixelslash.dev (GitHub or Google sign-in) or your own Docker or Cloudflare Workers server. Reviewers step through changes with j/k and a/r, block CI with pixelslash status --wait, and optionally explain changes with an OpenAI-compatible model that sees only changed-region crops."],
-    ["pixelslash.html", "P4", "Shots leave the machine only through pixelslash upload or --upload, and only to the server you name. A model your project sets sees crops of a changed region, never a whole shot."],
-    ["toggleslash.html", "T1", "ToggleSlash is a self-hosted feature flag service. You run one C# server on SQLite, evaluate flags in process with no network call per check, and change targeting live from the CLI or web dashboard. Every npm package is at 0.2.0 under @slashsuite/*, and there is no public hosted service."],
-    ["toggleslash.html", "T2", "Evaluation is written once in docs/evaluation.md with shared test vectors in fixtures/evaluation/. The TypeScript server SDK (0.2.0 on npm) syncs rulesets over a live stream with polling fallback and evaluates in process with zero network call per check. Python, Go, Java, C# and Ruby server SDKs pass the same conformance tests from a repo checkout."],
-    ["developers.html", "D1", "Compares Main and Branch shots with a Rust WebAssembly perceptual diff that ignores anti-aliasing, faint noise and sub-pixel shifts, using the same module in the CLI (@slashsuite/pixelslash) and the review app."],
-    ["developers.html", "D2", "Self-hosted feature flags backed by one C# (.NET 10) server on SQLite, with in-process evaluation across six server SDK languages (TypeScript on npm at 0.2.0; Python, Go, Java, C# and Ruby from checkout) built from one evaluation spec and shared test vectors."],
+    [
+      "pixelslash.html",
+      "P1",
+      "Your visual tests flag real changes, not rendering noise. One Rust crate compiled to WebAssembly separates anti-aliasing, faint noise and sub-pixel shifts from real changes and clusters regions. CLI and review app run the same module, with no JavaScript fallback.",
+    ],
+    [
+      "pixelslash.html",
+      "P2",
+      "pixelslash mcp runs an MCP server so a coding agent can inspect builds and changed shots and accept or reject changes directly.",
+    ],
+    [
+      "pixelslash.html",
+      "P3",
+      "pixelslash upload sends shots to pixelslash.dev (GitHub or Google sign-in) or your own Docker or Cloudflare Workers server. Reviewers step through changes with j/k and a/r, block CI with pixelslash status --wait, and optionally explain changes with an OpenAI-compatible model that sees only changed-region crops.",
+    ],
+    [
+      "pixelslash.html",
+      "P4",
+      "Shots leave the machine only through pixelslash upload or --upload, and only to the server you name. A model your project sets sees crops of a changed region, never a whole shot.",
+    ],
+    [
+      "toggleslash.html",
+      "T1",
+      "ToggleSlash is a self-hosted feature flag service. You run one C# server on SQLite, evaluate flags in process with no network call per check, and change targeting live from the CLI or web dashboard. Every npm package is at 0.2.0 under @slashsuite/*, and there is no public hosted service.",
+    ],
+    [
+      "toggleslash.html",
+      "T2",
+      "Evaluation is written once in docs/evaluation.md with shared test vectors in fixtures/evaluation/. The TypeScript server SDK (0.2.0 on npm) syncs rulesets over a live stream with polling fallback and evaluates in process with zero network call per check. Python, Go, Java, C# and Ruby server SDKs pass the same conformance tests from a repo checkout.",
+    ],
+    [
+      "developers.html",
+      "D1",
+      "Compares Main and Branch shots with a Rust WebAssembly perceptual diff that ignores anti-aliasing, faint noise and sub-pixel shifts, using the same module in the CLI (@slashsuite/pixelslash) and the review app.",
+    ],
+    [
+      "developers.html",
+      "D2",
+      "Self-hosted feature flags backed by one C# (.NET 10) server on SQLite, with in-process evaluation across six server SDK languages (TypeScript on npm at 0.2.0; Python, Go, Java, C# and Ruby from checkout) built from one evaluation spec and shared test vectors.",
+    ],
   ];
   for (const [file, id, sentence] of PRODUCT_CLAIMS) {
     test(`${id} is on ${file}, word for word`, () => {

@@ -1,6 +1,6 @@
 ---
 name: self-host
-description: Walk someone through running their own Slash products instance (PixelSlash and ToggleSlash, the self-host image), on whatever they run: Proxmox, a Docker host, Docker Compose, Kubernetes or another platform. Use when someone wants to self-host the Slash products, upgrade or remove an instance, or put one behind HTTPS.
+description: Walk someone through running the Slash products on their own machine (PixelSlash and ToggleSlash, the self-host image), on whatever they run: Proxmox, a Docker host, Docker Compose, Kubernetes or another platform. Use when someone wants to self-host the Slash products, upgrade or remove an instance, or put one behind HTTPS.
 ---
 
 # Self-host the Slash products

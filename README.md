@@ -38,7 +38,8 @@ A [Bun workspaces](https://bun.sh/docs/install/workspaces) monorepo run with [mo
   (`docs/personas/`) and the role state machine `/how-it-works` follows.
 
 [`AGENTS.md`](AGENTS.md) holds the gate, the landing rules and the invariants, and
-[`CONTRIBUTING.md`](CONTRIBUTING.md) the short version. Report a vulnerability as
+[`CONTRIBUTING.md`](CONTRIBUTING.md) the short version. [`GLOSSARY.md`](GLOSSARY.md) gives the words the site,
+the code and the docs use, one meaning each. Report a vulnerability as
 [`SECURITY.md`](SECURITY.md) says, never in a public issue.
 
 `.moon/workspace.yml` lists the projects, each project's `moon.yml` holds its tasks, and

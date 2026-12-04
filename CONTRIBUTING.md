@@ -1,7 +1,8 @@
 # Contributing to slashslash
 
 Thanks for helping. This page is the short version of [`AGENTS.md`](AGENTS.md), the full operating
-agreement for people and coding agents working here. Read it before a large change.
+agreement for people and coding agents working here. Read it before a large change, and
+[`GLOSSARY.md`](GLOSSARY.md) for the words the site and the code use.
 
 By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). A security problem goes to
 [`SECURITY.md`](SECURITY.md), not to a public issue. Your code contribution is licensed under the

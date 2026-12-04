@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { open } from "./ready.ts";
+import { expectNoStorybookTextUnder14 } from "./storybook-text.ts";
 
 /*
  * /how-it-works on a desktop: the storybook plays its scenes on its own while in view and pauses when
- * scrolled away.
+ * scrolled away. At a tablet width its stage falls between the phone's and the desktop's, under the
+ * 799px container breakpoint, and still shows no text under 14px.
  */
 
 test("the storybook autoplays in view and pauses when scrolled away", async ({ page }) => {
@@ -52,4 +54,14 @@ test("the storybook autoplays in view and pauses when scrolled away", async ({ p
   await expect(book).toHaveAttribute("data-paused", "true");
   await page.clock.runFor(7000);
   await expect(book).toHaveAttribute("data-scene", "review");
+});
+
+test.describe("at a 720 wide tablet", () => {
+  // The storybook figure is about 668px here: between the 357px phone stage and the 1100px desktop one,
+  // so the breakpoint that swaps the drawing's words for the list below it is tested where it matters.
+  test.use({ viewport: { width: 720, height: 1000 } });
+
+  test("no visible text in the storybook renders under 14px, in any scene", async ({ page }) => {
+    await expectNoStorybookTextUnder14(page);
+  });
 });

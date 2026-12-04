@@ -74,7 +74,7 @@ export const HOW_IT_WORKS: {
 
 /** The regions report.png outlines: the run's changes, not its noise or shifts. */
 const REPORT_CHANGES = report.regions.filter((region) => region.kind === "change").length;
-const REPORT_REGIONS = REPORT_CHANGES === 1 ? "one changed region" : `${REPORT_CHANGES} changed regions`;
+const REPORT_REGIONS = REPORT_CHANGES === 1 ? "1 changed region" : `${REPORT_CHANGES} changed regions`;
 
 /** The four questions a visitor comes with; the figures are bench/results/2026-10-20.md. */
 function WhoFor(): ReactNode {

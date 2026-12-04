@@ -83,6 +83,7 @@ export function SlashDemo(): ReactNode {
         </div>
         <div
           className="ps-demo"
+          data-testid="slash-demo-shot"
           style={vars({
             aspectRatio: `${hero.width} / ${hero.height}`,
             "--shot-w": hero.width,
@@ -112,8 +113,10 @@ export function SlashDemo(): ReactNode {
             </div>
             <div className="ps-slash" aria-hidden="true" />
           </div>
-          <span className="ps-chip ps-chip-main">Main</span>
+        </div>
+        <div className="ps-chips" data-testid="slash-demo-chips">
           <span className="ps-chip ps-chip-branch">Branch</span>
+          <span className="ps-chip ps-chip-main">Main</span>
         </div>
       </div>
       <div className="ps-readout" aria-hidden="true">

@@ -1,15 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "extends": [
-    "./node_modules/@slashsuite/oxlint-testing/.oxlintrc.json"
-  ],
-  "plugins": [
-    "typescript",
-    "unicorn",
-    "import",
-    "react",
-    "vitest"
-  ],
+  "extends": ["./node_modules/@slashsuite/oxlint-testing/.oxlintrc.json"],
+  "plugins": ["typescript", "unicorn", "import", "react", "vitest"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -92,9 +84,7 @@
     "import/no-unassigned-import": [
       "error",
       {
-        "allow": [
-          "**/*.css"
-        ]
+        "allow": ["**/*.css"]
       }
     ],
     "typescript/no-unsafe-argument": "error",
@@ -110,13 +100,7 @@
   },
   "overrides": [
     {
-      "files": [
-        "**/*.test.ts",
-        "**/*.test.tsx",
-        "**/test/**",
-        "**/e2e/**",
-        "**/smoke/**"
-      ],
+      "files": ["**/*.test.ts", "**/*.test.tsx", "**/test/**", "**/e2e/**", "**/smoke/**"],
       "rules": {
         "typescript/consistent-type-assertions": "off",
         "typescript/no-non-null-assertion": "off",
@@ -124,20 +108,11 @@
       }
     },
     {
-      "files": [
-        "scripts/**",
-        "apps/*/scripts/**",
-        "self-host/*.ts",
-        "self-host/rootfs/usr/local/lib/slashslash/*.ts"
-      ],
+      "files": ["scripts/**", "apps/*/scripts/**", "self-host/*.ts", "self-host/rootfs/usr/local/lib/slashslash/*.ts"],
       "rules": {
         "no-console": "off"
       }
     }
   ],
-  "ignorePatterns": [
-    "**/.astro/**",
-    "**/.sources/**",
-    "**/dist/**"
-  ]
+  "ignorePatterns": ["**/.astro/**", "**/.sources/**", "**/dist/**"]
 }

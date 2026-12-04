@@ -34,9 +34,7 @@ describe("UISlash on the site, in the approved words", () => {
   });
 
   test("the Written step's text is the approved line, word for word", () => {
-    expect(written?.text.text).toBe(
-      "An agent writes the code in its own git worktree using UI components it cannot style off-brand.",
-    );
+    expect(written?.text.text).toBe("An agent writes the code in its own git worktree using UI components it cannot style off-brand.");
   });
 
   test("the hero lead describes the suite's parallel agent focus, word for word", () => {

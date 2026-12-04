@@ -14,12 +14,7 @@ export function Example({ of, copy = false }: { of: string; copy?: boolean }): R
   if (story === undefined) throw new Error(`<Example of="${of}">: no such story with a render`);
   const { Story, code, caption } = story;
   return (
-    <CodeExample
-      data-uislash-example={of}
-      code={code}
-      copy={copy}
-      caption={caption ? <InlineCode text={caption} /> : undefined}
-    >
+    <CodeExample data-uislash-example={of} code={code} copy={copy} caption={caption ? <InlineCode text={caption} /> : undefined}>
       <div inert data-uislash-preview={of}>
         <Story />
       </div>

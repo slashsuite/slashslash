@@ -19,8 +19,7 @@ import { BUILD_COMMIT_PATTERN } from "../src/content/build-commit.ts";
 const h1 = (html: string): string | undefined => /<h1[^>]*>(.*?)<\/h1>/s.exec(html)?.[1];
 const heading = h1(renderToStaticMarkup(createElement(NotFound)));
 
-const buildCommitOf = (html: string): string | undefined =>
-  /<meta name="build-commit" content="([^"]*)"/.exec(html)?.[1];
+const buildCommitOf = (html: string): string | undefined => /<meta name="build-commit" content="([^"]*)"/.exec(html)?.[1];
 const canonicalOf = (html: string): string | undefined => /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1];
 
 /** The sitemap's `<loc>`s, read once per worker. */

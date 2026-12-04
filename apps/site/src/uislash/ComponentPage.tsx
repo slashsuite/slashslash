@@ -18,11 +18,7 @@ import {
   Text,
   TextLink,
 } from "@slashsuite/ui-react";
-import {
-  componentPageOf,
-  neighboursOf,
-  type ComponentPage as Page,
-} from "@uislash-src/packages/ui-react/docs/components/index";
+import { componentPageOf, neighboursOf, type ComponentPage as Page } from "@uislash-src/packages/ui-react/docs/components/index";
 import { useId, type ReactNode } from "react";
 import { DoDont } from "./docs/DoDont";
 import { Example } from "./docs/Example";

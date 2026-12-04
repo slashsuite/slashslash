@@ -1,7 +1,6 @@
 {
   "name": "slashslash",
   "private": true,
-  "type": "module",
   "workspaces": {
     "packages": [
       "apps/*",
@@ -13,11 +12,14 @@
       "typescript": "6"
     }
   },
+  "type": "module",
   "scripts": {
     "dev": "bun --filter @slashslash/site dev",
     "build": "moon run --concurrency 3 :build",
     "typecheck": "moon run --concurrency 3 :typecheck",
-    "lint": "moon run --concurrency 3 :lint && knip",
+    "lint": "moon run --concurrency 3 :lint && bun scripts/check-dashes.ts && knip",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "test": "moon run --concurrency 3 :test",
     "audit": "bun audit"
   },
@@ -30,15 +32,16 @@
     "eslint-plugin-playwright": "2.12.2",
     "eslint-plugin-testing-library": "7.16.3",
     "knip": "6.49.0",
+    "oxfmt": "0.81.0",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "7.0.2008",
     "typescript": "catalog:",
     "wrangler": "^4.166.0"
   },
-  "trustedDependencies": [
-    "@moonrepo/cli"
-  ],
   "overrides": {
     "ws": "^8.23.0"
-  }
+  },
+  "trustedDependencies": [
+    "@moonrepo/cli"
+  ]
 }

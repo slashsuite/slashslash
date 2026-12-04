@@ -10,14 +10,8 @@ const BANNED_JARGON = /\b(worktree|git|spinoff|className|origin\/main|npm|cargo|
 
 /** The words a scene draws: the content of every SVG text element in its markup. */
 const drawnWords = (id: StorybookSceneId): string[] =>
-  [...renderToStaticMarkup(createElement("svg", null, createElement(SCENE_COMPONENTS[id]))).matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(
-    (match) =>
-      (match[1] ?? "")
-        .replaceAll("&quot;", '"')
-        .replaceAll("&#x27;", "'")
-        .replaceAll("&lt;", "<")
-        .replaceAll("&gt;", ">")
-        .replaceAll("&amp;", "&"),
+  [...renderToStaticMarkup(createElement("svg", null, createElement(SCENE_COMPONENTS[id]))).matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map((match) =>
+    (match[1] ?? "").replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&"),
   );
 
 const captionText = (caption: string | { text: string }): string => (typeof caption === "string" ? caption : caption.text);
@@ -33,15 +27,16 @@ describe("how-it-works storybook data", () => {
 
   test("every product in the bar appears in at least one scene", () => {
     for (const product of STORYBOOK_PRODUCTS) {
-      expect(STORYBOOK_SCENES.some((scene) => scene.products.includes(product.name)), product.name).toBe(true);
+      expect(
+        STORYBOOK_SCENES.some((scene) => scene.products.includes(product.name)),
+        product.name,
+      ).toBe(true);
     }
   });
 
   test("keeps long dashes, banned names, and developer jargon out of every scene", () => {
     const texts = [STORYBOOK_LABEL].concat(
-      STORYBOOK_SCENES.flatMap((scene) =>
-        [scene.title, captionText(scene.caption), scene.altSummary].concat(scene.products, Object.values(scene.labels)),
-      ),
+      STORYBOOK_SCENES.flatMap((scene) => [scene.title, captionText(scene.caption), scene.altSummary].concat(scene.products, Object.values(scene.labels))),
     );
     for (const value of texts) {
       expect(value).not.toMatch(LONG_DASHES);

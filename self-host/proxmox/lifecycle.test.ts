@@ -18,9 +18,7 @@ describe("upgrade", () => {
     expect(r.out).toContain("== upgrade 140 from 0.1.0 to 0.1.1");
     expect(r.out).toContain("docker pull -q ghcr.io/slashsuite/slashslash:0.1.1");
     expect(r.out).toContain("docker rm -f slashslash");
-    expect(r.out).toContain(
-      "--env-file /etc/slashslash/.env -v /var/lib/slashslash:/data ghcr.io/slashsuite/slashslash:0.1.1",
-    );
+    expect(r.out).toContain("--env-file /etc/slashslash/.env -v /var/lib/slashslash:/data ghcr.io/slashsuite/slashslash:0.1.1");
     expect(r.out).toContain("+ pct set 140 --description");
     expect(r.out).toContain("upgrade backup: upgrade-20261115T100000Z-0.1.0.tgz");
     expect(r.out).toContain("PixelSlash:  http://192.168.0.40:3000");
@@ -77,19 +75,14 @@ describe("uninstall", () => {
 
   test("for real, it stops, then the volume leaves the config, then it destroys", () => {
     const conf = join(h.lxcDir, "140.conf");
-    writeFileSync(
-      conf,
-      "hostname: slashslash\nmp0: local-lvm:vm-140-disk-1,mp=/var/lib/slashslash,size=8G\ntags: slashslash\n",
-    );
+    writeFileSync(conf, "hostname: slashslash\nmp0: local-lvm:vm-140-disk-1,mp=/var/lib/slashslash,size=8G\ntags: slashslash\n");
     const r = h.sh(["--uninstall", "140"], { ...ours, DRY_RUN: "0" });
     const left = readFileSync(conf, "utf8");
     rmSync(conf);
     expect(r.err).toBe("");
     expect(r.code).toBe(0);
     expect(left).toBe("hostname: slashslash\ntags: slashslash\n");
-    expect(r.calls).toBe(
-      "pct stop 140\npct destroy 140 --purge 1 --destroy-unreferenced-disks 0\n  conf: hostname: slashslash\n  conf: tags: slashslash\n",
-    );
+    expect(r.calls).toBe("pct stop 140\npct destroy 140 --purge 1 --destroy-unreferenced-disks 0\n  conf: hostname: slashslash\n  conf: tags: slashslash\n");
     expect(r.out).toContain("still filed under id 140");
   });
 
@@ -108,7 +101,10 @@ describe("uninstall", () => {
 
   test("refuses to keep a volume that snapshots still hold", () => {
     const conf = join(h.lxcDir, "140.conf");
-    writeFileSync(conf, "mp0: local-lvm:vm-140-disk-1,mp=/var/lib/slashslash\ntags: slashslash\n[before]\nmp0: local-lvm:vm-140-disk-1,mp=/var/lib/slashslash\n");
+    writeFileSync(
+      conf,
+      "mp0: local-lvm:vm-140-disk-1,mp=/var/lib/slashslash\ntags: slashslash\n[before]\nmp0: local-lvm:vm-140-disk-1,mp=/var/lib/slashslash\n",
+    );
     const r = h.sh(["--uninstall", "140"], ours);
     rmSync(conf);
     expect(r.code).toBe(1);

@@ -41,8 +41,7 @@ function lookUp(product: Product, url: string, sha: string): { exists: boolean; 
   const dir = mkdtempSync(join(process.env["TMPDIR"] || tmpdir(), "slashslash-bump-"));
   try {
     run(["git", "init", "-q", "--bare"], dir);
-    if (run(["git", "fetch", "-q", "--filter=blob:none", url, sha, "main:main"], dir).code !== 0)
-      return { exists: false, onMain: false };
+    if (run(["git", "fetch", "-q", "--filter=blob:none", url, sha, "main:main"], dir).code !== 0) return { exists: false, onMain: false };
     const isCommit = run(["git", "cat-file", "-t", sha], dir).out === "commit";
     return { exists: isCommit, onMain: isCommit && run(["git", "merge-base", "--is-ancestor", sha, "main"], dir).code === 0 };
   } finally {
@@ -51,8 +50,7 @@ function lookUp(product: Product, url: string, sha: string): { exists: boolean; 
 }
 
 const [product, given, ...extra] = process.argv.slice(2);
-if (!isProduct(product) || extra.length > 0)
-  fail("usage: bun self-host/bump.ts <pixelslash|toggleslash> [<sha>]");
+if (!isProduct(product) || extra.length > 0) fail("usage: bun self-host/bump.ts <pixelslash|toggleslash> [<sha>]");
 const p = product;
 const url = `https://github.com/slashsuite/${p}.git`;
 const pinFile = join(import.meta.dir, "pins", `${p}.sha`);

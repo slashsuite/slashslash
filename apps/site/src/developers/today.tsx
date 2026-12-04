@@ -84,12 +84,7 @@ export const TODAY: {
     {
       id: "flakeslash",
       title: "FlakeSlash (local CLI from checkout, or hosted dashboard)",
-      commands: [
-        `git clone ${FLAKESLASH_REPO_URL}`,
-        "cd flakeslash && bun install",
-        "export GITHUB_TOKEN=<your key>",
-        "bun run flakeslash scan owner/repo",
-      ],
+      commands: [`git clone ${FLAKESLASH_REPO_URL}`, "cd flakeslash && bun install", "export GITHUB_TOKEN=<your key>", "bun run flakeslash scan owner/repo"],
       note: {
         text: "Reads GitHub Actions history into SQLite and writes report.html. Or sign in with GitHub at flakeslash.slashslash.build.",
         facts: ["flakeslash/cli-from-checkout", "flakeslash/local-store", "flakeslash/report-html", "flakeslash/hosted-dashboard"],
@@ -102,11 +97,7 @@ export const TODAY: {
     {
       id: "omnislash",
       title: "OmniSlash (Linux, from checkout with Bun 1.4.2)",
-      commands: [
-        `git clone ${OMNISLASH_REPO_URL}`,
-        "cd omnislash && bun install",
-        "bun apps/cli/src/index.ts --help",
-      ],
+      commands: [`git clone ${OMNISLASH_REPO_URL}`, "cd omnislash && bun install", "bun apps/cli/src/index.ts --help"],
       note: {
         text: "Tracks tickets, leases and agent dispatches. Uses Postgres by default, or SQLite with OMNISLASH_STORE=sqlite. Builder dispatch requires T3 Code.",
         facts: ["omnislash/checkout-linux", "omnislash/help-command", "omnislash/item-tracking", "omnislash/agent-build-worktree"],

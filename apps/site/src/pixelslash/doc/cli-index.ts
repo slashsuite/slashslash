@@ -69,8 +69,7 @@ export type CommandEntry = {
 function codeBlocks(tokens: readonly MarkedToken[]): Tokens.Code[] {
   return tokens.flatMap((token): Tokens.Code[] => {
     if (token.type === "code") return [token];
-    if (token.type === "list")
-      return token.items.flatMap((item) => codeBlocks(marked(item.tokens)));
+    if (token.type === "list") return token.items.flatMap((item) => codeBlocks(marked(item.tokens)));
     return [];
   });
 }
@@ -95,11 +94,7 @@ function joinContinuations(lines: readonly string[]): string[] {
 function synopsisLines(code: string): string[] {
   return joinContinuations(code.split("\n"))
     .flatMap((raw) => raw.trim().split(" · "))
-    .map((line) =>
-      line
-        .replace(DOCKER, "pixelslash ")
-        .replace(/^bun run pixelslash -- (?=\()/, "pixelslash compare "),
-    )
+    .map((line) => line.replace(DOCKER, "pixelslash ").replace(/^bun run pixelslash -- (?=\()/, "pixelslash compare "))
     .filter((line) => BARE.test(line) && /\[|\(|\b[A-Z]{2,}\b/.test(line));
 }
 
@@ -115,9 +110,7 @@ const shownUsage = (line: string): string => line.replace(/^pixelslash compare \
 const WORD = "[A-Z][A-Z0-9_]*";
 const ATOM = `(?:${WORD}|WxH|<[^<>\\s"']+>)`;
 const OPTION = `(?:${ATOM}|[a-z][a-z-]*)`;
-const PLACEHOLDER = new RegExp(
-  `^(?:${OPTION}(?:\\|${OPTION})+|0\\.\\.1|x,y,w,h|${ATOM}(?:,${ATOM})*(?:,\\.\\.\\.)?)$`,
-);
+const PLACEHOLDER = new RegExp(`^(?:${OPTION}(?:\\|${OPTION})+|0\\.\\.1|x,y,w,h|${ATOM}(?:,${ATOM})*(?:,\\.\\.\\.)?)$`);
 
 function takesOf(token: string | undefined): string {
   if (token === undefined) return "";
@@ -154,14 +147,10 @@ function firstSentence(text: string): string {
 function describers(tokens: readonly MarkedToken[]): Map<string, string> {
   const found = new Map<string, string>();
   const add = (text: string): void => {
-    const lead =
-      /^(`--[a-z][a-z0-9-]*[^`]*`(?:,? (?:and |or )?`--[a-z][a-z0-9-]*[^`]*`)*)[.:,]? ?(.*)$/s.exec(
-        text,
-      );
+    const lead = /^(`--[a-z][a-z0-9-]*[^`]*`(?:,? (?:and |or )?`--[a-z][a-z0-9-]*[^`]*`)*)[.:,]? ?(.*)$/s.exec(text);
     if (!lead?.[1] || !lead[2]) return;
     const what = firstSentence(lead[2].replace(/^\*\*|\*\*$/g, ""));
-    for (const flag of lead[1].match(/--[a-z][a-z0-9-]*/g) ?? [])
-      if (!found.has(flag)) found.set(flag, what);
+    for (const flag of lead[1].match(/--[a-z][a-z0-9-]*/g) ?? []) if (!found.has(flag)) found.set(flag, what);
   };
   const addRow = (row: readonly Tokens.TableCell[]): void => {
     // The last cell of a flag table is its meaning; the ones between are its range and default.
@@ -222,9 +211,7 @@ function unique<T>(items: readonly T[]): T[] {
 export function buildCommandIndex(pages: CliPages): CommandEntry[] {
   const seen = collect(pages);
   const everywhere = describers([...pages.values()].flat());
-  const pageDescribed = new Map(
-    [...pages].map(([slug, tokens]) => [slug, describers(tokens)] as const),
-  );
+  const pageDescribed = new Map([...pages].map(([slug, tokens]) => [slug, describers(tokens)] as const));
   // A flag several commands take can mean something different to each, so its prose is read only
   // from the pages that show this command's own synopsis; a flag one command owns is read anywhere.
   const owners = new Map<string, number>();
@@ -235,12 +222,7 @@ export function buildCommandIndex(pages: CliPages): CommandEntry[] {
   const describe = (command: string, flag: string, entries: readonly Seen[]): string => {
     const local = entries.map((entry) => pageDescribed.get(entry.page)?.get(flag)).find(Boolean);
     const prose = owners.get(flag) === 1 ? (local ?? everywhere.get(flag)) : local;
-    return (
-      (prose !== undefined && /^[A-Z]/.test(prose) ? prose : undefined) ??
-      FLAG_NOTES[`${command} ${flag}`] ??
-      FLAG_NOTES[flag] ??
-      ""
-    );
+    return (prose !== undefined && /^[A-Z]/.test(prose) ? prose : undefined) ?? FLAG_NOTES[`${command} ${flag}`] ?? FLAG_NOTES[flag] ?? "";
   };
   return [...seen.entries()].map(([command, entries]) => {
     const page = ownerOf(command, entries);
@@ -283,10 +265,7 @@ export function commandIndexMarkdown(entries: readonly CommandEntry[]): string {
     "",
     "| Command | What it does | Page |",
     "| --- | --- | --- |",
-    ...entries.map(
-      (entry) =>
-        `| \`pixelslash ${entry.command}\` | ${cell(entry.summary)} | [${title(entry.page)}](/docs/${entry.page}) |`,
-    ),
+    ...entries.map((entry) => `| \`pixelslash ${entry.command}\` | ${cell(entry.summary)} | [${title(entry.page)}](/docs/${entry.page}) |`),
     "",
     "## The flags of each command",
     "",
@@ -307,10 +286,7 @@ export function commandIndexMarkdown(entries: readonly CommandEntry[]): string {
       lines.push(
         "| Flag | Takes | What it does |",
         "| --- | --- | --- |",
-        ...entry.flags.map(
-          (flag) =>
-            `| \`${flag.flag}\` | ${flag.takes === "" ? "" : `\`${cell(flag.takes)}\``} | ${cell(flag.what)} |`,
-        ),
+        ...entry.flags.map((flag) => `| \`${flag.flag}\` | ${flag.takes === "" ? "" : `\`${cell(flag.takes)}\``} | ${cell(flag.what)} |`),
         "",
       );
     }

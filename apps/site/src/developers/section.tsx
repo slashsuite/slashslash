@@ -5,26 +5,10 @@ import type { ReactNode } from "react";
  * One /developers section: the kit's landing Section in the page's column, its title an h2, with no
  * overline.
  */
-export function DevSection({
-  id,
-  title,
-  lead,
-  children,
-}: {
-  id: string;
-  title: string;
-  lead?: ReactNode;
-  children?: ReactNode;
-}): ReactNode {
+export function DevSection({ id, title, lead, children }: { id: string; title: string; lead?: ReactNode; children?: ReactNode }): ReactNode {
   return (
     <div className="py-12" data-dev-section={id}>
-      <Section
-        id={id}
-        size="lg"
-        level={2}
-        title={title}
-        description={lead}
-      >
+      <Section id={id} size="lg" level={2} title={title} description={lead}>
         {children}
       </Section>
     </div>

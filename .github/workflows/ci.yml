@@ -28,14 +28,23 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: .bun-version
+      # Refuses a workflow a fork's pull request could abuse; runs before install, so it needs nothing
+      # but Bun.
+      - run: bun scripts/check-workflows.ts .github/workflows/*.yml
       - run: bun install --frozen-lockfile
       - run: bun run audit
       - run: bunx moon run --concurrency 3 :lint :typecheck :build :test
       # Unused files, exports and dependencies across the workspace, which no moon task covers.
       - run: bunx knip
+      # Formatting and the em and en dash ban, both over the whole tree rather than one moon project.
+      - run: bun run format:check
+      - run: bun scripts/check-dashes.ts
       # The page loop in a real browser: every page on a Chromium desktop and a Chromium phone.
-      - run: bunx playwright install --with-deps chromium
-        working-directory: apps/site
+      - name: Install the Playwright browser
+        uses: ./.github/actions/playwright
+        timeout-minutes: 5
+        with:
+          working-directory: apps/site
       - run: bunx moon run site:e2e
       # A failed run keeps the HTML report and each failed test's trace (the config retains them on
       # failure), so a CI-only failure can be read without reproducing it.

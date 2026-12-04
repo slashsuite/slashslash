@@ -14,7 +14,13 @@ const LIST = [
     title: "PixelSlash: visual review for the web",
     description: {
       text: "PixelSlash diffs Main and Branch shots with a Rust WebAssembly perceptual engine, writes a local report, and works with a review app and MCP server.",
-      facts: ["pixelslash/what-it-is", "pixelslash/wasm-diff-engine", "pixelslash/compare-two-pngs", "pixelslash/upload-to-review-app", "pixelslash/mcp-server"],
+      facts: [
+        "pixelslash/what-it-is",
+        "pixelslash/wasm-diff-engine",
+        "pixelslash/compare-two-pngs",
+        "pixelslash/upload-to-review-app",
+        "pixelslash/mcp-server",
+      ],
     },
   },
   {

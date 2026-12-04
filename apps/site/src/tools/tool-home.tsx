@@ -1,17 +1,4 @@
-import {
-  BulletItem,
-  BulletList,
-  Button,
-  Card,
-  CardGrid,
-  Cluster,
-  Code,
-  Lead,
-  Pill,
-  Section,
-  Stack,
-  Text,
-} from "@slashsuite/ui-react";
+import { BulletItem, BulletList, Button, Card, CardGrid, Cluster, Code, Lead, Pill, Section, Stack, Text } from "@slashsuite/ui-react";
 import { Fragment, type ReactNode } from "react";
 import type { Claim } from "#/content/facts";
 import { STAGES, STAGE_TONE } from "#/content/stages";
@@ -129,12 +116,7 @@ function WorksToday({ tool }: { tool: Tool }): ReactNode {
 
 function TryItSection({ tool, tryIt }: { tool: Tool; tryIt: ReactNode }): ReactNode {
   return (
-    <Section
-      id="try-it"
-      size="lg"
-      title={tool.tryOn === undefined ? "Try it" : `Try it on ${tool.tryOn}`}
-      description={tool.tryIt.lead.text}
-    >
+    <Section id="try-it" size="lg" title={tool.tryOn === undefined ? "Try it" : `Try it on ${tool.tryOn}`} description={tool.tryIt.lead.text}>
       {tool.tryIt.after === undefined ? (
         tryIt
       ) : (

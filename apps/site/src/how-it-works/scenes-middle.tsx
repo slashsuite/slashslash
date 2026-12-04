@@ -75,11 +75,7 @@ function ColdReaderFigure(): ReactNode {
       <polygon points="72,102 92,130 112,102" fill={P.white} {...INK_STROKE} />
       <rect x={82} y={82} width={14} height={24} rx={4} fill={P.white} {...INK_STROKE} />
       <g className="sb-chk-head">
-        <path
-          d="M52 54 C42 36 58 14 84 14 C112 14 134 32 132 58 C134 72 122 80 114 78 L62 78 C50 80 44 68 52 54 Z"
-          fill={P.white}
-          {...INK_STROKE}
-        />
+        <path d="M52 54 C42 36 58 14 84 14 C112 14 134 32 132 58 C134 72 122 80 114 78 L62 78 C50 80 44 68 52 54 Z" fill={P.white} {...INK_STROKE} />
         <path d="M68 48 C68 30 110 30 110 54 C110 74 100 88 88 88 C76 88 68 74 68 48 Z" fill={P.white} {...INK_STROKE} />
         <g className="sb-blink">
           <circle cx={81} cy={57} r={2.2} fill={P.ink} />

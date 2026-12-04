@@ -21,11 +21,14 @@ function built(file: string): string {
 }
 
 /** Every element of `tag` in `html`, outermost only, with its contents. */
-const elements = (html: string, tag: string): string[] =>
-  [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*?</${tag}>`, "g"))].map((m) => m[0]);
+const elements = (html: string, tag: string): string[] => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*?</${tag}>`, "g"))].map((m) => m[0]);
 
 /** The text of an HTML fragment, tags dropped and whitespace collapsed. */
-const text = (html: string): string => html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+const text = (html: string): string =>
+  html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
 /** Every link in `html` as its href and its text. */
 const links = (html: string): { href: string; text: string }[] =>
@@ -42,7 +45,9 @@ const GROUPS = ["suite", "omnislash", "uislash", "taskslash", "flakeslash", "pix
 describe("the shell on the 404 page", () => {
   // What a reader with JavaScript off gets: no script swaps the scope.
   test("<html> is built in the suite's light scope, and not its dark one", () => {
-    const scopes = notFound().match(/<html[^>]*class="([^"]*)"/)?.[1]?.split(/\s+/);
+    const scopes = notFound()
+      .match(/<html[^>]*class="([^"]*)"/)?.[1]
+      ?.split(/\s+/);
     expect(scopes).toContain(SECTIONS.suite.day);
     expect(scopes).not.toContain(SECTIONS.suite.night);
   });

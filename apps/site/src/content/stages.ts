@@ -12,8 +12,7 @@ export const STAGES: Record<StageId, { label: string; sentence: string }> = {
   },
   beta: {
     label: "Beta",
-    sentence:
-      "Settling. Breaking changes are still possible and are called out in the release notes.",
+    sentence: "Settling. Breaking changes are still possible and are called out in the release notes.",
   },
   "release-candidate": {
     label: "Release candidate",

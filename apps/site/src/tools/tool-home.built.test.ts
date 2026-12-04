@@ -43,8 +43,7 @@ function text(html: string): string {
 }
 
 /** The HTML between the element with one id and the element with the next. */
-const between = (html: string, from: string, to: string): string =>
-  html.slice(html.indexOf(`id="${from}"`), html.indexOf(`id="${to}"`));
+const between = (html: string, from: string, to: string): string => html.slice(html.indexOf(`id="${from}"`), html.indexOf(`id="${to}"`));
 
 /** The variable each tool's try-it sets to the reader's own key. ToggleSlash (local stack), TaskSlash and OmniSlash need no key. */
 const KEY_VARIABLE: Record<Tool["key"], string | undefined> = {
@@ -149,7 +148,10 @@ describe.each(WITH_COMMANDS)("/$key, with a command on every feature", (tool: To
 
   test("gives every code block a copy button, and hydrates only the two copy islands", () => {
     const main = html.slice(html.indexOf(`id="${tool.key}"`));
-    const figures = main.split("<figure").slice(1).map((chunk) => chunk.slice(0, chunk.indexOf("</figure>")));
+    const figures = main
+      .split("<figure")
+      .slice(1)
+      .map((chunk) => chunk.slice(0, chunk.indexOf("</figure>")));
     // The hero's command, and one block per try-it step.
     expect(figures).toHaveLength(1 + tool.tryIt.steps.length);
     for (const figure of figures) expect(figure).toMatch(/<button[^>]*aria-label="Copy"/);
@@ -170,8 +172,7 @@ function unwrap(value: unknown): unknown {
     const inner: unknown = value[1];
     return kind === 1 && Array.isArray(inner) ? inner.map(unwrap) : unwrap(inner);
   }
-  if (typeof value === "object" && value !== null)
-    return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, unwrap(child)]));
+  if (typeof value === "object" && value !== null) return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, unwrap(child)]));
   return value;
 }
 
@@ -283,12 +284,7 @@ describe("/omnislash, the approved copy", () => {
     const props = unwrap(JSON.parse(raw.replaceAll("&quot;", '"').replaceAll("&amp;", "&")));
     expect(props).toHaveProperty("steps", [
       {
-        commands: [
-          `git clone ${OMNISLASH_REPO_URL}`,
-          "cd omnislash",
-          "bun install",
-          "bun apps/cli/src/index.ts --help",
-        ],
+        commands: [`git clone ${OMNISLASH_REPO_URL}`, "cd omnislash", "bun install", "bun apps/cli/src/index.ts --help"],
       },
     ]);
   });

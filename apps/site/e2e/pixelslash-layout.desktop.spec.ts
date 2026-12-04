@@ -18,7 +18,6 @@ const GRIDS = [
   { path: "/pixelslash/docs", grid: "[data-testid=docs-index]", card: "[data-testid=docs-group-card]" },
 ] as const;
 
-
 /** How much wider a section's bare right side may be than its left, as a share of its width. */
 const LEAN = 0.25;
 

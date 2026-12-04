@@ -41,13 +41,9 @@ describe("the command index", () => {
   });
 
   test("every flag starts with -- and says what it does", () => {
-    const flags = INDEX.flatMap((entry) =>
-      entry.flags.map((flag) => ({ ...flag, command: entry.command })),
-    );
+    const flags = INDEX.flatMap((entry) => entry.flags.map((flag) => ({ ...flag, command: entry.command })));
     expect(flags.length).toBeGreaterThan(40);
-    const bad = flags
-      .filter((flag) => !flagIsSound(flag))
-      .map(({ command, flag }) => `pixelslash ${command} ${flag}`);
+    const bad = flags.filter((flag) => !flagIsSound(flag)).map(({ command, flag }) => `pixelslash ${command} ${flag}`);
     expect(bad).toEqual([]);
   });
 
@@ -62,11 +58,9 @@ describe("the command index", () => {
 });
 
 const MARKDOWN = commandIndexMarkdown(INDEX);
-const flagOf = (command: string, flag: string): string =>
-  INDEX.find((entry) => entry.command === command)?.flags.find((f) => f.flag === flag)?.what ?? "";
+const flagOf = (command: string, flag: string): string => INDEX.find((entry) => entry.command === command)?.flags.find((f) => f.flag === flag)?.what ?? "";
 /** One command's section of the markdown, from its heading to the next. */
-const sectionOf = (command: string): string =>
-  MARKDOWN.split("\n### ").find((part) => part.startsWith(`pixelslash ${command}\n`)) ?? "";
+const sectionOf = (command: string): string => MARKDOWN.split("\n### ").find((part) => part.startsWith(`pixelslash ${command}\n`)) ?? "";
 
 describe("the reference text", () => {
   test("compare says the subcommand can be left out for a pair, and shows that form", () => {
@@ -120,19 +114,13 @@ const takesOfRow = (command: string, flag: string): string | undefined =>
 describe("the Takes column", () => {
   const ATOM = String.raw`(?:[A-Z][A-Z0-9_]*|WxH|<[^<>\s"']+>)`;
   const OPTION = String.raw`(?:${ATOM}|[a-z][a-z-]*)`;
-  const PLACEHOLDER = new RegExp(
-    String.raw`^(?:${OPTION}(?:\|${OPTION})+|0\.\.1|x,y,w,h|${ATOM}(?:,${ATOM})*(?:,\.\.\.)?)$`,
-  );
+  const PLACEHOLDER = new RegExp(String.raw`^(?:${OPTION}(?:\|${OPTION})+|0\.\.1|x,y,w,h|${ATOM}(?:,${ATOM})*(?:,\.\.\.)?)$`);
   /** A flag row's Takes cell: nothing, or a placeholder. */
   const takesPlaceholder = (takes: string): boolean => takes === "" || PLACEHOLDER.test(takes);
 
   test("every flag row takes nothing or a placeholder, never an example value", () => {
-    const rows = INDEX.flatMap((entry) =>
-      entry.flags.map((flag) => ({ command: entry.command, ...flag })),
-    );
-    const bad = rows
-      .filter(({ takes }) => !takesPlaceholder(takes))
-      .map(({ command, flag, takes }) => `pixelslash ${command} ${flag} shows ${takes}`);
+    const rows = INDEX.flatMap((entry) => entry.flags.map((flag) => ({ command: entry.command, ...flag })));
+    const bad = rows.filter(({ takes }) => !takesPlaceholder(takes)).map(({ command, flag, takes }) => `pixelslash ${command} ${flag} shows ${takes}`);
     expect(bad).toEqual([]);
     for (const { takes } of rows) {
       expect(takes).not.toMatch(/["'`]/);
@@ -161,9 +149,7 @@ describe("the Takes column", () => {
 
 describe("flagsOf placeholders", () => {
   test("an example value gives an empty takes, a placeholder is kept", () => {
-    expect(
-      flagsOf("pixelslash x --a 3 --b 30m --c light,dark --d /x --e PATH,... --f main|previous"),
-    ).toEqual([
+    expect(flagsOf("pixelslash x --a 3 --b 30m --c light,dark --d /x --e PATH,... --f main|previous")).toEqual([
       { flag: "--a", takes: "" },
       { flag: "--b", takes: "" },
       { flag: "--c", takes: "" },

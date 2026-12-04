@@ -6,10 +6,7 @@ import { ui as rawUi } from "@uislash-src/packages/ui-react/docs/ui";
 
 /** Replaces old site and package references without rewriting any prose. */
 export function swapUiReferences(text: string): string {
-  return text
-    .replaceAll("hack-cove.com/ui/", "slashslash.build/uislash/")
-    .replaceAll("/ui/", "/uislash/")
-    .replaceAll("@hackcove", "@slashsuite");
+  return text.replaceAll("hack-cove.com/ui/", "slashslash.build/uislash/").replaceAll("/ui/", "/uislash/").replaceAll("@hackcove", "@slashsuite");
 }
 
 function swapCode(code: string | readonly string[]): string | string[] {

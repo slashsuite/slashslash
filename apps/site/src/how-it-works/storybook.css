@@ -56,7 +56,6 @@
   line-height: 1.3;
 }
 
-
 .sb-controls {
   display: flex;
   flex-wrap: wrap;
@@ -79,7 +78,9 @@
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
-  transition: background-color 0.14s ease, border-color 0.14s ease;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease;
 }
 
 .sb-btn:hover {
@@ -239,7 +240,9 @@
   color: var(--hc-ink);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.14s ease, background-color 0.14s ease;
+  transition:
+    border-color 0.14s ease,
+    background-color 0.14s ease;
 }
 
 .sb-chapter-btn:hover {
@@ -317,7 +320,9 @@
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
-  transition: border-color 0.14s ease, background-color 0.14s ease;
+  transition:
+    border-color 0.14s ease,
+    background-color 0.14s ease;
 }
 
 .sb-product-btn:hover {
@@ -430,15 +435,7 @@
   animation: sb-muse-lift 2s 1.85s ease-in-out both;
 }
 
-
-
-
-
-
-
-
 /* Scene 2: Architect -> Drill the tickets */
-
 
 .sb-stage.is-animated .sb-arch-blueprint {
   transform-origin: left center;
@@ -532,12 +529,6 @@
   animation: sb-pop-in 0.35s 3.15s cubic-bezier(0.2, 1.45, 0.35, 1) both;
 }
 
-
-
-
-
-
-
 /* Scene 4: Architect & Builder -> Lease lock, UISlash, TaskSlash, BuiltPackage */
 .sb-bld-handoff-token {
   opacity: 0;
@@ -560,7 +551,6 @@
   transform-origin: center;
   animation: sb-pop-in 0.5s 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
-
 
 .sb-stage.is-animated .sb-bld-handoff-token {
   transform-origin: center;
@@ -770,7 +760,6 @@
   animation: sb-dash-flow-10 1.3s linear infinite;
 }
 
-
 .sb-stage.is-animated .sb-rol-win-1 {
   transform-origin: center;
   animation: sb-window-pop 0.45s 1.2s ease-out both;
@@ -884,7 +873,6 @@
    KEYFRAMES
    ========================================================================== */
 
-
 /* Scene 1: the Muse asks whether the idea is complete, then writes the ticket. */
 .sb-stage.is-animated .sb-muse-ask {
   animation: sb-pop-in 0.45s 2.6s cubic-bezier(0.2, 1.35, 0.4, 1) both;
@@ -936,290 +924,601 @@
 }
 
 @keyframes sb-progress-bar {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @keyframes sb-scene-enter {
-  from { opacity: 0.55; }
-  to { opacity: 1; }
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes sb-blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  96% { transform: scaleY(0.12); }
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
 }
 
 @keyframes sb-twinkle {
-  0%, 100% { transform: scale(0.88); opacity: 0.65; }
-  50% { transform: scale(1.16); opacity: 1; }
+  0%,
+  100% {
+    transform: scale(0.88);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
 }
 
 @keyframes sb-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 @keyframes sb-dash-flow-11 {
-  from { stroke-dashoffset: 22; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 22;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes sb-dash-flow-12 {
-  from { stroke-dashoffset: 24; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes sb-dash-flow-10 {
-  from { stroke-dashoffset: 20; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes sb-gentle-nod {
-  0%, 100% { transform: rotate(0deg); }
-  45% { transform: rotate(3deg); }
-  75% { transform: rotate(-1.5deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(3deg);
+  }
+  75% {
+    transform: rotate(-1.5deg);
+  }
 }
 
 @keyframes sb-muse-sketch-arm {
-  0% { transform: rotate(0deg); }
-  20% { transform: rotate(-5deg); }
-  40% { transform: rotate(3deg); }
-  60% { transform: rotate(-4deg); }
-  80% { transform: rotate(2.5deg); }
-  100% { transform: rotate(0deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-5deg);
+  }
+  40% {
+    transform: rotate(3deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+  80% {
+    transform: rotate(2.5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
 }
 
 @keyframes sb-draw-unit {
-  from { stroke-dashoffset: 1; opacity: 0.25; }
-  to { stroke-dashoffset: 0; opacity: 1; }
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
 @keyframes sb-muse-lift {
-  0% { transform: rotate(8deg); }
-  55% { transform: rotate(-10deg); }
-  100% { transform: rotate(-4deg); }
+  0% {
+    transform: rotate(8deg);
+  }
+  55% {
+    transform: rotate(-10deg);
+  }
+  100% {
+    transform: rotate(-4deg);
+  }
 }
 
-
-
 @keyframes sb-pop-in {
-  0% { transform: scale(0.5); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 @keyframes sb-unfurl {
-  from { transform: scaleX(0.25); opacity: 0.4; }
-  to { transform: scaleX(1); opacity: 1; }
+  from {
+    transform: scaleX(0.25);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
 }
 
 @keyframes sb-compass-swing {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(7deg); }
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
 }
 
 @keyframes sb-place-blocks-arm {
-  0%, 100% { transform: rotate(0deg); }
-  18% { transform: rotate(15deg); }
-  46% { transform: rotate(-10deg); }
-  72% { transform: rotate(4deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(15deg);
+  }
+  46% {
+    transform: rotate(-10deg);
+  }
+  72% {
+    transform: rotate(4deg);
+  }
 }
 
 @keyframes sb-drop-in {
-  from { transform: translateY(-22px) scale(0.85); opacity: 0; }
-  to { transform: translateY(0) scale(1); opacity: 1; }
+  from {
+    transform: translateY(-22px) scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 }
 
 @keyframes sb-slide-up {
-  from { transform: translateY(16px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @keyframes sb-fade-right {
-  from { transform: translateX(-10px); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
+  from {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 /* Pure shoulder rotation: dip into ink pad (-11deg), arc up and press GO seal (+10deg), return */
 @keyframes sb-stamp-motion {
-  0% { transform: rotate(0deg); }
-  22% { transform: rotate(-11deg); }
-  44% { transform: rotate(6deg); }
-  64% { transform: rotate(10deg); }
-  74% { transform: rotate(10deg); }
-  100% { transform: rotate(0deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(-11deg);
+  }
+  44% {
+    transform: rotate(6deg);
+  }
+  64% {
+    transform: rotate(10deg);
+  }
+  74% {
+    transform: rotate(10deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
 }
 
-
-
-
 @keyframes sb-agent-deflect {
-  0% { transform: translateX(-8px); }
-  32% { transform: translateX(46px); }
-  42% { transform: translateX(42px); }
-  75% { transform: translateX(2px); }
-  100% { transform: translateX(-6px); opacity: 0.72; }
+  0% {
+    transform: translateX(-8px);
+  }
+  32% {
+    transform: translateX(46px);
+  }
+  42% {
+    transform: translateX(42px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+  100% {
+    transform: translateX(-6px);
+    opacity: 0.72;
+  }
 }
 
 @keyframes sb-bump-spark {
-  0% { transform: scale(0.3); opacity: 0; }
-  35% { transform: scale(1.15); opacity: 1; }
-  100% { transform: scale(1.3); opacity: 0; }
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
 }
 
 @keyframes sb-type-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(2px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2px);
+  }
 }
 
 @keyframes sb-type-tap {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-3.5deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-3.5deg);
+  }
 }
 
 @keyframes sb-scale-x-grow {
-  from { transform: scaleX(0.18); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0.18);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @keyframes sb-bld-handoff {
-  0% { transform: translate(-330px, -120px) rotate(-6deg) scale(0.88); opacity: 0; }
-  8% { transform: translate(-310px, -130px) rotate(-4deg) scale(1); opacity: 1; }
-  22% { transform: translate(-150px, -172px) rotate(6deg) scale(1.04); opacity: 1; }
-  34%, 86% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
-  100% { transform: translate(0, -4px) scale(0.45); opacity: 0; }
+  0% {
+    transform: translate(-330px, -120px) rotate(-6deg) scale(0.88);
+    opacity: 0;
+  }
+  8% {
+    transform: translate(-310px, -130px) rotate(-4deg) scale(1);
+    opacity: 1;
+  }
+  22% {
+    transform: translate(-150px, -172px) rotate(6deg) scale(1.04);
+    opacity: 1;
+  }
+  34%,
+  86% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, -4px) scale(0.45);
+    opacity: 0;
+  }
 }
 
 @keyframes sb-step-back {
-  0% { transform: translateX(18px); }
-  100% { transform: translateX(-10px); }
+  0% {
+    transform: translateX(18px);
+  }
+  100% {
+    transform: translateX(-10px);
+  }
 }
 
 @keyframes sb-parcel-handoff {
-  0% { transform: translateX(-40px); }
-  100% { transform: translateX(0); }
+  0% {
+    transform: translateX(-40px);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 @keyframes sb-slash-wipe {
-  0% { transform: translateX(-28px); opacity: 0; }
-  15% { opacity: 1; }
-  85% { transform: translateX(176px); opacity: 1; }
-  100% { transform: translateX(196px); opacity: 0; }
+  0% {
+    transform: translateX(-28px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    transform: translateX(176px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(196px);
+    opacity: 0;
+  }
 }
 
 @keyframes sb-scan-sweep {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(128px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(128px);
+  }
 }
 
 @keyframes sb-pulse-border {
-  0%, 100% { stroke-opacity: 1; }
-  50% { stroke-opacity: 0.4; }
+  0%,
+  100% {
+    stroke-opacity: 1;
+  }
+  50% {
+    stroke-opacity: 0.4;
+  }
 }
 
 @keyframes sb-rev-lean {
-  0%, 100% { transform: rotate(0deg); }
-  45% { transform: rotate(-4deg); }
-  80% { transform: rotate(2deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(-4deg);
+  }
+  80% {
+    transform: rotate(2deg);
+  }
 }
 
 /* Pure shoulder rotation: sweep magnifying glass from top of code sheet down onto the flaw dot */
 @keyframes sb-lens-inspect {
-  0% { transform: rotate(15deg); }
-  36% { transform: rotate(0deg); }
-  70% { transform: rotate(-3deg); }
-  100% { transform: rotate(0deg); }
+  0% {
+    transform: rotate(15deg);
+  }
+  36% {
+    transform: rotate(0deg);
+  }
+  70% {
+    transform: rotate(-3deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
 }
 
 @keyframes sb-flaw-resolve {
-  0%, 74% { fill: var(--sb-terracotta); transform: scale(1.16); }
-  86%, 100% { fill: var(--sb-sage); transform: scale(1); }
+  0%,
+  74% {
+    fill: var(--sb-terracotta);
+    transform: scale(1.16);
+  }
+  86%,
+  100% {
+    fill: var(--sb-sage);
+    transform: scale(1);
+  }
 }
 
 @keyframes sb-flag-to-builder {
-  from { transform: translateX(84px) scale(0.75); opacity: 0; }
-  to { transform: translateX(0) scale(1); opacity: 1; }
+  from {
+    transform: translateX(84px) scale(0.75);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
 }
 
 @keyframes sb-builder-ack {
-  0%, 100% { transform: rotate(0deg); }
-  35% { transform: rotate(5deg) translateY(-3px); }
-  70% { transform: rotate(-2deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(5deg) translateY(-3px);
+  }
+  70% {
+    transform: rotate(-2deg);
+  }
 }
 
 @keyframes sb-scarf-wave {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-5deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-5deg);
+  }
 }
 
 @keyframes sb-lantern-raise {
-  0% { transform: rotate(9deg); }
-  45% { transform: rotate(-7deg); }
-  100% { transform: rotate(-3deg); }
+  0% {
+    transform: rotate(9deg);
+  }
+  45% {
+    transform: rotate(-7deg);
+  }
+  100% {
+    transform: rotate(-3deg);
+  }
 }
 
 @keyframes sb-lantern-glow {
-  0%, 100% { transform: scale(0.92); opacity: 0.48; }
-  50% { transform: scale(1.12); opacity: 0.78; }
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.48;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.78;
+  }
 }
 
 @keyframes sb-flame-flicker {
-  0%, 100% { transform: scale(1, 1); }
-  50% { transform: scale(0.9, 1.12); }
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(0.9, 1.12);
+  }
 }
 
 @keyframes sb-sent-check {
-  0%, 100% { transform: rotate(0deg); }
-  35%, 70% { transform: rotate(-7deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35%,
+  70% {
+    transform: rotate(-7deg);
+  }
 }
 
 /* Parcel waits on bridge right under Sentinel's lantern & glass, then glides into the glowing arch */
 @keyframes sb-bridge-cross {
-  0% { transform: translate(184px, 34px); }
-  56% { transform: translate(184px, 34px); }
-  100% { transform: translate(0, 0); }
+  0% {
+    transform: translate(184px, 34px);
+  }
+  56% {
+    transform: translate(184px, 34px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
 }
 
 @keyframes sb-seal-light {
-  from { fill: var(--sb-taupe); transform: scale(0.75); }
-  65% { fill: var(--sb-sage); transform: scale(1.25); }
-  to { fill: var(--sb-sage); transform: scale(1); }
+  from {
+    fill: var(--sb-taupe);
+    transform: scale(0.75);
+  }
+  65% {
+    fill: var(--sb-sage);
+    transform: scale(1.25);
+  }
+  to {
+    fill: var(--sb-sage);
+    transform: scale(1);
+  }
 }
 
 @keyframes sb-portal-brighten {
-  from { fill-opacity: 0.2; }
-  to { fill-opacity: 0.68; }
+  from {
+    fill-opacity: 0.2;
+  }
+  to {
+    fill-opacity: 0.68;
+  }
 }
 
 @keyframes sb-switch-track {
-  from { fill: var(--sb-taupe); }
-  to { fill: var(--sb-sage); }
+  from {
+    fill: var(--sb-taupe);
+  }
+  to {
+    fill: var(--sb-sage);
+  }
 }
 
 @keyframes sb-switch-knob {
-  from { transform: translateX(-56px); }
-  to { transform: translateX(0); }
+  from {
+    transform: translateX(-56px);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 /* Pauses clearly at 10%, 50%, and 100% matching the three window waves */
 
 @keyframes sb-window-pop {
-  0% { transform: scale(0.96); }
-  60% { transform: scale(1.03); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(0.96);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 @keyframes sb-light-terracotta {
-  from { fill: var(--sb-taupe); }
-  to { fill: var(--sb-terracotta); }
+  from {
+    fill: var(--sb-taupe);
+  }
+  to {
+    fill: var(--sb-terracotta);
+  }
 }
 
 @keyframes sb-light-periwinkle {
-  from { fill: var(--sb-taupe); }
-  to { fill: var(--sb-periwinkle); }
+  from {
+    fill: var(--sb-taupe);
+  }
+  to {
+    fill: var(--sb-periwinkle);
+  }
 }
 
 @keyframes sb-light-sage {
-  from { fill: var(--sb-taupe); stroke: var(--sb-taupe); }
-  to { fill: var(--sb-sage-soft); stroke: var(--sb-sage); }
+  from {
+    fill: var(--sb-taupe);
+    stroke: var(--sb-taupe);
+  }
+  to {
+    fill: var(--sb-sage-soft);
+    stroke: var(--sb-sage);
+  }
 }

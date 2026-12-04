@@ -28,10 +28,7 @@ export function HeroPanes(): ReactNode {
             {stage.tools.map(({ tool }) => {
               const planned = PRODUCTS.find((item) => item.name === tool)?.stage === "planned";
               return (
-                <li
-                  key={tool}
-                  className={planned ? "pipeline-chip is-planned" : "pipeline-chip"}
-                >
+                <li key={tool} className={planned ? "pipeline-chip is-planned" : "pipeline-chip"}>
                   <img src={markFor(tool)} alt="" width={16} height={16} />
                   <span>{tool}</span>
                 </li>

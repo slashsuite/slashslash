@@ -135,12 +135,7 @@ export const TRY_IT: { lead: Claim; steps: readonly TryStep[]; after: Claim } = 
   },
   steps: [
     {
-      commands: [
-        `git clone ${OMNISLASH_REPO_URL}`,
-        "cd omnislash",
-        "bun install",
-        "bun apps/cli/src/index.ts --help",
-      ],
+      commands: [`git clone ${OMNISLASH_REPO_URL}`, "cd omnislash", "bun install", "bun apps/cli/src/index.ts --help"],
     },
   ],
   after: {
@@ -149,6 +144,4 @@ export const TRY_IT: { lead: Claim; steps: readonly TryStep[]; after: Claim } = 
   },
 };
 
-export const LINKS: readonly { label: string; href: string }[] = [
-  { label: "Repository on GitHub", href: OMNISLASH_REPO_URL },
-];
+export const LINKS: readonly { label: string; href: string }[] = [{ label: "Repository on GitHub", href: OMNISLASH_REPO_URL }];

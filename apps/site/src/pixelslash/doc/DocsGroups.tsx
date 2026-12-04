@@ -27,12 +27,7 @@ export function groupSpans(lengths: readonly number[]): boolean[] {
   while (index < lengths.length) {
     const here = lengths[index] ?? 0;
     const next = lengths[index + 1];
-    const pairs =
-      index > 0 &&
-      here <= LONG_GROUP &&
-      next !== undefined &&
-      next <= LONG_GROUP &&
-      Math.min(here, next) >= PAIR_RATIO * Math.max(here, next);
+    const pairs = index > 0 && here <= LONG_GROUP && next !== undefined && next <= LONG_GROUP && Math.min(here, next) >= PAIR_RATIO * Math.max(here, next);
     if (pairs) {
       spans.push(false, false);
       index += 2;
@@ -95,10 +90,7 @@ export function DocsGroupGrid(): ReactNode {
   return (
     <ul data-testid="docs-index" className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
       {GROUPS.map((group, index) => (
-        <li
-          key={group.id}
-          className={spans[index] ? "grid grid-rows-[auto_1fr] md:col-span-2" : "grid grid-rows-[auto_1fr]"}
-        >
+        <li key={group.id} className={spans[index] ? "grid grid-rows-[auto_1fr] md:col-span-2" : "grid grid-rows-[auto_1fr]"}>
           <div className="mb-3">
             <SubsectionHeading as="h2" size="lg">
               {group.title}

@@ -44,8 +44,7 @@ const LIMITS = ["--security-opt", "no-new-privileges", "--cap-drop", "ALL"];
 function docker(args: string[], allowFailure = false): string {
   const result = Bun.spawnSync(["docker", ...args], { stdout: "pipe", stderr: "pipe" });
   const out = result.stdout.toString() + result.stderr.toString();
-  if (result.exitCode !== 0 && !allowFailure)
-    throw new Error(`docker ${args.join(" ")} exited ${result.exitCode}:\n${out}`);
+  if (result.exitCode !== 0 && !allowFailure) throw new Error(`docker ${args.join(" ")} exited ${result.exitCode}:\n${out}`);
   return out.trim();
 }
 
@@ -68,7 +67,10 @@ async function waitFor(what: string, test: () => boolean | Promise<boolean>, sec
 }
 
 const health = (name = NAME) => docker(["inspect", "-f", "{{.State.Health.Status}}", name], true);
-const hostPort = (port: number, name = NAME) => docker(["port", name, `${port}/tcp`]).split("\n")[0]?.replace("0.0.0.0", "127.0.0.1") ?? "";
+const hostPort = (port: number, name = NAME) =>
+  docker(["port", name, `${port}/tcp`])
+    .split("\n")[0]
+    ?.replace("0.0.0.0", "127.0.0.1") ?? "";
 
 /** The pid of the first process whose command line contains `needle`. */
 function pidOf(needle: string): number | null {
@@ -123,8 +125,7 @@ function exec(command: string): { code: number; out: string } {
 
 const sh = (command: string, name = NAME) => docker(["exec", name, "sh", "-c", command]);
 const secretHashes = (name = NAME) => sh("cd /data/pixelslash/secrets && sha256sum * | sort", name);
-const backups = (prefix: string, name = NAME) =>
-  sh(`ls /data/backups | grep '^${prefix}-' || true`, name).split("\n").filter(Boolean);
+const backups = (prefix: string, name = NAME) => sh(`ls /data/backups | grep '^${prefix}-' || true`, name).split("\n").filter(Boolean);
 
 async function projectAndTokenAreThere(token: string, what: string): Promise<void> {
   await waitFor(`healthy after ${what}`, async () => health() === "healthy" && (await healthyOnFrontDoor()), 180);
@@ -164,8 +165,7 @@ async function backupAndRestore(token: string): Promise<void> {
     && tar -czf /tmp/newer.tgz -C /tmp/newer version .slashslash-version pixelslash toggleslash secrets caddy && rm -rf /tmp/newer`);
   const refused = exec("slashslash restore /tmp/newer.tgz");
   console.log(`  | ${refused.out}`);
-  check(refused.code !== 0 && refused.out.includes("9.9.9") && refused.out.includes(VERSION),
-    `a backup from 9.9.9 is refused, naming 9.9.9 and ${VERSION}`);
+  check(refused.code !== 0 && refused.out.includes("9.9.9") && refused.out.includes(VERSION), `a backup from 9.9.9 is refused, naming 9.9.9 and ${VERSION}`);
   sh("rm -f /tmp/newer.tgz");
   check(pidOf(PIXELSLASH.needle) === pids[0] && pidOf(TOGGLESLASH.needle) === pids[1], "both products kept running through the refusal");
   check(sh("ls -d /data/restore-* | wc -l") === asideBefore && secretHashes() === hashes, "the refusal moved nothing on the volume");
@@ -206,10 +206,7 @@ async function readOnlyDataStops(): Promise<void> {
     const logs = docker(["logs", name]);
     console.log(`  the container said:\n${logs.replace(/^/gm, "  | ")}`);
     check(state.startsWith("false") && !state.endsWith(" 0"), `an unwritable /data stops the container (${state})`);
-    check(
-      /\/data is not writable by UID 1654/.test(logs),
-      "the stop names the path and the UID",
-    );
+    check(/\/data is not writable by UID 1654/.test(logs), "the stop names the path and the UID");
   } finally {
     docker(["rm", "-f", name], true);
     Bun.spawnSync(["chmod", "0755", dir]);
@@ -248,10 +245,8 @@ async function upgradeFrom(released: string): Promise<void> {
   const name = `${NAME}-upgrade`;
   const volume = `${name}-data`;
   const start = (image: string) =>
-    docker(["run", "-d", "--name", name, ...LIMITS, ...DUMMY_GITHUB, "-p", "127.0.0.1::3000", "-p", "127.0.0.1::8080",
-      "-v", `${volume}:/data`, image]);
-  const healthy = (what: string) =>
-    waitFor(what, async () => health(name) === "healthy" && (await healthyOnFrontDoor(name)), 180, name);
+    docker(["run", "-d", "--name", name, ...LIMITS, ...DUMMY_GITHUB, "-p", "127.0.0.1::3000", "-p", "127.0.0.1::8080", "-v", `${volume}:/data`, image]);
+  const healthy = (what: string) => waitFor(what, async () => health(name) === "healthy" && (await healthyOnFrontDoor(name)), 180, name);
   const project = async (token: string) =>
     (await fetch(`http://${hostPort(8080, name)}/api/v1/projects/upgrade`, { headers: { authorization: `Bearer ${token}` } })).status;
   try {
@@ -277,11 +272,12 @@ async function upgradeFrom(released: string): Promise<void> {
     const reported = docker(["exec", name, "slashslash", "version"]);
     check(reported === VERSION, `upgrade from ${from}: slashslash version is ${VERSION} (${reported})`);
     const upgrades = backups("upgrade", name);
-    if (from === VERSION)
-      check(upgrades.length === 0, `upgrade from ${from}: the same version, so no upgrade backup (${upgrades.join(" ")})`);
+    if (from === VERSION) check(upgrades.length === 0, `upgrade from ${from}: the same version, so no upgrade backup (${upgrades.join(" ")})`);
     else
-      check(upgrades.length === 1 && upgrades[0]?.endsWith(`-${from}.tgz`) === true,
-        `upgrade from ${from}: exactly one upgrade backup (${upgrades.join(" ")})`);
+      check(
+        upgrades.length === 1 && upgrades[0]?.endsWith(`-${from}.tgz`) === true,
+        `upgrade from ${from}: exactly one upgrade backup (${upgrades.join(" ")})`,
+      );
     const status = await project(token);
     check(status === 200, `upgrade from ${from}: the ToggleSlash project is there (${status})`);
     check(docker(["exec", name, "slashslash", "secret", "toggleslash-admin-token"]) === token, `upgrade from ${from}: the token is the same`);
@@ -297,8 +293,7 @@ async function main(): Promise<void> {
   const released = process.env["SMOKE_UPGRADE_FROM"];
   if (released) await upgradeFrom(released);
 
-  docker(["run", "-d", "--name", NAME, ...LIMITS, ...DUMMY_GITHUB, "-p", "127.0.0.1::3000", "-p", "127.0.0.1::8080",
-    "-v", `${VOLUME}:/data`, IMAGE]);
+  docker(["run", "-d", "--name", NAME, ...LIMITS, ...DUMMY_GITHUB, "-p", "127.0.0.1::3000", "-p", "127.0.0.1::8080", "-v", `${VOLUME}:/data`, IMAGE]);
   await waitFor("the container reports healthy", () => health() === "healthy", 180);
   check(await healthyOnFrontDoor(), "PixelSlash / and ToggleSlash /health answer through Caddy");
   // The Helm chart's startup probe is an HTTP GET of PixelSlash's /, which passes only on 200 to 399.
@@ -306,7 +301,9 @@ async function main(): Promise<void> {
   check(front.status >= 200 && front.status < 400, `PixelSlash / answers ${front.status}, which the chart's startup probe accepts`);
 
   check(docker(["inspect", "-f", "{{.Config.User}}", IMAGE]) === "app", "the image's user is app");
-  const users = docker(["exec", NAME, "ps", "-eo", "user="]).split("\n").map((u) => u.trim());
+  const users = docker(["exec", NAME, "ps", "-eo", "user="])
+    .split("\n")
+    .map((u) => u.trim());
   check(users.length > 0 && users.every((u) => u === "app"), "no process runs as root", users.join(" "));
   check(docker(["exec", NAME, "sh", "-c", "find / -xdev -type f -perm /6000 2>/dev/null; true"]) === "", "no setuid or setgid file in the image");
 

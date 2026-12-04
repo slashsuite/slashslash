@@ -29,12 +29,7 @@ function OwnerSpark(): ReactNode {
       <OwnerFigure label={SCENE_LABELS.explore.owner} />
       <g className="sb-muse-spark-bulb">
         <circle cx={90} cy={46} r={21} fill={P.goldSoft} stroke={P.terracotta} strokeWidth={2.2} />
-        <path
-          d="M90 34 C82 34 78 41 81 48 C83 51 84 53 85 56 L95 56 C96 53 97 51 99 48 C102 41 98 34 90 34 Z"
-          fill={P.gold}
-          stroke={P.ink}
-          strokeWidth={2}
-        />
+        <path d="M90 34 C82 34 78 41 81 48 C83 51 84 53 85 56 L95 56 C96 53 97 51 99 48 C102 41 98 34 90 34 Z" fill={P.gold} stroke={P.ink} strokeWidth={2} />
         <line x1={86} y1={60} x2={94} y2={60} stroke={P.ink} strokeWidth={2} strokeLinecap="round" />
       </g>
       <path
@@ -220,17 +215,7 @@ function DrilledTicketCard(): ReactNode {
           {SCENE_LABELS.shape.details}
         </text>
         <line className="sb-arch-line-1" pathLength={1} x1={18} y1={86} x2={200} y2={86} stroke={P.ink} strokeWidth={3.2} strokeLinecap="round" />
-        <line
-          className="sb-arch-line-2"
-          pathLength={1}
-          x1={18}
-          y1={104}
-          x2={172}
-          y2={104}
-          stroke={P.periwinkle}
-          strokeWidth={3.2}
-          strokeLinecap="round"
-        />
+        <line className="sb-arch-line-2" pathLength={1} x1={18} y1={104} x2={172} y2={104} stroke={P.periwinkle} strokeWidth={3.2} strokeLinecap="round" />
         <text x={18} y={136} fontSize={15} fontWeight={700} fill={P.inkSoft}>
           {SCENE_LABELS.shape.doneMeans}
         </text>

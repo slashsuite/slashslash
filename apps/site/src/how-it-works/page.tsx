@@ -1,14 +1,6 @@
 import { Button, Lead, PageHeading, Stack, Text } from "@slashsuite/ui-react";
 import type { ReactNode } from "react";
-import {
-  type BoldLine,
-  CLOSE,
-  CONTROL,
-  HOW_IT_WORKS_HEADLINE,
-  HOW_IT_WORKS_HERO,
-  STAGES,
-  STATUS,
-} from "#/content/how-it-works";
+import { type BoldLine, CLOSE, CONTROL, HOW_IT_WORKS_HEADLINE, HOW_IT_WORKS_HERO, STAGES, STATUS } from "#/content/how-it-works";
 import { ROLES, type TeamRole } from "#/content/how-it-works-roles";
 import { HomeSection } from "#/home/sections";
 import { Rich } from "#/shell/rich-text";
@@ -46,20 +38,9 @@ function BoldList({ items, name }: { items: readonly BoldLine[]; name: string })
 
 function RoleCard({ role }: { role: TeamRole }): ReactNode {
   return (
-    <li
-      data-role={role.id}
-      className="flex min-w-0 flex-col overflow-hidden rounded-lg border-2 border-[var(--hc-line)] bg-[var(--hc-surface)]"
-    >
+    <li data-role={role.id} className="flex min-w-0 flex-col overflow-hidden rounded-lg border-2 border-[var(--hc-line)] bg-[var(--hc-surface)]">
       <div className="border-b border-[var(--hc-line)] bg-[var(--hc-surface)]">
-        <img
-          src={role.image}
-          alt={role.alt}
-          width={800}
-          height={597}
-          loading="lazy"
-          decoding="async"
-          className="block aspect-[4/3] w-full object-cover"
-        />
+        <img src={role.image} alt={role.alt} width={800} height={597} loading="lazy" decoding="async" className="block aspect-[4/3] w-full object-cover" />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="text-lg font-semibold leading-snug">{role.name}</h3>

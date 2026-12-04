@@ -24,12 +24,7 @@ export function isSearchEntries(value: unknown): value is SearchEntry[] {
     Array.isArray(value) &&
     value.every(
       (item: unknown) =>
-        typeof item === "object" &&
-        item !== null &&
-        "url" in item &&
-        typeof item.url === "string" &&
-        "text" in item &&
-        typeof item.text === "string",
+        typeof item === "object" && item !== null && "url" in item && typeof item.url === "string" && "text" in item && typeof item.text === "string",
     )
   );
 }
@@ -48,11 +43,7 @@ function around(text: string, at: number): string {
 type Folded = { heading: string; page: string; text: string };
 
 /** How well a folded entry answers the query, or `null` when too many of its words are missing. */
-function scoreOf(
-  { heading, page, text }: Folded,
-  phrase: string,
-  words: readonly string[],
-): number | null {
+function scoreOf({ heading, page, text }: Folded, phrase: string, words: readonly string[]): number | null {
   const everything = `${heading} ${page} ${text}`;
   // Two thirds of the words must be there: an error message is printed with its numbers filled in,
   // so the docs' `<n>/<m>` never matches the `0/1` a reader pastes, and the other words must still find it.
@@ -64,10 +55,7 @@ function scoreOf(
     [page, 20, 3],
   ];
   return parts.reduce(
-    (sum, [where, whole, each]) =>
-      sum +
-      (where.includes(phrase) ? whole : 0) +
-      words.filter((word) => where.includes(word)).length * each,
+    (sum, [where, whole, each]) => sum + (where.includes(phrase) ? whole : 0) + words.filter((word) => where.includes(word)).length * each,
     0,
   );
 }
@@ -89,7 +77,5 @@ export function search(entries: readonly SearchEntry[], query: string, limit = 8
     const at = found >= 0 ? found : folded.text.indexOf(words[0] ?? "");
     return [{ entry, score, snippet: around(entry.text, Math.max(at, 0)) }];
   });
-  return hits
-    .toSorted((a, b) => b.score - a.score || a.entry.url.localeCompare(b.entry.url))
-    .slice(0, limit);
+  return hits.toSorted((a, b) => b.score - a.score || a.entry.url.localeCompare(b.entry.url)).slice(0, limit);
 }

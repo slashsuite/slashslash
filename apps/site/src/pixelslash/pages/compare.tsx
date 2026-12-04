@@ -18,17 +18,7 @@ import {
   TextLink,
 } from "@slashsuite/ui-react";
 import type { ReactNode } from "react";
-import {
-  type Cell,
-  METHOD,
-  ROWS,
-  type Row,
-  SUMMARY,
-  TOOLS,
-  VALUE_LABEL,
-  type Value,
-  groups,
-} from "#/pixelslash/content/matrix";
+import { type Cell, METHOD, ROWS, type Row, SUMMARY, TOOLS, VALUE_LABEL, type Value, groups } from "#/pixelslash/content/matrix";
 import type { Claim } from "#/content/facts";
 import { REPO_PUBLIC, REPO_URL } from "#/pixelslash/content/links";
 import { Rich } from "#/shell/rich-text";
@@ -72,11 +62,7 @@ function TheirCell({ cell }: { cell: Cell }): ReactNode {
 
 function MatrixRow({ row }: { row: Row }): ReactNode {
   return (
-    <TableRow
-      data-row={row.key}
-      data-behind={row.behind ? "1" : "0"}
-      tone={row.behind ? "warn" : undefined}
-    >
+    <TableRow data-row={row.key} data-behind={row.behind ? "1" : "0"} tone={row.behind ? "warn" : undefined}>
       <TableCell>
         {row.label}
         {row.behind ? <Caption as="span"> (behind)</Caption> : null}
@@ -130,15 +116,11 @@ function Behind(): ReactNode {
   const behind = ROWS.filter((row) => row.behind);
   return (
     <Section title={`Where we are behind (${behind.length})`}>
-      <Text>
-        These are the rows where at least one other tool does more than we do. Each one says what is
-        missing, in the words of the comparison file.
-      </Text>
+      <Text>These are the rows where at least one other tool does more than we do. Each one says what is missing, in the words of the comparison file.</Text>
       <BulletList data-testid="behind-list">
         {behind.map((row) => (
           <li key={row.key} data-behind-item={row.key}>
-            <strong>{row.label}</strong>: we are {VALUE_LABEL[row.ours.v].toLowerCase()}; ahead:{" "}
-            {aheadOf(row)}. {row.gap ? `Missing: ${row.gap}.` : null}
+            <strong>{row.label}</strong>: we are {VALUE_LABEL[row.ours.v].toLowerCase()}; ahead: {aheadOf(row)}. {row.gap ? `Missing: ${row.gap}.` : null}
           </li>
         ))}
       </BulletList>
@@ -182,25 +164,11 @@ function WhoFor(): ReactNode {
 export function ComparePage(): ReactNode {
   return (
     <Stack gap="xl">
-      <ProseLayout
-        title="How we compare"
-        description={`${SUMMARY.rows} capabilities, against five other tools.`}
-        gap="lg"
-      >
+      <ProseLayout title="How we compare" description={`${SUMMARY.rows} capabilities, against five other tools.`} gap="lg">
         <CardGrid columns={3}>
           <StatTile label="Capabilities" value={String(SUMMARY.rows)} data-testid="stat-rows" />
-          <StatTile
-            label="Level or ahead"
-            value={String(SUMMARY.level)}
-            tone="positive"
-            data-testid="stat-level"
-          />
-          <StatTile
-            label="Behind"
-            value={String(SUMMARY.behind)}
-            tone="danger"
-            data-testid="stat-behind"
-          />
+          <StatTile label="Level or ahead" value={String(SUMMARY.level)} tone="positive" data-testid="stat-level" />
+          <StatTile label="Behind" value={String(SUMMARY.behind)} tone="danger" data-testid="stat-behind" />
         </CardGrid>
         <WhoFor />
         <Text>{METHOD}</Text>
@@ -208,9 +176,7 @@ export function ComparePage(): ReactNode {
       </ProseLayout>
       <Stack gap="xl">
         <Section title="The whole table">
-          <Text>
-            Hover a cell for its note. Every competitor cell links the page it was read from.
-          </Text>
+          <Text>Hover a cell for its note. Every competitor cell links the page it was read from.</Text>
           <Matrix />
         </Section>
         <Section title="Sources">

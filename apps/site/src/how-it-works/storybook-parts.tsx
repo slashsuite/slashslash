@@ -17,13 +17,7 @@ export function GroundLine(): ReactNode {
  * The recurring blue story ticket with its orange band, passed from the Muse to the Architect, the
  * Reviewer and the Builder before it is built into a physical package.
  */
-export function StoryToken({
-  seals = 0,
-  sealClasses,
-}: {
-  seals?: 0 | 1 | 2 | 3;
-  sealClasses?: readonly [string, string, string];
-}): ReactNode {
+export function StoryToken({ seals = 0, sealClasses }: { seals?: 0 | 1 | 2 | 3; sealClasses?: readonly [string, string, string] }): ReactNode {
   const xs = [13, 28, 43];
   return (
     <g>
@@ -31,16 +25,7 @@ export function StoryToken({
       <rect x={22} y={0} width={12} height={42} fill={P.terracotta} stroke={P.ink} strokeWidth={2} />
       <polyline points="2,4 28,22 54,4" fill="none" stroke={P.ink} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
       {xs.slice(0, seals).map((cx, i) => (
-        <circle
-          key={cx}
-          className={sealClasses?.[i]}
-          cx={cx}
-          cy={31}
-          r={5.5}
-          fill={P.sage}
-          stroke={P.white}
-          strokeWidth={1.8}
-        />
+        <circle key={cx} className={sealClasses?.[i]} cx={cx} cy={31} r={5.5} fill={P.sage} stroke={P.white} strokeWidth={1.8} />
       ))}
     </g>
   );
@@ -50,13 +35,7 @@ export function StoryToken({
  * Physical 3D wrapped package that replaces the paper ticket once Builder has built it,
  * making the shift from planned idea to tangible shipped artifact unmistakable.
  */
-export function BuiltPackage({
-  seals = 0,
-  sealClasses,
-}: {
-  seals?: 0 | 1 | 2 | 3;
-  sealClasses?: readonly [string, string, string];
-}): ReactNode {
+export function BuiltPackage({ seals = 0, sealClasses }: { seals?: 0 | 1 | 2 | 3; sealClasses?: readonly [string, string, string] }): ReactNode {
   const sealPos = [
     { cx: 15, cy: 42 },
     { cx: 32, cy: 49 },
@@ -74,16 +53,7 @@ export function BuiltPackage({
       <polygon points="14,21.6 22,25.4 22,55.4 14,51.6" fill={P.terracotta} stroke={P.ink} strokeWidth={1.8} strokeLinejoin="round" />
       <ellipse cx={32} cy={17} rx={6} ry={3.5} fill={P.terracottaSoft} stroke={P.ink} strokeWidth={1.6} />
       {sealPos.slice(0, seals).map((pos, i) => (
-        <circle
-          key={pos.cx}
-          className={sealClasses?.[i]}
-          cx={pos.cx}
-          cy={pos.cy}
-          r={5.5}
-          fill={P.sage}
-          stroke={P.white}
-          strokeWidth={1.8}
-        />
+        <circle key={pos.cx} className={sealClasses?.[i]} cx={pos.cx} cy={pos.cy} r={5.5} fill={P.sage} stroke={P.white} strokeWidth={1.8} />
       ))}
     </g>
   );
@@ -131,11 +101,7 @@ export function RoleInboxStack({
           </g>
         </g>
       ))}
-      <path
-        d="M0 64 L44 64 L52 75 L104 75 L112 64 L156 64 L156 91 Q156 100 147 100 L9 100 Q0 100 0 91 Z"
-        fill={P.taupeLight}
-        {...INK_STROKE}
-      />
+      <path d="M0 64 L44 64 L52 75 L104 75 L112 64 L156 64 L156 91 Q156 100 147 100 L9 100 Q0 100 0 91 Z" fill={P.taupeLight} {...INK_STROKE} />
       <g transform="translate(148 40)">
         <g className={badgeClass}>
           <circle cx={0} cy={0} r={14} fill={P.terracotta} {...INK_STROKE} />

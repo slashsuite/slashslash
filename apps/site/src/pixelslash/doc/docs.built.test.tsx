@@ -36,8 +36,7 @@ const built = (file: string): string => {
 
 const tokens = lexer(cliMarkdown);
 
-const isToken = (value: unknown): value is Token =>
-  typeof value === "object" && value !== null && "type" in value && typeof value.type === "string";
+const isToken = (value: unknown): value is Token => typeof value === "object" && value !== null && "type" in value && typeof value.type === "string";
 
 /** A token's child tokens under `key` (a list's items, a block's inline tokens), or none. */
 function childTokens(token: Token, key: "items" | "tokens"): Token[] {
@@ -60,7 +59,10 @@ const unescape = (html: string): string =>
     .replace(/&quot;/g, '"')
     .replace(/&#x27;/g, "'");
 
-const decode = (html: string): string => unescape(html.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
+const decode = (html: string): string =>
+  unescape(html.replace(/<[^>]+>/g, ""))
+    .replace(/\s+/g, " ")
+    .trim();
 
 const cliPages = DOC_PAGES.filter((page) => page.file === undefined && page.kind === undefined);
 const pageHtml = new Map(DOC_PAGES.map((page) => [page.slug, renderToStaticMarkup(<DocsPage slug={page.slug} />)]));
@@ -74,9 +76,7 @@ const bodies = [indexHtml, ...cliPages.map((page) => pageHtml.get(page.slug) ?? 
  * so that nav is cut out first.
  */
 const idsIn = (html: string): string[] =>
-  [...html.replace(/<nav[^>]*data-testid="docs-prev-next"[\s\S]*?<\/nav>/g, "").matchAll(/<h[1-6][^>]*\sid="([^"]+)"/g)].map(
-    (m) => m[1] ?? "",
-  );
+  [...html.replace(/<nav[^>]*data-testid="docs-prev-next"[\s\S]*?<\/nav>/g, "").matchAll(/<h[1-6][^>]*\sid="([^"]+)"/g)].map((m) => m[1] ?? "");
 
 function def(slug: string, sections: string[]): DocPageDef {
   return { slug, title: slug, group: "reference", sections };
@@ -94,9 +94,7 @@ describe("the fetch", () => {
 
 describe("the docs map", () => {
   test("puts every H2 of cli.md on exactly one page", () => {
-    const h2 = tokens.flatMap((token) =>
-      token.type === "heading" && token.depth === 2 ? [plainText(token.tokens)] : [],
-    );
+    const h2 = tokens.flatMap((token) => (token.type === "heading" && token.depth === 2 ? [plainText(token.tokens)] : []));
     expect(h2.length).toBeGreaterThan(0);
     for (const text of h2) {
       const owners = cliPages.filter((page) => page.sections.includes(text));
@@ -121,9 +119,7 @@ describe("the docs map", () => {
   });
 
   test("stops the build on an H2 no page claims", () => {
-    expect(() => splitCli("# T\n\n## Placed\n\n## Stray\n", [def("a", ["Placed"])])).toThrow(
-      /"Stray" of cli\.md is on no page/,
-    );
+    expect(() => splitCli("# T\n\n## Placed\n\n## Stray\n", [def("a", ["Placed"])])).toThrow(/"Stray" of cli\.md is on no page/);
   });
 
   test("stops the build on a section on two pages", () => {
@@ -187,14 +183,10 @@ describe("the docs pages", () => {
   test("the index lists every listed page, once, under its group", () => {
     // The group cards alone: the docs nav after them lists the pages too.
     const cards = indexHtml.slice(indexHtml.indexOf('data-testid="docs-index"'), indexHtml.indexOf('data-testid="docs-nav"'));
-    const counts = LISTED_PAGES.map((item) => [
-      item.slug,
-      cards.match(new RegExp(`href="/pixelslash/docs/${item.slug}"`, "g"))?.length ?? 0,
-    ]);
+    const counts = LISTED_PAGES.map((item) => [item.slug, cards.match(new RegExp(`href="/pixelslash/docs/${item.slug}"`, "g"))?.length ?? 0]);
     expect(counts.filter(([, count]) => count !== 1)).toEqual([]);
     for (const group of GROUPS) expect(indexHtml).toContain(group.title);
-    for (const page of DOC_PAGES.filter((item) => item.unlisted === true))
-      expect(indexHtml).not.toContain(`href="/pixelslash/docs/${page.slug}"`);
+    for (const page of DOC_PAGES.filter((item) => item.unlisted === true)) expect(indexHtml).not.toContain(`href="/pixelslash/docs/${page.slug}"`);
   });
 
   test.each(LISTED_PAGES.map((p) => p.slug))("%s has the group nav, the current page marked, and previous/next", (slug) => {
@@ -237,8 +229,7 @@ describe("the docs pages", () => {
       // The text alone: the edit link after it goes to the page's own file on GitHub, as it should.
       const html = page.slice(page.indexOf('data-testid="docs-article"'), page.indexOf('data-testid="docs-edit"'));
       expect(html, slug).not.toMatch(/href="(?!https:)[^"]*\.md/);
-      for (const doc of DOC_PAGES.filter((item) => item.file !== undefined))
-        expect(html, slug).not.toContain(`/blob/main/${doc.file}"`);
+      for (const doc of DOC_PAGES.filter((item) => item.file !== undefined)) expect(html, slug).not.toContain(`/blob/main/${doc.file}"`);
     }
   });
 });
@@ -279,9 +270,7 @@ describe("links into the docs", () => {
   });
 
   test("the script, run, replaces the location with the page that holds the anchor", () => {
-    expect(run(oldAnchorScript(ANCHOR_PAGE), "#exit-codes-and-the-failed-line")).toBe(
-      "/pixelslash/docs/signing-in#exit-codes-and-the-failed-line",
-    );
+    expect(run(oldAnchorScript(ANCHOR_PAGE), "#exit-codes-and-the-failed-line")).toBe("/pixelslash/docs/signing-in#exit-codes-and-the-failed-line");
   });
 
   test("the script leaves an empty hash and one it does not know alone", () => {
@@ -313,11 +302,15 @@ describe("the built docs pages", () => {
   });
 
   test("every link into the docs from the other PixelSlash pages names a page and a heading that exist", () => {
-    const links = ["pixelslash.html", "pixelslash/how-it-works.html", "pixelslash/security.html", "pixelslash/self-host.html"].flatMap(
-      (file) => [...built(file).matchAll(/href="\/pixelslash\/docs\/([a-z0-9-]+)(?:#([^"]+))?"/g)].map((m) => ({ file, slug: m[1] ?? "", anchor: m[2] })),
+    const links = ["pixelslash.html", "pixelslash/how-it-works.html", "pixelslash/security.html", "pixelslash/self-host.html"].flatMap((file) =>
+      [...built(file).matchAll(/href="\/pixelslash\/docs\/([a-z0-9-]+)(?:#([^"]+))?"/g)].map((m) => ({ file, slug: m[1] ?? "", anchor: m[2] })),
     );
     expect(links.length).toBeGreaterThan(0);
-    for (const { file, slug } of links) expect(DOC_PAGES.map((page) => page.slug), file).toContain(slug);
+    for (const { file, slug } of links)
+      expect(
+        DOC_PAGES.map((page) => page.slug),
+        file,
+      ).toContain(slug);
     const unknownAnchors = links
       .filter(({ slug, anchor }) => anchor !== undefined && !(DOCS_BY_SLUG.get(slug)?.headings.some((h) => h.id === anchor) ?? false))
       .map(({ file, anchor = "" }) => `${file} #${anchor}`);

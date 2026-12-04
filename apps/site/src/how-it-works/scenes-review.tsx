@@ -68,17 +68,7 @@ function PixelSlashWindow(): ReactNode {
         strokeWidth={3}
         strokeDasharray="6 4"
       />
-      <line
-        className="sb-chk5-slash"
-        x1={74}
-        y1={52}
-        x2={44}
-        y2={196}
-        stroke={P.terracotta}
-        strokeWidth={4}
-        strokeLinecap="round"
-        opacity={0}
-      />
+      <line className="sb-chk5-slash" x1={74} y1={52} x2={44} y2={196} stroke={P.terracotta} strokeWidth={4} strokeLinecap="round" opacity={0} />
       <g transform="translate(138 136)">
         <g className="sb-chk5-approve">
           <rect x={0} y={0} width={116} height={36} rx={18} fill={P.sageSoft} stroke={P.sage} strokeWidth={2.2} />

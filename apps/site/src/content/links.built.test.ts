@@ -21,9 +21,7 @@ const html = (page: string): string => readFileSync(resolve(DIST, page), "utf8")
 
 /** Attribute values as written, with the entities Astro and React escape undone. */
 const attrs = (source: string, name: string): string[] =>
-  [...source.matchAll(new RegExp(`\\s${name}="([^"]*)"`, "g"))].map((m) =>
-    (m[1] ?? "").replaceAll("&amp;", "&").replaceAll("&#38;", "&"),
-  );
+  [...source.matchAll(new RegExp(`\\s${name}="([^"]*)"`, "g"))].map((m) => (m[1] ?? "").replaceAll("&amp;", "&").replaceAll("&#38;", "&"));
 
 /** A percent-decoded part of an href, or undefined when its escapes are malformed (the link then counts as dead). */
 function decode(part: string): string | undefined {

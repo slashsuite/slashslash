@@ -31,9 +31,7 @@ type UnbuiltTool = "BundleSlash";
  * state, with the facts that back it. `repo` names files in this repository that back the rest, for a
  * claim about the suite's own install.
  */
-export type Claim =
-  | { text: string; facts: readonly [FactId, ...FactId[]]; repo?: readonly string[] }
-  | { text: string; planned: UnbuiltTool };
+export type Claim = { text: string; facts: readonly [FactId, ...FactId[]]; repo?: readonly string[] } | { text: string; planned: UnbuiltTool };
 
 export type Facts = {
   product: FactsProduct;

@@ -31,12 +31,7 @@ function Install(): ReactNode {
         <Stack key={step.text} gap="xs">
           <Text>{step.text}</Text>
           {step.code !== undefined && (
-            <CodeBlock
-              lines={[step.code].flat()}
-              label={step.label ?? "bash"}
-              {...(step.language !== undefined ? { language: step.language } : {})}
-              copy
-            />
+            <CodeBlock lines={[step.code].flat()} label={step.label ?? "bash"} {...(step.language !== undefined ? { language: step.language } : {})} copy />
           )}
         </Stack>
       ))}
@@ -74,21 +69,16 @@ function Included(): ReactNode {
   return (
     <Section title="What else is included" gap="md">
       <BulletList>
+        <BulletItem>Whole status pages: built-in pages for error, not found, forbidden, maintenance and offline states.</BulletItem>
         <BulletItem>
-          Whole status pages: built-in pages for error, not found, forbidden, maintenance and offline states.
+          PR review workflow: a reusable GitHub Actions workflow runs a deterministic rule check that fails a pull request on design-system violations, plus an
+          advisory model review.
         </BulletItem>
         <BulletItem>
-          PR review workflow: a reusable GitHub Actions workflow runs a deterministic rule check that fails a pull
-          request on design-system violations, plus an advisory model review.
+          Agent-ready docs: every component page below leads with Do and Don&apos;t rules, accessibility guidance and props.{" "}
+          <TextLink href="/uislash/llms.txt">/uislash/llms.txt</TextLink> serves the same reference as plain text for coding agents.
         </BulletItem>
-        <BulletItem>
-          Agent-ready docs: every component page below leads with Do and Don&apos;t rules, accessibility guidance and
-          props. <TextLink href="/uislash/llms.txt">/uislash/llms.txt</TextLink> serves the same reference as plain text
-          for coding agents.
-        </BulletItem>
-        <BulletItem>
-          Planned: @slashsuite/ui-react-native, built natively for React Native (not built yet).
-        </BulletItem>
+        <BulletItem>Planned: @slashsuite/ui-react-native, built natively for React Native (not built yet).</BulletItem>
       </BulletList>
     </Section>
   );
@@ -100,12 +90,7 @@ function Components(): ReactNode {
       <Text>{UISLASH_UI.components.intro}</Text>
       <Stack gap="sm">
         {componentSections.map((section) => (
-          <Card
-            key={section.title}
-            icon={section.icon}
-            title={section.title}
-            count={section.pages.length}
-          >
+          <Card key={section.title} icon={section.icon} title={section.title} count={section.pages.length}>
             <Stack gap="sm">
               <Text>{section.description}</Text>
               <MetaList>
@@ -150,12 +135,7 @@ export function UiPage({ licence }: { licence?: string }): ReactNode {
         <Themes />
         <Included />
         <Components />
-        <StatusCard
-          title={UISLASH_UI.docs.title}
-          status={UISLASH_UI.docs.status}
-          summary={UISLASH_UI.docs.text}
-          links={UISLASH_UI.docs.links}
-        />
+        <StatusCard title={UISLASH_UI.docs.title} status={UISLASH_UI.docs.status} summary={UISLASH_UI.docs.text} links={UISLASH_UI.docs.links} />
         <Section title={UISLASH_UI.links.title}>
           <MetaList>
             {UISLASH_UI.links.items.map((link) => (

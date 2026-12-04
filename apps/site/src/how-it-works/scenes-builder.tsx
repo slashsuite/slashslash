@@ -41,13 +41,7 @@ function OtherBuildsAndPause(): ReactNode {
       <g transform="translate(52 214)">
         <g className="sb-bld-second-agent">
           <circle cx={34} cy={46} r={16} fill={P.paperShade} stroke={P.inkSoft} strokeWidth={2.2} strokeDasharray="4 3" />
-          <path
-            d="M14 82 Q34 66 54 82 L58 142 L10 142 Z"
-            fill={P.paperShade}
-            stroke={P.inkSoft}
-            strokeWidth={2.2}
-            strokeDasharray="4 3"
-          />
+          <path d="M14 82 Q34 66 54 82 L58 142 L10 142 Z" fill={P.paperShade} stroke={P.inkSoft} strokeWidth={2.2} strokeDasharray="4 3" />
           <text x={34} y={172} textAnchor="middle" fontSize={15} fontWeight={700} fill={P.inkSoft}>
             {SCENE_LABELS.build.otherBuilder}
           </text>

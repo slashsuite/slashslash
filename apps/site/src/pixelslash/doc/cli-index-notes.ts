@@ -13,28 +13,21 @@ export const FLAG_NOTES: Readonly<Record<string, string>> = {
   "--storybook": "The Storybook this project captures, without probing for it.",
   "--viewports": "The viewports to shoot, as WxH separated by commas.",
   "--themes": "The themes to shoot: light, dark, or both.",
-  "--server":
-    "The review server to talk to; else PIXELSLASH_SERVER, else the config's upload.server.",
-  "--project":
-    "The project, by id or name; else the config's upload.project, else the only one the token sees.",
-  "--subproject":
-    "The subproject of the project the build goes to; else the config's upload.subproject, else the project itself.",
-  "--skipped":
-    "Record that this commit captured nothing on purpose: a passed build with no shots, so the commit still gets its status.",
+  "--server": "The review server to talk to; else PIXELSLASH_SERVER, else the config's upload.server.",
+  "--project": "The project, by id or name; else the config's upload.project, else the only one the token sees.",
+  "--subproject": "The subproject of the project the build goes to; else the config's upload.subproject, else the project itself.",
+  "--skipped": "Record that this commit captured nothing on purpose: a passed build with no shots, so the commit still gets its status.",
   "--parent": "Make the project a subproject of this top-level project, by id or name.",
   "--yes": "Take the default for every question not answered by a flag.",
   "--force": "Overwrite a config that already exists.",
   "--only": "Capture just these routes or stories; repeat it for more.",
   "--upload": "Send the snapshots to the server as a build once they are shot.",
   "--token-path": "A file holding the token; else PIXELSLASH_TOKEN, else the one `login` stored.",
-  "--base":
-    "The branch the build is compared against; else the config's upload.baseBranch, else main.",
+  "--base": "The branch the build is compared against; else the config's upload.baseBranch, else main.",
   "--branch": "The branch name the build is recorded under.",
   "--pr": "The pull request number the build is recorded under.",
-  "--flake-retries":
-    "How many more times a shot that differs from its baseline is captured (default 2); 0 turns it off.",
-  "--concurrency":
-    "How many shots run at once, 1 to 32, over the config's concurrency; it also bounds the re-captures of changed shots.",
+  "--flake-retries": "How many more times a shot that differs from its baseline is captured (default 2); 0 turns it off.",
+  "--concurrency": "How many shots run at once, 1 to 32, over the config's concurrency; it also bounds the re-captures of changed shots.",
   "--brief": "A file holding your own words on what the build means to change.",
   "--brief-text": "Your own words on what the build means to change, given inline.",
   "--wait":
@@ -47,8 +40,7 @@ export const FLAG_NOTES: Readonly<Record<string, string>> = {
   "--device": "The device the native screenshots came from, such as a phone model.",
   "--scale": "The device's pixel ratio, a number above 0.",
   "--build": "The build to read, by id.",
-  "--manifest":
-    "The parity manifest; else pixelslash.parity.json in the working directory when it exists.",
+  "--manifest": "The parity manifest; else pixelslash.parity.json in the working directory when it exists.",
   "--release": "The release check for one native platform: android or ios.",
   "--local": "Branch: the URL of your change, which must already be up.",
   "--local-png": "Branch: a screenshot you already have.",
@@ -64,8 +56,7 @@ export const FLAG_NOTES: Readonly<Record<string, string>> = {
   "--runs": "How many times to capture the shot, 2 to 50 (default 5).",
   "--note": "Why the flake is resolved, at most 200 characters.",
   "--figma-token-path": "A file holding the Figma token; else FIGMA_TOKEN.",
-  "--watch":
-    "Watch only these paths instead of the git working tree; repeat it or separate with commas.",
+  "--watch": "Watch only these paths instead of the git working tree; repeat it or separate with commas.",
   "--against": "What to compare with: main for the server's baselines, previous for the last run.",
   "--refresh-refs": "Fetch the Figma references again.",
   "--once": "Run once and exit, without the live page or the watcher.",

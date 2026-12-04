@@ -123,9 +123,8 @@ export function SlashDemo(): ReactNode {
         <span>{CHANGES.length} regions</span>
       </div>
       <Text as="figcaption" align="center">
-        A real run, not a mock-up: <Code>pixelslash --live --local</Code> on a billing page at {hero.width}×
-        {hero.height}. It found {hero.changedPixels} changed pixels in {CHANGES.length} regions: the price, the
-        button, the storage bar and its label.
+        A real run, not a mock-up: <Code>pixelslash --live --local</Code> on a billing page at {hero.width}×{hero.height}. It found {hero.changedPixels} changed
+        pixels in {CHANGES.length} regions: the price, the button, the storage bar and its label.
       </Text>
     </figure>
   );

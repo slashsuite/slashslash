@@ -1,6 +1,5 @@
 ---
 // /pixelslash/docs: PixelSlash's docs landing, the lead of docs/cli.md and every group of pages, rendered at build time on the shell.
-import { Container } from "@slashsuite/ui-react";
 import Slash from "#/layouts/Slash.astro";
 import { DocsIndexPage } from "#/pixelslash/doc/DocsPages";
 import { DocsSearch } from "#/pixelslash/doc/DocsSearch";
@@ -15,10 +14,8 @@ const page = docPage(CLI_INTRO_DOC, { title: "Docs", suffix: " · PixelSlash" })
   {/* `/pixelslash/docs#anchor` links from before the docs were cut up land on the page that holds the anchor. */}
   <script is:inline set:html={OLD_ANCHOR_SCRIPT} />
   <div class="py-8">
-    <Container>
-      <DocsIndexPage>
-        <DocsSearch client:idle slot="search" />
-      </DocsIndexPage>
-    </Container>
+    <DocsIndexPage>
+      <DocsSearch client:idle slot="search" />
+    </DocsIndexPage>
   </div>
 </Slash>

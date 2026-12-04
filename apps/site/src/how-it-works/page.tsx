@@ -1,4 +1,4 @@
-import { Button, Container, Lead, PageHeading, Stack, Text } from "@slashsuite/ui-react";
+import { Button, Lead, PageHeading, Stack, Text } from "@slashsuite/ui-react";
 import type { ReactNode } from "react";
 import {
   type BoldLine,
@@ -74,12 +74,10 @@ function RoleCard({ role }: { role: TeamRole }): ReactNode {
 export function HowItWorksHero(): ReactNode {
   return (
     <div className="pt-12 md:pt-16">
-      <Container>
-        <Stack gap="sm">
-          <PageHeading id="how-it-works">{HOW_IT_WORKS_HEADLINE}</PageHeading>
-          <Lead>{HOW_IT_WORKS_HERO}</Lead>
-        </Stack>
-      </Container>
+      <Stack gap="sm">
+        <PageHeading id="how-it-works">{HOW_IT_WORKS_HEADLINE}</PageHeading>
+        <Lead>{HOW_IT_WORKS_HERO}</Lead>
+      </Stack>
     </div>
   );
 }

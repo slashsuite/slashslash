@@ -1,6 +1,6 @@
 ---
 // /uislash: UISlash Getting started and component directory, in the Slash shell.
-import { Container, copyScript } from "@slashsuite/ui-react";
+import { copyScript } from "@slashsuite/ui-react";
 import { licenceLine } from "#/content/facts";
 import Slash from "#/layouts/Slash.astro";
 import { DocsFrame } from "#/uislash/DocsFrame";
@@ -18,10 +18,8 @@ const UISLASH_DESCRIPTION =
   <script slot="head" is:inline set:html={copyScript} />
   <SearchIsland slot="controls" client:load label="Search components" items={UISLASH_SEARCH_ITEMS} />
   <div class="py-8">
-    <Container>
-      <DocsFrame client:load pathname={Astro.url.pathname} title={UISLASH_HEADLINE} description={UISLASH_UI.subtitle}>
-        <UiPage licence={licenceLine("uislash")} />
-      </DocsFrame>
-    </Container>
+    <DocsFrame client:load pathname={Astro.url.pathname} title={UISLASH_HEADLINE} description={UISLASH_UI.subtitle}>
+      <UiPage licence={licenceLine("uislash")} />
+    </DocsFrame>
   </div>
 </Slash>

@@ -146,7 +146,7 @@ describe.each(SERVED)("/pixelslash$path", ({ path, file, h1, doc }) => {
     expect(headings(html)).toEqual(expected);
   });
 
-  test("the sub-nav marks this page alone as current, if it lists it, and Docs goes to the docs here", () => {
+  test("its group in the site nav marks this page alone as current, if it lists it, and Docs goes to the docs here", () => {
     const nav = html.match(/<nav\b[^>]*aria-label="PixelSlash"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
     const links = [...nav.matchAll(/<a\b([^>]*)>/g)].map((m) => m[1] ?? "");
     const current = links.filter((attrs) => /\saria-current="page"/.test(attrs));

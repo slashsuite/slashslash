@@ -4,7 +4,6 @@ import {
   Card,
   CardGrid,
   CodeBlock,
-  Container,
   Lead,
   Pill,
   Section,
@@ -218,29 +217,27 @@ function StageLine(): ReactNode {
 function Hero(): ReactNode {
   return (
     <div className="hero-ground">
-      <Container>
-        <Stack gap="xl">
-          <div className="pt-12 md:pt-16">
-            <CentredHero overline={<Lockup />} title={PROMISE.text}>
-              <StageLine />
-              <Lead>{LEAD.text}</Lead>
-              <LicenceLine product="pixelslash" />
-              <CentredRow data-testid="hero-actions">
-                <Button href={psHref("/self-host")} size={{ base: "md", md: "lg" }}>
-                  Get started
-                </Button>
-                <Button href={PIXELSLASH_SITE_URL} variant="link" size={{ base: "md", md: "lg" }}>
-                  Hosted review app
-                </Button>
-                <Button href={psHref("/docs")} variant="link" size={{ base: "md", md: "lg" }}>
-                  Docs
-                </Button>
-              </CentredRow>
-            </CentredHero>
-          </div>
-          <SlashDemo />
-        </Stack>
-      </Container>
+      <Stack gap="xl">
+        <div className="pt-12 md:pt-16">
+          <CentredHero overline={<Lockup />} title={PROMISE.text}>
+            <StageLine />
+            <Lead>{LEAD.text}</Lead>
+            <LicenceLine product="pixelslash" />
+            <CentredRow data-testid="hero-actions">
+              <Button href={psHref("/self-host")} size={{ base: "md", md: "lg" }}>
+                Get started
+              </Button>
+              <Button href={PIXELSLASH_SITE_URL} variant="link" size={{ base: "md", md: "lg" }}>
+                Hosted review app
+              </Button>
+              <Button href={psHref("/docs")} variant="link" size={{ base: "md", md: "lg" }}>
+                Docs
+              </Button>
+            </CentredRow>
+          </CentredHero>
+        </div>
+        <SlashDemo />
+      </Stack>
     </div>
   );
 }
@@ -325,14 +322,12 @@ export function PixelSlashHome(): ReactNode {
     <>
       <Hero />
       <div className="py-16">
-        <Container>
-          <Stack gap="xl">
-            <HowItRuns />
-            <Features />
-            <Install />
-            <Local />
-          </Stack>
-        </Container>
+        <Stack gap="xl">
+          <HowItRuns />
+          <Features />
+          <Install />
+          <Local />
+        </Stack>
       </div>
     </>
   );

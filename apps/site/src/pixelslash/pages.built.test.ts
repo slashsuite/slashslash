@@ -174,6 +174,9 @@ test("how it works states the figures of the run that made report.png, from its 
   expect(text).toContain(`shot in Chromium at ${report.width}×${report.height}`);
   expect(text).toContain(`It printed ${report.changedPixels} changed pixels`);
   expect(text).toContain(`pixelslash: ${report.changedPixels} changed pixels`);
+  const changes = report.regions.filter((region) => region.kind === "change").length;
+  expect(changes).toBeGreaterThan(0);
+  expect(text).toContain(`${report.changedPixels} changed pixels and ${changes} changed region${changes === 1 ? "" : "s"}.`);
 });
 
 describe.each(DOCS)("$file, rendered from its fetched document", ({ file, doc }) => {

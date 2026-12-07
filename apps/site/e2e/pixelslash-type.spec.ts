@@ -20,7 +20,7 @@ const BELOW = 0.75;
 
 const sizes = (headings: Locator): Promise<number[]> =>
   headings.evaluateAll((nodes) =>
-    // oxlint-disable-next-line no-restricted-globals -- the size of a heading against the title is the type scale this ticket asks of these pages; the rest of their look stays the visual check's
+    // oxlint-disable-next-line no-restricted-globals -- the size of a heading against the title is what this spec checks; the rest of their look stays the visual check's
     nodes.map((node) => Number.parseFloat(getComputedStyle(node).fontSize)),
   );
 

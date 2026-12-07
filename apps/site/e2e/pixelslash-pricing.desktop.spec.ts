@@ -21,7 +21,7 @@ for (const theme of ["light", "dark"] as const) {
     await expect(plan.getByRole("heading")).toHaveCount(1);
     await expect(plan.getByText(/Free/).first()).toBeVisible();
     await expect(plan.getByRole("link").or(plan.getByRole("button"))).toHaveCount(1);
-    // oxlint-disable-next-line no-restricted-properties -- the plan ending inside the first screen is the behaviour this ticket asks of the page; how it looks stays the visual check's
+    // oxlint-disable-next-line no-restricted-properties -- the plan ending inside the first screen is what this spec checks; how it looks stays the visual check's
     const box = await plan.boundingBox();
     expect(box).not.toBeNull();
     expect((box?.y ?? Number.POSITIVE_INFINITY) + (box?.height ?? 0)).toBeLessThanOrEqual(VIEWPORT.height);

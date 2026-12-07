@@ -59,7 +59,8 @@ Chromium. Do not add another browser. A spec for one of them only is named `*.de
 
 The specs prove behaviour only: each page answers, passes axe, never scrolls sideways, and the
 interactive parts work. How a page looks is the visual check's (`visual.yml`, PixelSlash), never a
-spec's. The `pixelslash-*` specs are the one exception; `README.md` says why.
+spec's. The `pixelslash-*` specs are the one exception, and only for the measurements `README.md`
+lists.
 
 ## Pins
 

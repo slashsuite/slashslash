@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 import { SCENE_COMPONENTS } from "./storybook";
-import { STORYBOOK_LABEL, STORYBOOK_PRODUCTS, STORYBOOK_SCENES, type StorybookSceneId } from "./storybook-data";
+import { STORYBOOK_LABEL, STORYBOOK_PRODUCTS, STORYBOOK_SCENES, sceneLabelList, type StorybookSceneId } from "./storybook-data";
 
 /** The en dash and the em dash, written by code point so this file carries neither. */
 const LONG_DASHES = new RegExp(`[${String.fromCodePoint(0x2013, 0x2014)}]`);
@@ -52,6 +52,14 @@ describe("how-it-works storybook data", () => {
       expect(drawn.length, scene.id).toBeGreaterThan(0);
       for (const word of drawn) expect(labels, `${scene.id} draws "${word}"`).toContain(word);
       for (const label of labels) expect(drawn, `${scene.id} label "${label}"`).toContain(label);
+    }
+  });
+
+  test("the phone label list holds every label of its scene, each once", () => {
+    for (const scene of STORYBOOK_SCENES) {
+      const list = sceneLabelList(scene);
+      expect(new Set(list).size, scene.id).toBe(list.length);
+      expect([...list].toSorted(), scene.id).toEqual([...new Set(Object.values(scene.labels))].toSorted());
     }
   });
 });

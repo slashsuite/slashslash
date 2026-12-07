@@ -29,13 +29,16 @@ export function Rich({ text, external = NO_EXTERNAL }: { text: string; external?
 /** A CLI flag: `--` then a word, which may hold hyphens of its own. */
 const FLAG = /(?<![\w-])(--[A-Za-z][\w-]*)/;
 
-/** Text with each CLI flag kept on one line, so the browser never breaks it at one of its hyphens. */
-function flagsKept(text: string): ReactNode {
+/**
+ * Text with each CLI flag kept on one line, so the browser does not break it at one of its hyphens. Only a
+ * flag longer than its whole box wraps, so it never pushes a phone's page sideways.
+ */
+export function flagsKept(text: string): ReactNode {
   const parts = text.split(FLAG);
   if (parts.length === 1) return text;
   return withKeys(parts, (part) => part).map(([key, part]) =>
     FLAG.test(part) ? (
-      <span key={key} className="whitespace-nowrap">
+      <span key={key} className="inline-block max-w-full">
         {part}
       </span>
     ) : (

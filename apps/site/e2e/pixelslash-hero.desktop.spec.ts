@@ -18,7 +18,7 @@ for (const theme of ["light", "dark"] as const) {
     await expect(actions).toHaveCount(3);
     const filled = await actions.evaluateAll((links) =>
       links.map((link) => {
-        // oxlint-disable-next-line no-restricted-globals -- which action is primary is what the ticket asks of the hero, and the kit marks no variant in the DOM; the rest of the look stays the visual check's
+        // oxlint-disable-next-line no-restricted-globals -- that one action alone is filled is what this spec checks, and the kit marks no variant in the DOM; the rest of the look stays the visual check's
         const fill = getComputedStyle(link).backgroundColor;
         return fill !== "transparent" && !/^rgba\(.*,\s*0\)$/.test(fill);
       }),

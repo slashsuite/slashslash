@@ -5,8 +5,8 @@ import { open } from "./ready.ts";
  * The PixelSlash pages leave no dead space at 1440 wide, in both themes: every row of a card grid
  * reaches the grid's end (no card alone at half or a third of the width, no row two thirds full),
  * the cards in one row end level, no docs group card is near empty, and no home section's words
- * lean to its left leaving the right side bare. Where things sit is what the ticket asks of these
- * pages, so this measures boxes; how they look stays the visual check's.
+ * lean to its left leaving the right side bare. Where things sit is what this spec
+ * checks, so it measures boxes; how they look stays the visual check's.
  */
 
 const THEMES = ["light", "dark"] as const;
@@ -33,7 +33,7 @@ const FILLED = 0.5;
 type Box = { x: number; y: number; width: number; height: number };
 
 async function box(locator: Locator): Promise<Box> {
-  // oxlint-disable-next-line no-restricted-properties -- where the cards and columns sit is the behaviour this ticket asks of these pages; how they look stays the visual check's
+  // oxlint-disable-next-line no-restricted-properties -- full rows, level cards and sections that fill their width are what this spec checks; how they look stays the visual check's
   const found = await locator.boundingBox();
   expect(found).not.toBeNull();
   return found ?? { x: 0, y: 0, width: 0, height: 0 };

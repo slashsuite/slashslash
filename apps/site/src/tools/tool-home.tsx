@@ -10,7 +10,7 @@ import { promiseOf, stageOf, type Tool } from "#/tools/tools";
 
 /*
  * A tool's home on the Slash shell, on the kit's parts: the hero (the lockup, the stage, the promise,
- * the way in), what works today, how to try it, what is planned and where to read more. Every tool
+ * the way in), what works today, how to try it, anything planned and where to read more. Every tool
  * home differs only in the Tool it passes. The copy blocks are islands: the page hands them in
  * hydrated, through `heroCode` and `tryIt`, and nothing else here runs in the browser.
  */
@@ -163,15 +163,17 @@ export function ToolHome({
             </Section>
           )}
           <TryItSection tool={tool} tryIt={tryIt} />
-          <Section id="planned" size="lg" title={tool.headings?.planned ?? "Planned, not built"} description={tool.planned.lead}>
-            <Card>
-              <BulletList>
-                {tool.planned.items.map((item) => (
-                  <BulletItem key={item.text}>{item.text}</BulletItem>
-                ))}
-              </BulletList>
-            </Card>
-          </Section>
+          {tool.planned === undefined ? null : (
+            <Section id="planned" size="lg" title="Planned, not built" description={tool.planned.lead}>
+              <Card>
+                <BulletList>
+                  {tool.planned.items.map((item) => (
+                    <BulletItem key={item.text}>{item.text}</BulletItem>
+                  ))}
+                </BulletList>
+              </Card>
+            </Section>
+          )}
           <Section id="docs" size="lg" title="Read more">
             <Cluster gap="sm">
               {tool.links.map((link) => (

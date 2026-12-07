@@ -42,7 +42,7 @@ const HOME = {
     "A change moves through the same steps from idea to release. Each Slash product owns one check along the way, and works on its own.",
     "Planned",
     "An idea becomes a ticket with clear requirements and acceptance criteria before any agent starts coding.",
-    "Refuses to start an agent on a ticket until it has a written breakdown, acceptance criteria and a recorded sign-off, unless you explicitly override it with a reason. Planned: conflict checks between coding agents working in parallel.",
+    "Refuses to start an agent on a ticket until it has a written breakdown, acceptance criteria and a recorded sign-off, unless you explicitly override it with a reason.",
     "Written",
     "An agent writes the code in its own git worktree using UI components it cannot style off-brand.",
     "Opens each coding agent in its own git worktree on the ticket's branch, locked with a lease so two agents cannot edit the same ticket or checkout at once.",

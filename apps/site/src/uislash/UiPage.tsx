@@ -71,8 +71,7 @@ function Included(): ReactNode {
       <BulletList>
         <BulletItem>Whole status pages: built-in pages for error, not found, forbidden, maintenance and offline states.</BulletItem>
         <BulletItem>
-          PR review workflow: a reusable GitHub Actions workflow runs a deterministic rule check that fails a pull request on design-system violations, plus an
-          advisory model review.
+          PR review workflow: a reusable GitHub Actions workflow runs a deterministic rule check that fails a pull request on design-system violations.
         </BulletItem>
         <BulletItem>
           Agent-ready docs: every component page below leads with Do and Don&apos;t rules, accessibility guidance and props.{" "}

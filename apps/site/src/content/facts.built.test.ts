@@ -4,6 +4,7 @@
  *
  * - every claim cites facts, and every cited id is in its product's FACTS.md;
  * - a claim citing a Planned fact is never under a "today" label, and reads as planned;
+ * - a claim presented as planned that cites facts cites at least one Planned fact, so built work is never called planned;
  * - a claim about a tool with no repository yet reads as planned;
  * - each product page's licence line is its facts file's licence text, read from the file;
  * - the wrong claims found on 2026-11-17 never come back on the built site.
@@ -70,6 +71,8 @@ const VIEWS = new Set(["home/tools", "tools/tools", "developers/tools"]);
 const TODAY_KEY = /^(works_today|today)$/i;
 /** A key whose values are presented as planned. */
 const PLANNED_KEY = /planned/i;
+/** A label inside a claim's own text that presents what follows as planned. */
+const PLANNED_LABEL = /\bPlanned:/;
 /** Words that make a sentence read as not built yet. */
 const READS_PLANNED = /\b(planned|will|would|next|not built|not yet|could|coming)\b/i;
 
@@ -98,7 +101,7 @@ function found(claim: ClaimLike, where: string, context: Context): Found {
     ...(typeof claim.planned === "string" ? { planned: claim.planned } : {}),
     repo: Array.isArray(claim.repo) ? claim.repo : [],
     today: context.today,
-    plannedContext: context.planned,
+    plannedContext: context.planned || PLANNED_LABEL.test(claim.text),
   };
 }
 
@@ -123,6 +126,9 @@ const CLAIMS: { module: string; claims: Found[] }[] = Object.entries(MODULES).ma
 }));
 const ALL = CLAIMS.flatMap((entry) => entry.claims);
 
+/** A facts file holding the given sections. */
+const factsFile = (...sections: string[]): string => ["# TaskSlash facts", "Checked against main.", ...sections].join("\n\n");
+
 describe("the facts files", () => {
   test("each parses into its sections, with a licence", () => {
     for (const facts of Object.values(FACTS)) {
@@ -143,13 +149,32 @@ describe("the facts files", () => {
     expect(factKind("omnislash/item-tracking")).toBe("today");
     expect(factKind("omnislash/checkout-linux")).toBe("where");
     expect(factKind("omnislash/drilled-ticket-gate")).toBe("today");
-    expect(factKind("omnislash/team-server")).toBe("planned");
+    expect(factKind("omnislash/team-server")).toBe("today");
   });
 
   test("a file of another shape fails, naming the product and the line", () => {
     const good = readFileSync(resolve(SITE, ".sources/facts/taskslash.md"), "utf8");
-    expect(() => parseFacts("taskslash", good.replace("## Planned", "## Later"))).toThrow(/^taskslash FACTS\.md line \d+: expected the heading "## Planned"/);
     expect(() => parseFacts("taskslash", good.replace("- `run-command`:", "- run-command:"))).toThrow(/^taskslash FACTS\.md line \d+: expected a fact line/);
+  });
+
+  test("a file with no Planned section has nothing planned, and every other section is still required", () => {
+    const what = "## What it is\n\nA queue.";
+    const today = "## Today\n\n- `queue`: queues jobs.";
+    const licence = "## Licence\n\n- `licence`: MIT.";
+    const where = "## Where it runs\n\n- `linux`: Linux.";
+
+    const facts = parseFacts("taskslash", factsFile(what, today, licence, where));
+    expect(facts.planned).toEqual(new Map());
+    expect([...facts.today.keys(), ...facts.whereItRuns.keys()]).toEqual(["queue", "linux"]);
+    expect(facts.licence).toBe("MIT.");
+
+    expect(() => parseFacts("taskslash", factsFile(what, today, "## Later\n\n- `pool`: a pool.", licence, where))).toThrow(
+      /^taskslash FACTS\.md line 13: expected the heading "## Planned" or "## Licence", found "## Later"$/,
+    );
+    expect(() => parseFacts("taskslash", factsFile(what, today, where))).toThrow(
+      /^taskslash FACTS\.md line 13: expected the heading "## Planned" or "## Licence", found "## Where it runs"$/,
+    );
+    expect(() => parseFacts("taskslash", factsFile(what, today))).toThrow(/^taskslash FACTS\.md line 11: missing the section "## Licence"$/);
   });
 });
 
@@ -185,6 +210,11 @@ describe("every product claim", () => {
       return claim.today && planned.length > 0 ? [`${claim.where} cites ${planned.join(", ")}`] : [];
     });
     expect(wrong).toEqual([]);
+  });
+
+  test("cites a Planned fact when it is presented as planned and cites facts", () => {
+    const wrong = ALL.filter((claim) => claim.plannedContext && claim.facts.length > 0 && !claim.facts.some((id) => factKind(id) === "planned"));
+    expect(wrong.map((claim) => `${claim.where} cites ${claim.facts.join(", ")}: "${claim.text}"`)).toEqual([]);
   });
 
   test("reads as planned when it cites a Planned fact or names an unbuilt tool", () => {

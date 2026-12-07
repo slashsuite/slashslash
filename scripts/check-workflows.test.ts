@@ -15,21 +15,36 @@ describe("check-workflows", () => {
     expect(checkWorkflow("a.yml", "name: t\non: push\njobs:\n  j:\n    runs-on: ubuntu-latest\n")).toEqual([]);
   });
 
-  test("refuses the proxmox runner", () => {
-    expect(checkWorkflow("a.yml", wf("  push:", "proxmox"))).toHaveLength(1);
-  });
+  test.each(["[ubuntu-latest]", "ubuntu-24.04", "ubuntu-24.04-arm", "windows-2025", "windows-11-arm", "macos-15-intel", "macos-latest-xlarge"])(
+    "accepts GitHub's own runner %s",
+    (runsOn) => {
+      expect(checkWorkflow("a.yml", wf("  push:", runsOn))).toEqual([]);
+    },
+  );
 
-  test("refuses a self-hosted runner in a label list", () => {
-    expect(checkWorkflow("a.yml", wf("  push:", "[self-hosted, linux]"))).toHaveLength(1);
-  });
-
-  test("refuses a runs-on expression", () => {
-    expect(checkWorkflow("a.yml", wf("  push:", "${{ vars.RUNNER }}"))).toHaveLength(1);
+  test.each([
+    "proxmox",
+    "self-hosted",
+    "[self-hosted, linux]",
+    "[linux, gpu]",
+    "gpu",
+    "ubuntu-gpu",
+    "ubuntu-latest-gpu",
+    "[ubuntu-latest, gpu]",
+    "[]",
+    "{group: x}",
+    "{group: x, labels: ubuntu-latest}",
+    "${{ vars.RUNNER }}",
+    "",
+  ])("refuses the runner '%s'", (runsOn) => {
+    expect(checkWorkflow("a.yml", wf("  push:", runsOn))).toHaveLength(1);
   });
 
   test("holds a reusable workflow's runs-on input to the same rule", () => {
     expect(checkWorkflow("a.yml", call("      paths: src"))).toEqual([]);
-    expect(checkWorkflow("a.yml", call("      runs-on: proxmox"))).toHaveLength(1);
+    expect(checkWorkflow("a.yml", call("      runs-on: ubuntu-latest"))).toEqual([]);
+    expect(checkWorkflow("a.yml", call("      runs-on: gpu"))).toHaveLength(1);
+    expect(checkWorkflow("a.yml", call("      runs-on: '[\"self-hosted\"]'"))).toHaveLength(1);
   });
 
   test.each(["pull_request_target", "workflow_run", "issue_comment", "pull_request_review_comment"])("refuses the %s trigger", (trigger) => {

@@ -70,7 +70,10 @@ of it into `apps/site/.sources/` (gitignored) before every build.
 `.github/workflows/facts-pin.yml` moves the facts pins the same way: every hour, for each product whose
 `FACTS.md` has changed on its main, it moves that product's pin, all of them in one pull request, gates it,
 merges it when green and starts the deploy. A `FACTS.md` that drops a claim the site still makes turns the
-gate red, and the pull request stays open with the failure in its body. Run it by hand with
+gate red, and the pull request stays open with the failure in its body. A product that cannot be read is
+skipped: the others still move, merge and deploy, and the job ends red naming it. The gate downloads every
+product's pinned `FACTS.md`, so a product whose files are gone too still turns it red. When every product was read
+and none moved, a facts pull request still open is closed and its branch deleted. Run it by hand with
 `gh workflow run facts-pin.yml`.
 
 ## Check
@@ -107,7 +110,7 @@ reached), and the theme toggle, the docs search, the storybook, the hero's motio
 menu work. How a page looks is the visual check's, never a spec's: no style, class, geometry, pixel or
 screenshot assertion goes in `apps/site/e2e/`. The one exception is the `pixelslash-*` specs, and only for
 what they measure today: section headings a step below the title, full and level card rows, no near
-empty docs card and no section with a bare right side, the pricing plan above the fold, the `--upload` flag on one line, one filled hero action, the hero's
+empty docs card and no section with a bare right side, the centred heroes on one centre line, the pricing plan above the fold, the `--upload` flag on one line, one filled hero action, the hero's
 actions on one row and the demo's chips in their bar below the shot on a phone (their text 14px or more), and
 the accent's contrast and the inks on the docs landing and pricing. Each reading of a computed style or a
 bounding box carries a lint disable that says why.

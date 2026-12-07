@@ -5,7 +5,8 @@ import { open } from "./ready.ts";
  * The PixelSlash pages leave no dead space at 1440 wide, in both themes: every row of a card grid
  * reaches the grid's end (no card alone at half or a third of the width, no row two thirds full),
  * the cards in one row end level, no docs group card is near empty, and no home section's words
- * lean to its left leaving the right side bare. Where things sit is what this spec
+ * lean to its left leaving the right side bare. The centred heroes, the suite home's and a tool home's
+ * too, keep one centre line. Where things sit is what this spec
  * checks, so it measures boxes; how they look stays the visual check's.
  */
 
@@ -17,6 +18,19 @@ const GRIDS = [
   // Each docs group is its heading over its card; the card alone is measured.
   { path: "/pixelslash/docs", grid: "[data-testid=docs-index]", card: "[data-testid=docs-group-card]" },
 ] as const;
+
+/** Pages with a centred hero, and how many lockups, paragraphs and buttons each hero has. */
+const HEROES = [
+  { path: "/pixelslash", lockups: 1, paragraphs: 3, buttons: 3 },
+  { path: "/", lockups: 0, paragraphs: 1, buttons: 2 },
+  { path: "/flakeslash", lockups: 1, paragraphs: 3, buttons: 3 },
+] as const;
+
+/** A hero's words: they have no role of their own, so the kit's attribute names them. */
+const HERO_TEXT = "[data-hero-text]";
+
+/** How far apart the centres of a hero's parts may be, in CSS pixels. */
+const OFF_CENTRE = 1;
 
 /** How much wider a section's bare right side may be than its left, as a share of its width. */
 const LEAN = 0.25;
@@ -68,6 +82,16 @@ async function ink(region: Locator): Promise<{ left: number; right: number }> {
     }
     const seen = drawn.filter((rect) => rect.width > 1 && rect.height > 1);
     return { left: Math.min(...seen.map((r) => r.left)), right: Math.max(...seen.map((r) => r.right)) };
+  });
+}
+
+/** The middle of the lines `block` draws: its text and the boxes set in it (a pill), never its own box. */
+async function lineCentre(block: Locator): Promise<number> {
+  return block.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const drawn = [...range.getClientRects()].filter((rect) => rect.width > 1 && rect.height > 1);
+    return (Math.min(...drawn.map((r) => r.left)) + Math.max(...drawn.map((r) => r.right))) / 2;
   });
 }
 
@@ -135,6 +159,24 @@ for (const theme of THEMES) {
         expect(inks[at]?.right ?? 0).toBeGreaterThan(card.x + card.width / 2);
       });
     });
+
+    for (const { path, lockups, paragraphs, buttons } of HEROES) {
+      test(`the hero on ${path} keeps one centre line`, async ({ page }) => {
+        await open(page, path);
+        const hero = page.locator(HERO_TEXT);
+        // The lockup is the tool's mark and name in a plain box, with no role to find it by.
+        const lockup = await boxes(hero.getByTestId("lockup"));
+        const lines = await hero.getByRole("paragraph").all();
+        const actions = await boxes(hero.getByRole("link"));
+        expect([lockup.length, lines.length, actions.length]).toEqual([lockups, paragraphs, buttons]);
+        const centres = [
+          ...lockup.map((b) => b.x + b.width / 2),
+          ...(await Promise.all([hero.getByRole("heading", { level: 1 }), ...lines].map(lineCentre))),
+          (Math.min(...actions.map((b) => b.x)) + Math.max(...actions.map(right))) / 2,
+        ];
+        expect(Math.max(...centres) - Math.min(...centres), centres.join(", ")).toBeLessThanOrEqual(OFF_CENTRE);
+      });
+    }
 
     test("no section on /pixelslash leans left with its right side bare", async ({ page }) => {
       await open(page, "/pixelslash");

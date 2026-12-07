@@ -23,6 +23,7 @@ import { Fragment, type ReactNode } from "react";
 import { decode, marked, plainText, slugger, stripTicketIds } from "#/pixelslash/doc/doc-text";
 import { resolveHref, resolveImageSrc } from "#/pixelslash/doc/resolve-links";
 import { withKeys } from "#/shell/keys";
+import { flagsKept } from "#/shell/rich-text";
 
 /*
  * A PixelSlash repository document (docs/cli.md, SECURITY.md, ...) rendered as React at build
@@ -98,7 +99,7 @@ function InlineToken({ token, doc }: { token: MarkedToken; doc: Doc }): ReactNod
       // A long path in prose would push a phone's page sideways; let it break anywhere.
       return (
         <span className="[overflow-wrap:anywhere]">
-          <Code>{decode(token.text)}</Code>
+          <Code>{flagsKept(decode(token.text))}</Code>
         </span>
       );
     case "link":
@@ -112,10 +113,10 @@ function InlineToken({ token, doc }: { token: MarkedToken; doc: Doc }): ReactNod
   }
 }
 
-/** Text, an escape and inline HTML (`<name>` in prose is literal text). */
+/** Text, an escape and inline HTML (`<name>` in prose is literal text), each CLI flag kept on one line. */
 function inlineText(token: MarkedToken, doc: Doc): ReactNode {
   if (token.type === "text" && token.tokens) return <Inline tokens={token.tokens} doc={doc} />;
-  return "text" in token ? decode(token.text) : null;
+  return "text" in token ? flagsKept(decode(token.text)) : null;
 }
 
 const LANGUAGES: readonly CodeLanguage[] = ["tsx", "ts", "json", "bash", "css"];

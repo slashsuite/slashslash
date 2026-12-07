@@ -69,6 +69,15 @@ const ORDER = (tool: Tool): string[] => [
 /** The tools whose home shows a command on every feature, a lead on every step and a command in the hero. */
 const WITH_COMMANDS = [TOOLS.flakeslash, TOOLS.toggleslash, TOOLS.taskslash] as const satisfies readonly Tool[];
 
+/** The tools with something planned, each with its planned section. */
+const PLANNING = Object.values(TOOLS).flatMap(({ key, planned }: Tool) => (planned === undefined ? [] : [{ key, planned }]));
+
+test.each(PLANNING)("/$key lists what is planned under the planned heading, after what works today", ({ key, planned }) => {
+  const section = text(between(read(`${key}.html`), "planned", "docs"));
+  expect(section).toContain(planned.lead);
+  for (const item of planned.items) expect(section).toContain(item.text);
+});
+
 describe.each(Object.values(TOOLS))("/$key", (tool: Tool) => {
   const html = read(`${tool.key}.html`);
 
@@ -94,12 +103,6 @@ describe.each(Object.values(TOOLS))("/$key", (tool: Tool) => {
     const at = ORDER(tool).map((id) => html.indexOf(`id="${id}"`));
     expect(at.every((i) => i >= 0)).toBe(true);
     expect(at.toSorted((a, b) => a - b)).toEqual(at);
-  });
-
-  test("lists anything planned under the planned heading, after what works today", () => {
-    const planned = text(between(html, "planned", "docs"));
-    const words = tool.planned === undefined ? [] : [tool.planned.lead, ...tool.planned.items.map((item) => item.text)];
-    for (const word of words) expect(planned).toContain(word);
   });
 
   test("links the docs in the tool's repository, and the repository from the hero", () => {

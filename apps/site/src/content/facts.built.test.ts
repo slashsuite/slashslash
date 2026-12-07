@@ -154,9 +154,6 @@ describe("the facts files", () => {
 
   test("a file of another shape fails, naming the product and the line", () => {
     const good = readFileSync(resolve(SITE, ".sources/facts/taskslash.md"), "utf8");
-    expect(() => parseFacts("taskslash", good.replace("## Planned", "## Later"))).toThrow(
-      /^taskslash FACTS\.md line \d+: expected the heading "## Planned" or "## Licence", found "## Later"$/,
-    );
     expect(() => parseFacts("taskslash", good.replace("- `run-command`:", "- run-command:"))).toThrow(/^taskslash FACTS\.md line \d+: expected a fact line/);
   });
 
@@ -171,6 +168,9 @@ describe("the facts files", () => {
     expect([...facts.today.keys(), ...facts.whereItRuns.keys()]).toEqual(["queue", "linux"]);
     expect(facts.licence).toBe("MIT.");
 
+    expect(() => parseFacts("taskslash", factsFile(what, today, "## Later\n\n- `pool`: a pool.", licence, where))).toThrow(
+      /^taskslash FACTS\.md line 13: expected the heading "## Planned" or "## Licence", found "## Later"$/,
+    );
     expect(() => parseFacts("taskslash", factsFile(what, today, where))).toThrow(
       /^taskslash FACTS\.md line 13: expected the heading "## Planned" or "## Licence", found "## Where it runs"$/,
     );

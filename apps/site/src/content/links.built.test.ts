@@ -89,6 +89,29 @@ function deadLinks(): string[] {
   );
 }
 
+/** Whether an internal src names a file in dist/. */
+function served(src: string): boolean {
+  const path = decode(src.split(/[?#]/, 1)[0] ?? "");
+  return path !== undefined && (statSync(resolve(DIST, path.slice(1)), { throwIfNoEntry: false })?.isFile() ?? false);
+}
+
+/**
+ * Every internal src on a player (video, audio, source, track) that names no file in dist/, as `<page> <src>`. The
+ * UISlash previews are read too: they are inert to a reader, but the browser still loads their media.
+ */
+function deadMedia(): string[] {
+  return pages().flatMap((page) =>
+    [...html(page).matchAll(/<(?:video|audio|source|track)\b[^>]*>/g)]
+      .flatMap(([tag]) => attrs(tag, "src"))
+      .filter((src) => isInternal(src) && !served(src))
+      .map((src) => `${page} ${src}`),
+  );
+}
+
+test("every internal src on a player on every built page names a file", () => {
+  expect(deadMedia()).toEqual([]);
+});
+
 describe("internal links", () => {
   test("every internal href and #anchor on every built page resolves", () => {
     expect(deadLinks().filter((link) => !EXCEPTIONS.has(link))).toEqual([]);

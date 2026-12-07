@@ -53,13 +53,16 @@ const KEY_VARIABLE: Record<Tool["key"], string | undefined> = {
   omnislash: undefined,
 };
 
+/** The section after try it: planned, or docs for a tool with nothing planned. */
+const afterTryIt = (tool: Tool): string => (tool.planned === undefined ? "docs" : "planned");
+
 const ORDER = (tool: Tool): string[] => [
   tool.key,
   ...(tool.proof === undefined ? [] : ["proof"]),
   "works-today",
   ...(tool.compared === undefined ? [] : ["compared"]),
   "try-it",
-  "planned",
+  ...(tool.planned === undefined ? [] : ["planned"]),
   "docs",
 ];
 
@@ -87,16 +90,16 @@ describe.each(Object.values(TOOLS))("/$key", (tool: Tool) => {
     expect(h1s).toEqual([promiseOf(tool)]);
   });
 
-  test("keeps the sections in order: what it is, today, any comparison, try it, planned, docs", () => {
+  test("keeps the sections in order: what it is, today, any comparison, try it, anything planned, docs", () => {
     const at = ORDER(tool).map((id) => html.indexOf(`id="${id}"`));
     expect(at.every((i) => i >= 0)).toBe(true);
     expect(at.toSorted((a, b) => a - b)).toEqual(at);
   });
 
-  test("lists what is planned under the planned heading, after what works today", () => {
+  test("lists anything planned under the planned heading, after what works today", () => {
     const planned = text(between(html, "planned", "docs"));
-    expect(planned).toContain(tool.planned.lead);
-    for (const item of tool.planned.items) expect(planned).toContain(item.text);
+    const words = tool.planned === undefined ? [] : [tool.planned.lead, ...tool.planned.items.map((item) => item.text)];
+    for (const word of words) expect(planned).toContain(word);
   });
 
   test("links the docs in the tool's repository, and the repository from the hero", () => {
@@ -121,7 +124,7 @@ describe.each(Object.values(TOOLS))("/$key", (tool: Tool) => {
   });
 
   test("sets the access key in a step of its own, never to a literal placeholder", () => {
-    const lines = text(between(html, "try-it", "planned"));
+    const lines = text(between(html, "try-it", afterTryIt(tool)));
     expect(lines).not.toContain("=...");
     const variable = KEY_VARIABLE[tool.key];
     const steps = variable === undefined ? [] : [`export ${variable}=<your key>`];
@@ -138,7 +141,7 @@ describe.each(WITH_COMMANDS)("/$key, with a command on every feature", (tool: To
       expect(today).toContain(feature.command);
       expect(today).toContain(feature.text.text.replaceAll("`", ""));
     }
-    const tryIt = text(between(html, "try-it", "planned"));
+    const tryIt = text(between(html, "try-it", afterTryIt(tool)));
     expect(tryIt).toContain(tool.tryIt.lead.text);
     for (const step of tool.tryIt.steps) {
       expect(tryIt).toContain(step.lead);
@@ -263,9 +266,9 @@ describe("/omnislash, the approved copy", () => {
 
   test("Try it: the lead, the clone-and-run block with a copy button, then the sentences after it", () => {
     expect(heading("try-it")).toBe("Try it");
-    const section = between(html, "try-it", "planned");
+    const section = between(html, "try-it", "docs");
     const words = prose(section);
-    const lead = "OmniSlash runs from a fresh clone on Linux with Bun 1.4.2:";
+    const lead = "OmniSlash runs from a fresh clone on Linux with Bun 1.4.5:";
     const after =
       "The last command prints the command reference. Postgres is the default store and needs a connection URL. To try it without Postgres, set OMNISLASH_STORE=sqlite, OMNISLASH_DB_CREATE=1 and OMNISLASH_DB to a new path, then add and list work items in that file. Dispatching a builder requires T3 Code.";
     expect(words).toContain(lead);
@@ -289,11 +292,11 @@ describe("/omnislash, the approved copy", () => {
     ]);
   });
 
-  test("Planned: its heading, its lead and the two items", () => {
-    expect(heading("planned")).toBe("Planned");
-    expect(prose(between(html, "planned", "docs"))).toContain(
-      "Planned These are planned, not built. Conflict checks between builders working in parallel. A team server with per-user access.",
-    );
+  test("has no Planned section, since its facts file plans nothing", () => {
+    expect(html).not.toContain('id="planned"');
+    const headings = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => text(m[1] ?? ""));
+    expect(headings).toContain("Try it");
+    expect(headings.filter((title) => /planned/i.test(title))).toEqual([]);
   });
 });
 

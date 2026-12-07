@@ -87,7 +87,8 @@ describe("the shell on the 404 page", () => {
     expect(licences).toEqual([
       `${licenceOf("omnislash")}: OmniSlash`,
       `${licenceOf("uislash")}: UISlash, TaskSlash`,
-      `${licenceOf("flakeslash")}: FlakeSlash, PixelSlash, ToggleSlash`,
+      `${licenceOf("flakeslash")}: FlakeSlash, ToggleSlash`,
+      `${licenceOf("pixelslash")}: PixelSlash`,
     ]);
   });
 

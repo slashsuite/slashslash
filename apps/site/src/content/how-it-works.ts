@@ -153,7 +153,7 @@ export const STATUS: {
     {
       bold: "PixelSlash",
       line: {
-        text: "PixelSlash, alpha, version 0.8. Installs from npm. The review app is hosted at pixelslash.dev, or you run it yourself.",
+        text: "PixelSlash, alpha, version 0.11. Installs from npm. The review app is hosted at pixelslash.dev, or you run it yourself.",
         facts: ["pixelslash/what-it-is", "pixelslash/npm-cli", "pixelslash/hosted-review-app", "pixelslash/self-host-docker"],
       },
     },
@@ -182,13 +182,6 @@ export const STATUS: {
   nextTitle: "Next",
   nextIntro: "These are planned, with no dates.",
   planned: [
-    {
-      bold: "OmniSlash:",
-      line: {
-        text: "OmniSlash: a team server where each person has their own access.",
-        facts: ["omnislash/team-server"],
-      },
-    },
     {
       bold: "TaskSlash:",
       line: {

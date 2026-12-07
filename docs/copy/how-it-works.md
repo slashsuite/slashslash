@@ -30,7 +30,7 @@ One headline, the same in the h1, the footer and the share card. Its job: tell P
 3. **Meet the team.** Five cards: Muse, Architect, Builder, Reviewer, Sentinel. One line each on what they do. Facts: OmniSlash `role-skills`, `role-state-machine`; role.ts persona labels. No Checker card.
 4. **Where you stay in control.** The moments the flow stops for you: confirm the idea, answer a planning question, answer a builder, the merge call on anything a builder marks as needing you, PixelSlash accept or reject, and any message sent outside. Facts: docs/role-state-machine.md section 3; OmniSlash `handoff-pixelslash-owed`.
 5. **Five stages.** Idea, plan, build, ship, done, with the Slash products behind each and a link to each product page. Facts: OmniSlash `role-state-machine` (stages), `dashboard-machine`; each product's "What it is".
-6. **Running today and next.** Today: what is in each FACTS.md "Today". Next: OmniSlash `team-server`; TaskSlash `machine-pool`, `ci-runners`; ToggleSlash `progressive-rollouts`, `user-accounts-and-roles`; FlakeSlash `pr-check`. Every product is alpha; say so.
+6. **Running today and next.** Today: what is in each FACTS.md "Today". Next: TaskSlash `machine-pool`, `ci-runners`; ToggleSlash `progressive-rollouts`, `user-accounts-and-roles`; FlakeSlash `pr-check`. Every product is alpha; say so.
 7. **Close.** The headline again and one call to action to the product pages.
 
 ## Facts and decisions log
@@ -143,7 +143,7 @@ Every product here is alpha. It runs today, and any of it may change.
 
 - **OmniSlash**, alpha. A command line tool that runs from a checkout of its public source, with a dashboard whose Machine page places every live ticket on the flow.
 - **TaskSlash**, alpha, version 0.1.0. Runs on Linux. There is no installable release yet; you build it from source.
-- **PixelSlash**, alpha, version 0.8. Installs from npm. The review app is hosted at pixelslash.dev, or you run it yourself.
+- **PixelSlash**, alpha, version 0.11. Installs from npm. The review app is hosted at pixelslash.dev, or you run it yourself.
 - **UISlash**, alpha, every package at version 0.x. Installs from npm, with its docs at hack-cove.com/ui.
 - **FlakeSlash**, alpha, version 0.1.0. Its dashboard is hosted at flakeslash.slashslash.build. The command line tool runs from a checkout.
 - **ToggleSlash**, alpha, version 0.2.0. You run the server yourself. There is no public hosted service.
@@ -152,7 +152,6 @@ Every product here is alpha. It runs today, and any of it may change.
 
 These are planned, with no dates.
 
-- **OmniSlash:** a team server where each person has their own access.
 - **TaskSlash:** scheduling across a pool of machines, and for the automated checks that run on each change.
 - **ToggleSlash:** rollouts that raise the share of users in automatic steps, and user accounts and roles so a team stops sharing one admin token.
 - **FlakeSlash:** one check on each pull request that links to its dashboard and never blocks.

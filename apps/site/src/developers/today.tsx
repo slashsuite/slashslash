@@ -96,7 +96,7 @@ export const TODAY: {
     },
     {
       id: "omnislash",
-      title: "OmniSlash (Linux, from checkout with Bun 1.4.2)",
+      title: "OmniSlash (Linux, from checkout with Bun 1.4.5)",
       commands: [`git clone ${OMNISLASH_REPO_URL}`, "cd omnislash && bun install", "bun apps/cli/src/index.ts --help"],
       note: {
         text: "Tracks tickets, leases and agent dispatches. Uses Postgres by default, or SQLite with OMNISLASH_STORE=sqlite. Builder dispatch requires T3 Code.",

@@ -35,10 +35,11 @@ export type Tool = {
   tryOn?: string;
   /** The try-it section: its lead, one copy block per step, and an optional paragraph after the blocks. */
   tryIt: { lead: Claim; steps: readonly TryStep[]; after?: Claim };
-  planned: { lead: string; items: readonly Claim[] };
+  /** What is planned. A tool with nothing planned has none, and its page shows no Planned section. */
+  planned?: { lead: string; items: readonly Claim[] };
   links: readonly { label: string; href: string }[];
   /** The section headings, where a tool's copy names its own; the rest keep the defaults ToolHome sets. */
-  headings?: { today?: string; planned?: string };
+  headings?: { today?: string };
   /** A comparison with other tools, between what works today and what is planned. */
   compared?: { title: string; text: Claim };
   /** False when the hero shows no command; string to override the default last command in tryIt. */
@@ -108,12 +109,8 @@ export const TOOLS = {
     repo: OMNISLASH_REPO_URL,
     today: omnislash.HOW_A_TICKET_MOVES,
     tryIt: omnislash.TRY_IT,
-    planned: { lead: omnislash.PLANNED_LEAD, items: omnislash.PLANNED },
     links: omnislash.LINKS,
-    headings: {
-      today: omnislash.HOW_A_TICKET_MOVES_TITLE,
-      planned: omnislash.PLANNED_TITLE,
-    },
+    headings: { today: omnislash.HOW_A_TICKET_MOVES_TITLE },
     compared: omnislash.AGAINST,
     heroCode: false,
   },

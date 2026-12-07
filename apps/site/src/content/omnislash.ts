@@ -115,22 +115,10 @@ export const AGAINST: { title: string; text: Claim } = {
   },
 };
 
-export const PLANNED_TITLE = "Planned";
-export const PLANNED_LEAD = "These are planned, not built.";
-
-/** Planned, each item in the facts file's Planned list. */
-export const PLANNED: readonly Claim[] = [
-  {
-    text: "Conflict checks between builders working in parallel.",
-    facts: ["omnislash/parallel-conflict-checks"],
-  },
-  { text: "A team server with per-user access.", facts: ["omnislash/team-server"] },
-];
-
 /** Try it: the lead, the clone and run commands in one block, and what comes after them. */
 export const TRY_IT: { lead: Claim; steps: readonly TryStep[]; after: Claim } = {
   lead: {
-    text: "OmniSlash runs from a fresh clone on Linux with Bun 1.4.2:",
+    text: "OmniSlash runs from a fresh clone on Linux with Bun 1.4.5:",
     facts: ["omnislash/checkout-linux"],
   },
   steps: [

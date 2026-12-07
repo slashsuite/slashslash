@@ -75,8 +75,8 @@ export const PIPELINE: { title: string; lead: string; stages: readonly PipelineS
         {
           tool: "OmniSlash",
           does: {
-            text: "Refuses to start an agent on a ticket until it has a written breakdown, acceptance criteria and a recorded sign-off, unless you explicitly override it with a reason. Planned: conflict checks between coding agents working in parallel.",
-            facts: ["omnislash/drilled-ticket-gate", "omnislash/parallel-conflict-checks"],
+            text: "Refuses to start an agent on a ticket until it has a written breakdown, acceptance criteria and a recorded sign-off, unless you explicitly override it with a reason.",
+            facts: ["omnislash/drilled-ticket-gate"],
           },
         },
       ],

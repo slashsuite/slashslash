@@ -5,6 +5,7 @@
  *
  * A FACTS.md has a fixed shape: a `# <Name> facts` title, a `Checked against ...` line, then the sections
  * What it is (a paragraph), Today, Planned, Licence and Where it runs, each fact a line `` - `id`: text ``.
+ * Planned may be left out, which means nothing is planned.
  * A file of any other shape fails the build, naming the product and the line.
  */
 import flakeslashSource from "@facts/flakeslash.md?raw";
@@ -55,7 +56,8 @@ type Reading = {
   section: SectionName | undefined;
   what: string[];
   lists: Record<ListName, Map<string, string>>;
-  seen: SectionName[];
+  /** The index in SECTIONS of the section after the current one. */
+  next: number;
 };
 
 function isListName(name: SectionName): name is ListName {
@@ -76,16 +78,23 @@ function readPreamble(reading: Reading, n: number, line: string): boolean {
   return true;
 }
 
+/** The sections a heading may open from an index in SECTIONS: that one, and the one after it when that one is Planned. */
+function nextSections(next: number): readonly SectionName[] {
+  return SECTIONS.slice(next, SECTIONS[next] === "Planned" ? next + 2 : next + 1);
+}
+
 /** A `## ` heading, which must be the next section in order. True when the line was one. */
 function readHeading(reading: Reading, n: number, line: string): boolean {
   const name = line.match(/^## (.+)$/)?.[1];
   if (name === undefined) return false;
-  const expected = SECTIONS[reading.seen.length];
-  if (expected === undefined || name !== expected) {
-    return reading.fail(n, `expected the heading "## ${expected ?? "(none)"}", found "${line}"`);
+  const expected = nextSections(reading.next);
+  const section = expected.find((candidate) => candidate === name);
+  if (section === undefined) {
+    const headings = expected.map((candidate) => `"## ${candidate}"`).join(" or ");
+    return reading.fail(n, `expected ${headings === "" ? "no more headings" : `the heading ${headings}`}, found "${line}"`);
   }
-  reading.seen.push(expected);
-  reading.section = expected;
+  reading.next = SECTIONS.indexOf(section) + 1;
+  reading.section = section;
   return true;
 }
 
@@ -115,7 +124,7 @@ export function parseFacts(product: FactsProduct, source: string): Facts {
     section: undefined,
     what: [],
     lists: { Today: new Map(), Planned: new Map(), Licence: new Map(), "Where it runs": new Map() },
-    seen: [],
+    next: 0,
   };
   const lines = source.split("\n");
   for (const [index, raw] of lines.entries()) {
@@ -125,8 +134,9 @@ export function parseFacts(product: FactsProduct, source: string): Facts {
     if (readPreamble(reading, n, line) || readHeading(reading, n, line)) continue;
     readBody(reading, n, line);
   }
-  const { lists, what, seen, fail } = reading;
-  if (seen.length !== SECTIONS.length) fail(lines.length, `missing the section "## ${SECTIONS[seen.length] ?? ""}"`);
+  const { lists, what, next, fail } = reading;
+  const missing = nextSections(next).at(-1);
+  if (missing !== undefined) fail(lines.length, `missing the section "## ${missing}"`);
   if (what.length === 0) fail(lines.length, "the What it is section is empty");
   const licence = lists.Licence.get("licence");
   if (licence === undefined || lists.Licence.size !== 1) {

@@ -70,7 +70,10 @@ of it into `apps/site/.sources/` (gitignored) before every build.
 `.github/workflows/facts-pin.yml` moves the facts pins the same way: every hour, for each product whose
 `FACTS.md` has changed on its main, it moves that product's pin, all of them in one pull request, gates it,
 merges it when green and starts the deploy. A `FACTS.md` that drops a claim the site still makes turns the
-gate red, and the pull request stays open with the failure in its body. Run it by hand with
+gate red, and the pull request stays open with the failure in its body. A product that cannot be read is
+skipped: the others still move, merge and deploy, and the job ends red naming it. The gate downloads every
+product's pinned `FACTS.md`, so a product whose files are gone too still turns it red. When every product was read
+and none moved, a facts pull request still open is closed and its branch deleted. Run it by hand with
 `gh workflow run facts-pin.yml`.
 
 ## Check

@@ -4,9 +4,10 @@
 // Usage: bun scripts/check-workflows.ts <file.yml>...
 //
 // A public repository runs a fork's pull request on our workflows, so:
-//   - no job may run on a self-hosted runner: its `runs-on` must not name `proxmox` or `self-hosted`,
-//     and must not be an expression (an expression could resolve to either); a job that calls a
-//     reusable workflow (`uses:`) is held to the same rule on its `with: runs-on:` input, and
+//   - no job may run on a self-hosted runner: its `runs-on` must be one of GitHub's hosted labels, as a
+//     string or a list of one. Any other label, a runner group or an expression could name a runner of
+//     ours; a job that calls a reusable workflow (`uses:`) is held to the same rule on its
+//     `with: runs-on:` input when it gives one, and
 //   - no workflow may trigger on anything but push, pull_request, workflow_dispatch, workflow_call or
 //     schedule (never pull_request_target, workflow_run, issue_comment or any other trigger a fork can
 //     drive with more than a read-only token).
@@ -27,9 +28,18 @@ function triggers(on: unknown): string[] {
   return [];
 }
 
-function forbiddenRunner(runsOn: unknown): boolean {
-  const text = JSON.stringify(runsOn ?? "");
-  return text.includes("proxmox") || text.includes("self-hosted") || text.includes("${{");
+/** GitHub's hosted labels: the system, `latest` or a version, then the machine (`ubuntu-24.04-arm`). */
+const HOSTED_LABEL = /^(ubuntu|windows|macos)-(latest|\d+(\.\d+)?)(-(arm|intel|large|xlarge))?$/;
+
+function isHosted(runsOn: unknown): boolean {
+  const labels: unknown[] = Array.isArray(runsOn) ? runsOn : [runsOn];
+  const [label] = labels;
+  return labels.length === 1 && typeof label === "string" && HOSTED_LABEL.test(label);
+}
+
+/** Whether `holder` (a job, or its `with:`) gives a `runs-on` that is not a hosted label. */
+function forbiddenRunner(holder: unknown): boolean {
+  return isRecord(holder) && "runs-on" in holder && !isHosted(holder["runs-on"]);
 }
 
 export function checkWorkflow(name: string, text: string): string[] {
@@ -42,9 +52,8 @@ export function checkWorkflow(name: string, text: string): string[] {
   const jobs = isRecord(wf["jobs"]) ? wf["jobs"] : {};
   for (const [id, job] of Object.entries(jobs)) {
     if (!isRecord(job)) continue;
-    const input = isRecord(job["with"]) ? job["with"]["runs-on"] : undefined;
-    if (forbiddenRunner(job["runs-on"]) || forbiddenRunner(input)) {
-      failures.push(`${name}: job ${id} runs on a self-hosted runner or an expression`);
+    if (forbiddenRunner(job) || forbiddenRunner(job["with"])) {
+      failures.push(`${name}: job ${id} does not run on one of GitHub's hosted runner labels`);
     }
   }
   return failures;

@@ -6,6 +6,11 @@ name: Facts pin
 # is green and starts the deploy. A pin whose FACTS.md did not change stays where it is. The products
 # are the keys of facts.sha.json, each fetched from slashsuite/<product>, as fetch-sources.ts does.
 #
+# A product that cannot be read is skipped: the others still move, merge and deploy, and the job ends red
+# naming it. The gate downloads every product's pinned FACTS.md, so a product whose files are gone too
+# still turns it red. When every product was read and none moved, a pull request still open on bot/facts-pin is
+# out of date, so it is closed and its branch deleted.
+#
 # The site's tests hold every product claim to these files, so a FACTS.md that drops a claim the site
 # still makes turns the gate red: the pull request stays open with the failure in its body.
 #
@@ -61,13 +66,18 @@ jobs:
           cp "$PINS" "$RUNNER_TEMP/pins.json"
           : > "$RUNNER_TEMP/moved.md"
           MOVED=()
+          UNREADABLE=()
           for P in "${PRODUCTS[@]}"; do
             REPO="https://github.com/slashsuite/$P"
             OLD=$(jq -r --arg p "$P" '.[$p]' "$PINS")
-            NEW=$(git ls-remote "$REPO" refs/heads/main | cut -f1)
-            if [[ ! $NEW =~ ^[0-9a-f]{40}$ ]]; then
-              echo "::error::could not read $P main: '$NEW'"
+            if [[ ! $OLD =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::$PINS pins $P to '$OLD', not a full commit SHA"
               exit 1
+            fi
+            if ! NEW=$(git ls-remote "$REPO" refs/heads/main | cut -f1) || [[ ! $NEW =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::could not read $P main: '$NEW'"
+              UNREADABLE+=("$P")
+              continue
             fi
             if [ "$OLD" = "$NEW" ]; then
               echo "$P: up to date at $NEW"
@@ -77,8 +87,13 @@ jobs:
             # name as well, so a pin that is no longer on main still compares.
             BARE="$RUNNER_TEMP/$P.git"
             git init -q --bare "$BARE"
-            git -C "$BARE" fetch -q --filter=blob:none "$REPO" refs/heads/main "$OLD"
-            if [ -z "$(git -C "$BARE" diff --name-only --no-renames "$OLD" "$NEW" -- FACTS.md)" ]; then
+            if ! git -C "$BARE" fetch -q --filter=blob:none "$REPO" refs/heads/main "$OLD" ||
+              ! CHANGED=$(git -C "$BARE" diff --name-only --no-renames "$OLD" "$NEW" -- FACTS.md); then
+              echo "::error::could not compare $P $OLD with $NEW"
+              UNREADABLE+=("$P")
+              continue
+            fi
+            if [ -z "$CHANGED" ]; then
               echo "$P: FACTS.md did not change between $OLD and $NEW"
               continue
             fi
@@ -88,6 +103,7 @@ jobs:
             echo "- $P: $REPO/compare/$OLD...$NEW" >> "$RUNNER_TEMP/moved.md"
             MOVED+=("$P ${NEW:0:7}")
           done
+          echo "unreadable=${UNREADABLE[*]}" >> "$GITHUB_OUTPUT"
           if [ "${#MOVED[@]}" -eq 0 ]; then
             echo "facts pin: no FACTS.md changed"
             echo "bump=false" >> "$GITHUB_OUTPUT"
@@ -98,6 +114,20 @@ jobs:
             echo "bump=true"
             echo "moved=${LIST%, }"
           } >> "$GITHUB_OUTPUT"
+
+      # With a product unreadable the pull request stays: it may hold that product's move.
+      - name: Close an out of date pull request
+        if: steps.check.outputs.bump == 'false' && steps.check.outputs.unreadable == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # --head matches a fork's branch of the same name too; only this repository's own is the bot's.
+          PR=$(gh pr list --head "$BRANCH" --base main --state open --json number,isCrossRepository \
+            --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')
+          if [ -n "$PR" ]; then
+            gh pr close "$PR" --delete-branch --comment "Every facts pin on main is up to date, so there is nothing left to move."
+          fi
 
       - name: Bump the pins
         id: bump
@@ -189,3 +219,12 @@ jobs:
             echo '```'
           } > "$RUNNER_TEMP/failed.md"
           gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/failed.md"
+
+      # Last, so the products that could be read have moved, merged and deployed by now.
+      - name: Fail on an unreadable product
+        if: always() && steps.check.outputs.unreadable != ''
+        env:
+          UNREADABLE: ${{ steps.check.outputs.unreadable }}
+        run: |
+          echo "::error::could not read: $UNREADABLE"
+          exit 1

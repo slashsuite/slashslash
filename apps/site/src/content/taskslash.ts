@@ -156,10 +156,6 @@ export const TRY_IT: { lead: Claim; steps: readonly TryStep[] } = {
 /** Planned, all items from taskslash/FACTS.md. */
 export const PLANNED: readonly Claim[] = [
   {
-    text: "Filter plugins that rewrite a job's output on its way to the log and terminal, such as secret redaction.",
-    facts: ["taskslash/filter-plugins"],
-  },
-  {
     text: "Scheduling across a pool of machines.",
     facts: ["taskslash/machine-pool"],
   },

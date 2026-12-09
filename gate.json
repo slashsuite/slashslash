@@ -1,0 +1,46 @@
+{
+  "steps": [
+    {
+      "name": "workflows",
+      "run": "bun scripts/check-workflows.ts .github/workflows/*.yml"
+    },
+    {
+      "name": "install",
+      "run": "bun install --frozen-lockfile"
+    },
+    {
+      "name": "audit",
+      "run": "bun run audit"
+    },
+    {
+      "name": "moon",
+      "run": "bunx moon run --concurrency 3 :lint :typecheck :build :test",
+      "env": {
+        "MOON_BASE": "origin/main"
+      }
+    },
+    {
+      "name": "knip",
+      "run": "bunx knip"
+    },
+    {
+      "name": "format",
+      "run": "bun run format:check"
+    },
+    {
+      "name": "dashes",
+      "run": "bun scripts/check-dashes.ts"
+    },
+    {
+      "name": "browser",
+      "run": "cd apps/site && bunx playwright install chromium-headless-shell"
+    },
+    {
+      "name": "e2e",
+      "run": "bunx moon run site:e2e",
+      "env": {
+        "MOON_BASE": "origin/main"
+      }
+    }
+  ]
+}

@@ -20,6 +20,12 @@ tasks:
   # The pure rules check-slop.ts uses, such as the font-size rule in font-size.ts.
   test:
     script: "bun test scripts"
+    # gate.test.ts reads these root files.
+    inputs:
+      - "**/*"
+      - "/gate.json"
+      - "/.github/workflows/ci.yml"
+      - "/.github/actions/playwright/action.yml"
     options:
       runFromWorkspaceRoot: true
   # The personas check runs here too, so a typecheck on its own cannot pass a bad persona file.

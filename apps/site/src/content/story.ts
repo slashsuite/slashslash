@@ -151,7 +151,7 @@ export const PIPELINE: { title: string; lead: string; stages: readonly PipelineS
         {
           tool: "OmniSlash",
           does: {
-            text: "Hands the pull request to a separate review agent (never the one that wrote the code) for read-only code review across multiple AI models, CI monitoring and merge.",
+            text: "Hands the pull request to a separate review agent (never the one that wrote the code) for read-only code review, CI monitoring and merge.",
             facts: ["omnislash/role-delivery", "omnislash/review-merge-skills"],
           },
         },

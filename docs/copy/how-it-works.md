@@ -108,7 +108,7 @@ The day ends, and you see what shipped today, your saved basket with it.
 
 **Reviewer.** Reads the brief before the build and the change after it, presumes every changed line is wrong, and never edits.
 
-**Sentinel.** One per team. Reads every builder's handoff from one inbox, checks the work for itself, then merges and ships it. A team with no Sentinel has its Architect do this.
+**Sentinel.** One per team. Reads every builder's handoff from one inbox, checks the work for itself, then merges and ships it.
 
 #### Where you stay in control
 
@@ -121,7 +121,7 @@ The agents do the shaping, building and checking. These are the moments the work
 - **What changed on screen.** You accept or reject each change in PixelSlash. A review you have not done yet does not hold up the handoff. A failed one stops it.
 - **Anything sent outside.** Nothing goes to anyone outside without you.
 
-On the dashboard, the Machine page draws the whole flow, tags every step that needs a person, and counts how many are waiting on one.
+On the dashboard, the Overview page draws the whole flow, tags every step that needs a person, and counts how many are waiting on one.
 
 #### Five stages
 

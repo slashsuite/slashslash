@@ -63,7 +63,7 @@ export const ROLES: { title: string; items: readonly TeamRole[] } = {
       image: "/how-it-works/sentinel.webp",
       alt: "Illustration of the sentinel: a gatekeeper in a blue coat and orange scarf holding a glowing lantern and magnifying glass beside a stone gatehouse, inspecting parcels on a bridge.",
       summary: {
-        text: "One per team. Reads every builder's handoff from one inbox, checks the work for itself, then merges and ships it. A team with no Sentinel has its Architect do this.",
+        text: "One per team. Reads every builder's handoff from one inbox, checks the work for itself, then merges and ships it.",
         facts: ["omnislash/role-skills", "omnislash/role-inbox", "omnislash/role-delivery"],
       },
     },

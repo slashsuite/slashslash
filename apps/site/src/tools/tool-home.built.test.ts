@@ -239,7 +239,7 @@ describe("/omnislash, the approved copy", () => {
       [
         "A gated merge",
         "ob-skeptical-review",
-        "The builder opens the pull request and stops. Another role runs read-only skeptical reviewers across models (defaulting to Neon and Opus) that presume every changed line is wrong, watches the pull request, and merges it.",
+        "The builder opens the pull request and stops. Another role runs read-only skeptical reviewers that presume every changed line is wrong, watches the pull request, and merges it.",
       ],
     ];
     for (const [title, command, body] of steps) {

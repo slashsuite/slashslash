@@ -54,7 +54,7 @@ const HOME = {
     "Will compare JavaScript bundle sizes between commits locally, track dependencies for vulnerabilities that actually reach your code, and cut Conventional Commit releases on command.",
     "Reviewed",
     "A separate reviewer checks the pull request before merge, and reviewers see every visual change.",
-    "Hands the pull request to a separate review agent (never the one that wrote the code) for read-only code review across multiple AI models, CI monitoring and merge.",
+    "Hands the pull request to a separate review agent (never the one that wrote the code) for read-only code review, CI monitoring and merge.",
     "Compares page shots between your main branch and your pull request with a Rust WebAssembly perceptual diff that ignores anti-aliasing, noise and sub-pixel shifts. Reviewers accept or reject changes in the review app, and coding agents can read builds through its MCP server.",
     "Released",
     "Code ships behind a flag, rolled out to some users first and turned off without a redeploy.",

@@ -101,7 +101,7 @@ export const HOW_A_TICKET_MOVES: readonly Step[] = [
     title: "A gated merge",
     command: "ob-skeptical-review",
     text: {
-      text: "The builder opens the pull request and stops. Another role runs read-only skeptical reviewers across models (defaulting to Neon and Opus) that presume every changed line is wrong, watches the pull request, and merges it.",
+      text: "The builder opens the pull request and stops. Another role runs read-only skeptical reviewers that presume every changed line is wrong, watches the pull request, and merges it.",
       facts: ["omnislash/review-merge-skills"],
     },
   },

@@ -75,8 +75,8 @@ export const CONTROL: {
     },
   ],
   after: {
-    text: "On the dashboard, the Machine page draws the whole flow, tags every step that needs a person, and counts how many are waiting on one.",
-    facts: ["omnislash/dashboard-machine"],
+    text: "On the dashboard, the Overview page draws the whole flow, tags every step that needs a person, and counts how many are waiting on one.",
+    facts: ["omnislash/dashboard-machine", "omnislash/dashboard-overview"],
   },
 };
 

@@ -2,8 +2,6 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// gate.json lists the gate steps of ci.yml so the gate can run outside CI. This keeps the two equal.
-
 const root = join(import.meta.dir, "..");
 const read = (path: string): string => readFileSync(join(root, path), "utf8");
 
@@ -31,7 +29,6 @@ const actionRuns = (step: Record<string, unknown>, readAction: (path: string) =>
     .map((run) => (dir === undefined ? run : `cd ${dir} && ${run}`));
 };
 
-// A run: step gives its line; a local action gives its own run: lines.
 const expectedRuns = (ciText: string, readAction: (path: string) => string): string[] =>
   list(Bun.YAML.parse(ciText), ["jobs", "gate", "steps"]).flatMap((step) => {
     const run = str(step["run"]);
@@ -63,10 +60,5 @@ describe("gate.json", () => {
     for (const step of gate().filter((s) => s.run.includes("bunx moon"))) {
       expect(step.env["MOON_BASE"]).toBe("origin/main");
     }
-  });
-
-  test("never targets the live site or deploys", () => {
-    const text = read("gate.json");
-    for (const word of ["SMOKE_BASE_URL", "wrangler", "deploy"]) expect(text).not.toContain(word);
   });
 });

@@ -22,13 +22,15 @@ and a change is green when all of them pass **from the worktree**:
 bun scripts/check-workflows.ts .github/workflows/*.yml   # no trigger a fork can abuse, no self-hosted runner
 bun install --frozen-lockfile     # a fresh worktree has no node_modules
 bun run audit                     # bun audit: npm advisories for every installed package
-bun run typecheck                 # moon run :typecheck (astro check, tsc strict)
-bun run lint                      # moon run :lint, then check-dashes, then knip
+MOON_BASE=origin/main bunx moon run --concurrency 3 :lint :typecheck :build :test
+bunx knip                         # unused files, exports and dependencies
 bun run format:check              # oxfmt --check (`bun run format` fixes)
-bun run test                      # moon run :test (Vitest on dist/, bun test)
-bun run build                     # moon run :build
-bunx moon run site:e2e            # Playwright on the production build
+bun scripts/check-dashes.ts       # no em or en dash
+(cd apps/site && bunx playwright install chromium-headless-shell)
+MOON_BASE=origin/main bunx moon run site:e2e   # Playwright on the production build
 ```
+
+`gate.json` lists the gate steps in CI order. `scripts/gate.test.ts` keeps it equal to `ci.yml`.
 
 One task: `bunx moon run site:test`. moon caches in `.moon/cache` (gitignored); add `--force` to
 rerun a cached task. A shared moon remote cache sits behind a bearer token read from

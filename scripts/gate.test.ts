@@ -7,43 +7,44 @@ import { join } from "node:path";
 const root = join(import.meta.dir, "..");
 const read = (path: string): string => readFileSync(join(root, path), "utf8");
 
-type Step = { run?: unknown; uses?: unknown; with?: unknown };
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
-const stepsOf = (doc: unknown, path: string[]): Step[] => {
+const list = (doc: unknown, path: string[]): Record<string, unknown>[] => {
   let node: unknown = doc;
-  for (const key of path) {
-    if (typeof node !== "object" || node === null) throw new Error(`no ${path.join(".")}`);
-    node = (node as Record<string, unknown>)[key];
-  }
+  for (const key of path) node = isRecord(node) ? node[key] : undefined;
   if (!Array.isArray(node)) throw new Error(`no ${path.join(".")}`);
-  return node as Step[];
+  return node.filter(isRecord);
 };
 
-// A run: step gives its line. The local Playwright action gives the single-line run: steps of its
-// action.yml (the browser install), run from its working-directory. Its multi-line steps read runner
-// variables or install system libraries with sudo, which the gate leaves to CI.
-const expectedRuns = (ciText: string, readAction: (path: string) => string): string[] => {
-  const runs: string[] = [];
-  for (const step of stepsOf(Bun.YAML.parse(ciText), ["jobs", "gate", "steps"])) {
-    if (typeof step.run === "string") {
-      if (step.uses === undefined && !("if" in step)) runs.push(step.run.trim());
-      continue;
-    }
-    if (typeof step.uses !== "string" || !step.uses.startsWith("./")) continue;
-    const action: unknown = Bun.YAML.parse(readAction(join(step.uses, "action.yml")));
-    const dir = (step.with as Record<string, unknown> | undefined)?.["working-directory"];
-    for (const inner of stepsOf(action, ["runs", "steps"])) {
-      if (typeof inner.run !== "string" || inner.run.trim().includes("\n")) continue;
-      runs.push(typeof dir === "string" ? `cd ${dir} && ${inner.run.trim()}` : inner.run.trim());
-    }
-  }
-  return runs;
+const str = (v: unknown): string | undefined => (typeof v === "string" ? v.trim() : undefined);
+
+// The local Playwright action gives the single-line run: steps of its action.yml (the browser
+// install), run from its working-directory. Its multi-line steps read runner variables or install
+// system libraries with sudo, which the gate leaves to CI.
+const actionRuns = (step: Record<string, unknown>, readAction: (path: string) => string): string[] => {
+  const uses = str(step["uses"]);
+  if (uses === undefined || !uses.startsWith("./")) return [];
+  const dir = isRecord(step["with"]) ? str(step["with"]["working-directory"]) : undefined;
+  return list(Bun.YAML.parse(readAction(join(uses, "action.yml"))), ["runs", "steps"])
+    .map((inner) => str(inner["run"]))
+    .filter((run): run is string => run !== undefined && !run.includes("\n"))
+    .map((run) => (dir === undefined ? run : `cd ${dir} && ${run}`));
 };
 
-const gate = (): { name: string; run: string; env?: Record<string, string> }[] => {
-  const parsed: unknown = JSON.parse(read("gate.json"));
-  return stepsOf(parsed, ["steps"]) as { name: string; run: string; env?: Record<string, string> }[];
-};
+// A run: step gives its line; a local action gives its own run: lines.
+const expectedRuns = (ciText: string, readAction: (path: string) => string): string[] =>
+  list(Bun.YAML.parse(ciText), ["jobs", "gate", "steps"]).flatMap((step) => {
+    const run = str(step["run"]);
+    return run === undefined ? actionRuns(step, readAction) : [run];
+  });
+
+type GateStep = { run: string; env: Record<string, unknown> };
+
+const gate = (): GateStep[] =>
+  list(JSON.parse(read("gate.json")) as unknown, ["steps"]).map((s) => ({
+    run: str(s["run"]) ?? "",
+    env: isRecord(s["env"]) ? s["env"] : {},
+  }));
 
 describe("gate.json", () => {
   const ci = read(".github/workflows/ci.yml");
@@ -60,7 +61,7 @@ describe("gate.json", () => {
 
   test("sets MOON_BASE on every moon step", () => {
     for (const step of gate().filter((s) => s.run.includes("bunx moon"))) {
-      expect(step.env?.["MOON_BASE"]).toBe("origin/main");
+      expect(step.env["MOON_BASE"]).toBe("origin/main");
     }
   });
 

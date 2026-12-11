@@ -1,7 +1,13 @@
 name: CI
 
 on:
+  push:
+    branches: [main]
   pull_request:
+  # Daily, so a new advisory on main shows up without waiting for the next pull request.
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read

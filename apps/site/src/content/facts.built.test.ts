@@ -270,12 +270,7 @@ describe("the licence lines", () => {
 
   test("the PixelSlash home names PixelSlash with its licence in the shell footer, where its licence shows", () => {
     const html = built("pixelslash.html");
-    const footer = html.slice(html.lastIndexOf("<footer"));
-    const spans = [...footer.matchAll(/data-licence="([^"]+)"[^>]*>([\s\S]*?)<\//g)].map((m) => ({ licence: m[1] ?? "", text: text(m[2] ?? "") }));
-    const licence = licenceOf("pixelslash");
-    const span = spans.find((s) => s.licence === licence);
-    expect(span?.text.startsWith(`${licence}: `), "no footer licence line for PixelSlash's licence").toBe(true);
-    expect(span?.text.slice(licence.length + 2).split(", ")).toContain("PixelSlash");
+    expect(text(html.slice(html.lastIndexOf("<footer")))).toContain(`${licenceOf("pixelslash")}: PixelSlash`);
   });
 
   test("every licence line on the site is its facts file's licence text", () => {

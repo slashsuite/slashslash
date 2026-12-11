@@ -215,7 +215,13 @@ const OLD_HOME_COPY = [
 
 test("the home's main shows every line of the approved copy, word for word, and none of the old copy", () => {
   const main = decode(read("pixelslash.html").match(/<main\b[\s\S]*<\/main>/)?.[0] ?? "");
-  for (const line of HOME_COPY) expect(main, line).toContain(line);
+  // A moving cursor: each line must come after the one before it, so a reordered or renamed line fails.
+  let at = 0;
+  for (const line of HOME_COPY) {
+    at = main.indexOf(line, at);
+    expect(at, line).toBeGreaterThanOrEqual(0);
+    at += line.length;
+  }
   for (const line of OLD_HOME_COPY) expect(main, line).not.toContain(line);
 });
 

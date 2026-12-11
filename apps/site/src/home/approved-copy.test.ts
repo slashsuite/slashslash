@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 
 /*
- * The approved copy for the home page and the PixelSlash how-it-works page, typed here word for word and
+ * The approved copy for the home page and the PixelSlash how-it-works and pricing pages, typed here word for word and
  * read against the built pages (`bunx moon run site:test` builds first). It does not import the content
  * modules, so a word changed there fails here. Text in backticks is inline code on the page.
  */
@@ -77,6 +77,24 @@ const HOME = {
 const HOW_IT_WORKS =
   "It differs in where the work happens: a local run needs no server, and its design-system judge runs on your machine, with a local vision model. Shots leave the machine only when you upload them, and then only to the server you name. On the held-out half of our own benchmark, measured 2026-10-20, it caught 42 of 45 real changes and wrongly flagged 11 of 36 noise pairs; Argos, on the same pairs, caught 37 and flagged 24.";
 
+const PRICING = [
+  "PixelSlash costs nothing today.",
+  "The CLI, self-hosting and the hosted review app at pixelslash.dev are free, and no feature sits behind a paid plan. Paid hosting of the review app is planned, with no date.",
+  "You can run all of it yourself: the review app in Docker or on your own Cloudflare account, and the CLI from a clone with `bun install`, then `bun run pixelslash`.",
+  "Self-hosted",
+  "Runs in Docker with `docker compose up`, one image and one volume, or on your own Cloudflare account (Workers, D1, R2).",
+  "No feature sits behind a paid plan.",
+  "Self-host the review app",
+  "Licence: Elastic License 2.0",
+  "You may read the source, run it, self-host it and change it.",
+  "You may not offer it to others as a hosted service.",
+  "Read the Elastic License 2.0",
+  "Running costs are in the docs: What it costs to run",
+];
+
+const PRICING_DESCRIPTION =
+  "PixelSlash costs nothing today, with no feature behind a paid plan, and is under the Elastic License 2.0: you may run, change and self-host it, but not offer it to others as a hosted service.";
+
 describe("the approved copy, word for word on the built pages", () => {
   const home = words("index.html");
 
@@ -95,6 +113,40 @@ describe("the approved copy, word for word on the built pages", () => {
     const page = words("pixelslash/how-it-works.html");
     expect(page).toContain(HOW_IT_WORKS);
     expect(page).not.toContain("hosted judge");
+  });
+
+  describe("the PixelSlash pricing page", () => {
+    const pricing = words("pixelslash/pricing.html");
+    const html = readFileSync(resolve(DIST, "pixelslash/pricing.html"), "utf8");
+
+    test("carries every line in order", () => {
+      let from = 0;
+      for (const line of PRICING) {
+        const at = pricing.indexOf(line.replaceAll("`", ""), from);
+        expect(at, line).toBeGreaterThan(-1);
+        from = at + 1;
+      }
+    });
+
+    test("its h1 is the statement, and its commands are code spans", () => {
+      expect(
+        html
+          .match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]
+          ?.replace(/<[^>]+>/g, "")
+          .trim(),
+      ).toBe("PixelSlash costs nothing today.");
+      for (const command of ["bun install", "bun run pixelslash", "docker compose up"]) expect(html).toContain(`<code>${command}</code>`);
+    });
+
+    test("its links go where the copy says", () => {
+      expect(html).toMatch(/<a[^>]*href="\/pixelslash\/docs\/what-it-costs"[^>]*>What it costs to run<\/a>/);
+      const licence = [...html.matchAll(/<a[^>]*href="[^"]*\/blob\/main\/LICENSE"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]?.trim());
+      expect(licence).toEqual(["Read the Elastic License 2.0"]);
+    });
+
+    test("its meta description is the approved one", () => {
+      expect(html).toContain(`<meta name="description" content="${PRICING_DESCRIPTION}"`);
+    });
   });
 
   // Key product copy claims checked word for word on the built pages. The PixelSlash home's copy is pixelslash/pages.built.test.ts's.

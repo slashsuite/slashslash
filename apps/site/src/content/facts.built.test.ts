@@ -275,11 +275,7 @@ describe("the licence lines", () => {
     const licence = licenceOf("pixelslash");
     const span = spans.find((s) => s.licence === licence);
     expect(span?.text.startsWith(`${licence}: `), "no footer licence line for PixelSlash's licence").toBe(true);
-    expect(span?.text.split(": ").slice(1).join(": ").split(", ")).toContain("PixelSlash");
-  });
-
-  test("every licence line on the site")}"[^>]*>([\\s\\S]*?)</`))?.[1] ?? "";
-    expect(text(span)).toMatch(new RegExp(`^${licence.replace(/[.*+?^${}()|[\]\\]/g, "\\  test("every licence line on the site")}: .*\\bPixelSlash\\b`));
+    expect(span?.text.slice(licence.length + 2).split(", ")).toContain("PixelSlash");
   });
 
   test("every licence line on the site is its facts file's licence text", () => {

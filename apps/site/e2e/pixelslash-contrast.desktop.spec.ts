@@ -29,8 +29,8 @@ for (const theme of ["light", "dark"] as const) {
     await test.step("the links in the page's main, outside the hero's actions", async () => {
       const { violations, passed } = await contrast(page, "main a:not([data-testid=hero-actions] *)");
       expect(violations).toEqual([]);
-      // A feature card's link under What it does.
-      expect(passed.some((html) => html.includes('href="/pixelslash/docs/mcp"'))).toBe(true);
+      // The closing band's Security link: axe checks no feature card's link itself, as the card's text sits in its children.
+      expect(passed.some((html) => html.includes('href="/pixelslash/security"'))).toBe(true);
     });
 
     await test.step("the hero's primary action, its label on its fill", async () => {

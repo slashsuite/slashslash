@@ -97,28 +97,8 @@ describe("the approved copy, word for word on the built pages", () => {
     expect(page).not.toContain("hosted judge");
   });
 
-  // Key product copy claims checked word for word on the built pages.
+  // Key product copy claims checked word for word on the built pages. The PixelSlash home's copy is pixelslash/pages.built.test.ts's.
   const PRODUCT_CLAIMS: [string, string, string][] = [
-    [
-      "pixelslash.html",
-      "P1",
-      "Your visual tests flag real changes, not rendering noise. One Rust crate compiled to WebAssembly separates anti-aliasing, faint noise and sub-pixel shifts from real changes and clusters regions. CLI and review app run the same module, with no JavaScript fallback.",
-    ],
-    [
-      "pixelslash.html",
-      "P2",
-      "pixelslash mcp runs an MCP server so a coding agent can inspect builds and changed shots and accept or reject changes directly.",
-    ],
-    [
-      "pixelslash.html",
-      "P3",
-      "pixelslash upload sends shots to pixelslash.dev (GitHub or Google sign-in) or your own Docker or Cloudflare Workers server. Reviewers step through changes with j/k and a/r, block CI with pixelslash status --wait, and optionally explain changes with an OpenAI-compatible model that sees only changed-region crops.",
-    ],
-    [
-      "pixelslash.html",
-      "P4",
-      "Shots leave the machine only through pixelslash upload or --upload, and only to the server you name. A model your project sets sees crops of a changed region, never a whole shot.",
-    ],
     [
       "toggleslash.html",
       "T1",

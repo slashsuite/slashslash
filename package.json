@@ -8,7 +8,7 @@
     ],
     "catalog": {
       "@types/node": "^26.6.11",
-      "oxlint": "^1.96.0",
+      "oxlint": "^1.97.0",
       "typescript": "6"
     }
   },
@@ -31,12 +31,12 @@
     "@types/node": "catalog:",
     "eslint-plugin-playwright": "2.12.2",
     "eslint-plugin-testing-library": "7.16.3",
-    "knip": "6.49.0",
-    "oxfmt": "0.81.0",
+    "knip": "6.53.0",
+    "oxfmt": "0.82.0",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "7.0.2009",
     "typescript": "catalog:",
-    "wrangler": "^4.170.0"
+    "wrangler": "^4.171.1"
   },
   "overrides": {
     "css-what": "^8.1.0",

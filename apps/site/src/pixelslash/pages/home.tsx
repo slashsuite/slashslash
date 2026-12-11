@@ -1,12 +1,10 @@
-import { Button, CallToAction, Card, CardGrid, CodeBlock, Lead, Pill, Section, SideColumn, Stack, Step, Steps, Text, TextLink } from "@slashsuite/ui-react";
+import { Button, CallToAction, Card, CardGrid, CodeBlock, Lead, Pill, Section, SideColumn, Stack, Step, Steps, Text } from "@slashsuite/ui-react";
 import type { ComponentProps, ReactNode } from "react";
 import type { Claim } from "#/content/facts";
 import { STAGES, STAGE_TONE } from "#/content/stages";
 import { PIXELSLASH_SITE_URL } from "#/content/site";
-import { REPO_PUBLIC, REPO_URL } from "#/pixelslash/content/links";
 import { STAGE } from "#/pixelslash/content/stage";
 import { psHref } from "#/pixelslash/paths";
-import { LicenceLine } from "#/shell/licence-line";
 import { Rich } from "#/shell/rich-text";
 import { SECTIONS } from "#/shell/sections";
 import { SlashDemo } from "#/pixelslash/demo";
@@ -21,45 +19,48 @@ import { CentredHero, CentredRow } from "#/stand-ins/centred-hero";
 /** The promise: the page's h1. */
 export const PROMISE: Claim = { text: "See what your change did to the page.", facts: ["pixelslash/what-it-is"] };
 
-/** The hero's lead, before the licence line, which is read from the facts file. */
+/** The hero's lead. */
 export const LEAD: Claim = {
-  text: "PixelSlash compares Main and Branch shots and writes a report of every real visual change. Run it locally for free, upload to the hosted review app at pixelslash.dev, or self-host the whole stack.",
+  text: "PixelSlash compares two versions of a web page and marks each changed region for a person to accept or reject. It runs on your machine; review runs at pixelslash.dev, or on your own Docker or Cloudflare.",
   facts: [
     "pixelslash/what-it-is",
-    "pixelslash/compare-two-urls",
     "pixelslash/local-unless-upload",
     "pixelslash/hosted-review-app",
     "pixelslash/self-host-docker",
+    "pixelslash/self-host-cloudflare",
   ],
 };
 
-/** Why it runs in place of a hosted service; the link after it is the compare page. */
-export const IN_PLACE: Claim = {
-  text: "PixelSlash runs in place of a hosted visual-review service such as Chromatic, Percy or Argos. It is a source-available CLI that needs no Storybook and no account, with no paid plan to buy.",
-  facts: ["pixelslash/what-it-is", "pixelslash/licence", "pixelslash/compare-two-urls"],
+/** How it runs: the section's title and description, one line of the copy split at its sentence break. */
+export const HOW_IT_RUNS: { title: string; description: Claim } = {
+  title: "Capture, diff, review.",
+  description: { text: "Nothing leaves your machine until step three.", facts: ["pixelslash/local-unless-upload", "pixelslash/upload-to-review-app"] },
 };
 
 /** How it installs, and how it runs from a clone. */
 export const INSTALL: { npm: Claim; clone: Claim } = {
   npm: {
-    text: "Install from npm as `@slashsuite/pixelslash` (CLI, runs on [Bun](https://bun.sh)) or `@slashsuite/pixelslash-playwright` (Playwright helper, runs on Node). PNG mode needs no browser; for URL capture run `install-browser` once per machine.",
-    facts: ["pixelslash/npm-cli", "pixelslash/npm-playwright-helper", "pixelslash/compare-two-pngs", "pixelslash/compare-two-urls"],
+    text: "From npm. The CLI runs on Bun; the Playwright helper runs on Node.",
+    facts: ["pixelslash/npm-cli", "pixelslash/npm-playwright-helper"],
   },
   clone: {
-    text: "To run it from a clone instead, `bun install` and then `bun run pixelslash -- …` in a checkout of",
-    facts: ["pixelslash/from-source"],
+    text: "Or run it from a clone with Bun. Comparing two PNGs needs no browser.",
+    facts: ["pixelslash/from-source", "pixelslash/compare-two-pngs"],
   },
 };
 
+/** The closing band's title. */
+export const CLOSING_TITLE: Claim = { text: "Shots go only where you send them", facts: ["pixelslash/local-unless-upload"] };
+
 /** Where a shot goes. */
 export const LOCAL_CLAIM: Claim = {
-  text: "Shots leave the machine only through `pixelslash upload` or --upload, and only to the server you name. A model your project sets sees crops of a changed region, never a whole shot.",
+  text: "Shots leave your machine only through `pixelslash upload` or `--upload`, and only to the server you name. If a project names its own AI model, the review app sends it crops of changed regions, never a whole shot.",
   facts: ["pixelslash/local-unless-upload", "pixelslash/server-ai-explanations"],
 };
 
 /**
- * What the CLI does, each one a section of PixelSlash's docs. Code style marks a command a reader types; a flag
- * or an image named in running prose stays text, so the reading line is not broken (`Rich`).
+ * What the CLI does, each one a section of PixelSlash's docs. Code style marks a command or a key a reader
+ * types (`Rich`).
  */
 export const FEATURES: readonly {
   title: string;
@@ -68,71 +69,63 @@ export const FEATURES: readonly {
   icon: NonNullable<ComponentProps<typeof Card>["icon"]>;
 }[] = [
   {
-    title: "Two pages, one diff",
+    title: "Changed regions, not pixel counts",
     body: {
-      text: "Shoot Main and Branch with Playwright Chromium (waiting for fonts, images, network and two animation frames), or pass two PNGs you already have. Writes a standalone report.html.",
-      facts: ["pixelslash/compare-two-urls", "pixelslash/waits-for-page-to-settle", "pixelslash/compare-two-pngs"],
-    },
-    href: "/how-it-works",
-    icon: "capture",
-  },
-  {
-    title: "Rust WebAssembly perceptual diff",
-    body: {
-      text: "Your visual tests flag real changes, not rendering noise. One Rust crate compiled to WebAssembly separates anti-aliasing, faint noise and sub-pixel shifts from real changes and clusters regions. CLI and review app run the same module, with no JavaScript fallback.",
-      facts: ["pixelslash/perceptual-diff", "pixelslash/wasm-diff-engine"],
+      text: "Anti-aliasing, faint noise and sub-pixel shifts are told apart from a real change. A block moved 4 px with identical content is one moved region. One Rust diff engine, compiled to WebAssembly, in the CLI and the review app. No JavaScript fallback.",
+      facts: ["pixelslash/perceptual-diff", "pixelslash/moved-blocks", "pixelslash/wasm-diff-engine"],
     },
     href: "/how-it-works",
     icon: "diff",
   },
   {
-    title: "Your coding agent drives it",
+    title: "Shot after the page settles",
     body: {
-      text: "`pixelslash mcp` runs an MCP server so a coding agent can inspect builds and changed shots and accept or reject changes directly.",
+      text: "Waits for fonts, decoded images, network, two animation frames and an idle main thread. Fails at a timeout; never shoots early. Click, hover, type or advance the paused clock before the shot, so a menu opens the same way each run.",
+      facts: ["pixelslash/waits-for-page-to-settle", "pixelslash/capture-actions"],
+    },
+    href: "/how-it-works",
+    icon: "capture",
+  },
+  {
+    title: "Routes, stories, native screens",
+    body: {
+      text: "A list of paths in one run, or two folders of shots. Every story of a running Storybook 7 or later, read from its index. Android and iOS PNGs from Maestro or any tool, paired with web shots by name and theme.",
+      facts: ["pixelslash/many-pages", "pixelslash/storybook-stories", "pixelslash/native-screenshots"],
+    },
+    href: "/docs/compare-dirs#comparing-two-snapshot-dirs",
+    icon: "baseline",
+  },
+  {
+    title: "Pinned renderer, flaky shots named",
+    body: {
+      text: "`pixelslash capture` shoots inside a pinned container image and records what rendered each shot. Each changed shot is shot again. If the two disagree it is flagged flaky, and `pixelslash flake` names the cause locally.",
+      facts: ["pixelslash/pinned-capture-image", "pixelslash/flaky-shot-detection"],
+    },
+    href: "/docs/capture#snapshot-capture-the-pinned-image",
+    icon: "ci",
+  },
+  {
+    title: "A person decides; CI waits",
+    body: {
+      text: "`j` and `k` move through a build, `a` accepts, `r` rejects. `pixelslash status --wait` holds the CI job until someone has decided. One commit status and one comment per pull request on GitHub.",
+      facts: ["pixelslash/review-app-keyboard", "pixelslash/block-ci-on-review", "pixelslash/upload-to-review-app", "pixelslash/github-status-and-comment"],
+    },
+    href: "/docs/upload#uploading-to-a-server",
+    icon: "self-host",
+  },
+  {
+    title: "Your coding agent reviews too",
+    body: {
+      text: "`pixelslash mcp` is an MCP server. An agent reads builds and changed shots, then accepts or rejects a change.",
       facts: ["pixelslash/mcp-server"],
     },
     href: "/docs/mcp",
     icon: "branch",
   },
   {
-    title: "Many pages, Storybook and native",
+    title: "Design system and accessibility, both optional",
     body: {
-      text: "Compare a route list (--routes), two shot directories (`compare`), every story of a running Storybook 7+ index, or Android and iOS PNGs paired with web shots. `pixelslash dev` re-shoots on every save.",
-      facts: ["pixelslash/many-pages", "pixelslash/storybook-stories", "pixelslash/native-screenshots", "pixelslash/dev-mode"],
-    },
-    href: "/docs/compare-dirs#comparing-two-snapshot-dirs",
-    icon: "baseline",
-  },
-  {
-    title: "Deterministic CI and flaky shots",
-    body: {
-      text: "`pixelslash capture` shoots inside a pinned container image (ghcr.io/slashsuite/pixelslash-capture) and records each shot's render fingerprint. Changed shots are re-shot and flagged as flaky shots when recaptures disagree; `pixelslash flake` reproduces them locally.",
-      facts: ["pixelslash/pinned-capture-image", "pixelslash/capture-image", "pixelslash/flaky-shot-detection"],
-    },
-    href: "/docs/capture#snapshot-capture-the-pinned-image",
-    icon: "ci",
-  },
-  {
-    title: "Hosted or self-hosted review app",
-    body: {
-      text: "`pixelslash upload` sends shots to pixelslash.dev (GitHub or Google sign-in) or your own Docker or Cloudflare Workers server. Reviewers step through changes with `j`/`k` and `a`/`r`, block CI with `pixelslash status --wait`, and optionally explain changes with an OpenAI-compatible model that sees only changed-region crops.",
-      facts: [
-        "pixelslash/upload-to-review-app",
-        "pixelslash/hosted-review-app",
-        "pixelslash/self-host-docker",
-        "pixelslash/self-host-cloudflare",
-        "pixelslash/review-app-keyboard",
-        "pixelslash/block-ci-on-review",
-        "pixelslash/server-ai-explanations",
-      ],
-    },
-    href: "/docs/upload#uploading-to-a-server",
-    icon: "self-host",
-  },
-  {
-    title: "Local design-system judge and axe-core",
-    body: {
-      text: "Optionally check each shot against component reference images using a local vision model (mlx or ollama), or run axe-core to list WCAG A and AA violations new on Branch.",
+      text: "Optional: a local vision model (mlx or ollama) checks each shot against your component images. No judge installed means no violations reported. Optional: axe-core lists WCAG A and AA violations new on Branch. The exit code does not change.",
       facts: ["pixelslash/design-system-judge", "pixelslash/accessibility-checks"],
     },
     href: "/docs/judge",
@@ -144,20 +137,20 @@ export const STEPS: readonly { title: string; body: Claim }[] = [
   {
     title: "Capture",
     body: {
-      text: "Main and Branch, shot by Playwright once each page has settled.",
-      facts: ["pixelslash/compare-two-urls", "pixelslash/waits-for-page-to-settle"],
+      text: "Shoots two running URLs in headless Chromium once fonts, images, network and main thread settle. Or bring two PNGs.",
+      facts: ["pixelslash/compare-two-urls", "pixelslash/waits-for-page-to-settle", "pixelslash/compare-two-pngs"],
     },
   },
   {
     title: "Diff",
-    body: { text: "A perceptual diff, clustered into regions you can read.", facts: ["pixelslash/perceptual-diff"] },
+    body: {
+      text: "Perceptual diff. Anti-aliasing and sub-pixel noise drop out; a moved block reports as one move.",
+      facts: ["pixelslash/perceptual-diff", "pixelslash/moved-blocks"],
+    },
   },
   {
     title: "Review",
-    body: {
-      text: "A report.html on your machine, on pixelslash.dev, or on your own server.",
-      facts: ["pixelslash/compare-two-pngs", "pixelslash/upload-to-review-app", "pixelslash/hosted-review-app", "pixelslash/self-host-docker"],
-    },
+    body: { text: "`pixelslash upload` sends the shots to a review app. A person accepts or rejects each change.", facts: ["pixelslash/upload-to-review-app"] },
   },
 ];
 
@@ -202,7 +195,6 @@ function Hero(): ReactNode {
           <CentredHero overline={<Lockup />} title={PROMISE.text}>
             <StageLine />
             <Lead>{LEAD.text}</Lead>
-            <LicenceLine product="pixelslash" />
             <CentredRow data-testid="hero-actions">
               <Button href={psHref("/self-host")} size={{ base: "md", md: "lg" }}>
                 Get started
@@ -224,18 +216,11 @@ function Hero(): ReactNode {
 
 function HowItRuns(): ReactNode {
   return (
-    <Section
-      title="Three steps, all on your machine"
-      description={
-        <>
-          {IN_PLACE.text} <TextLink href={psHref("/compare")}>Where it is still behind</TextLink>.
-        </>
-      }
-    >
+    <Section title={HOW_IT_RUNS.title} description={HOW_IT_RUNS.description.text}>
       <Steps size="lg">
         {STEPS.map((step) => (
           <Step key={step.title} title={step.title}>
-            {step.body.text}
+            <Rich text={step.body.text} />
           </Step>
         ))}
       </Steps>
@@ -278,7 +263,7 @@ function Install(): ReactNode {
         <Rich text={INSTALL.npm.text} />
       </Text>
       <Text>
-        <Rich text={INSTALL.clone.text} /> {REPO_PUBLIC ? <TextLink href={REPO_URL}>the repository</TextLink> : "the repository"}.
+        <Rich text={INSTALL.clone.text} />
       </Text>
     </Stack>
   );
@@ -295,7 +280,7 @@ function Install(): ReactNode {
 function Local(): ReactNode {
   return (
     <CallToAction
-      title="Your pixels stay on your machine."
+      title={CLOSING_TITLE.text}
       description={<Rich text={LOCAL_CLAIM.text} />}
       actions={
         <>

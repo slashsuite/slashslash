@@ -21,7 +21,7 @@ const GRIDS = [
 
 /** Pages with a centred hero, and how many lockups, paragraphs and buttons each hero has. */
 const HEROES = [
-  { path: "/pixelslash", lockups: 1, paragraphs: 3, buttons: 3 },
+  { path: "/pixelslash", lockups: 1, paragraphs: 2, buttons: 3 },
   { path: "/", lockups: 0, paragraphs: 1, buttons: 2 },
   { path: "/flakeslash", lockups: 1, paragraphs: 3, buttons: 3 },
 ] as const;

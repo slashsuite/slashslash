@@ -93,11 +93,11 @@ const here = (path: string): string => (path === "/" ? "/pixelslash" : `/pixelsl
 const DOC_LINKS = [securitySource, selfHostSource].flatMap((source) => [...source.matchAll(/\]\((https?:[^)\s]+)\)/g)].map((m) => m[1] ?? ""));
 
 /**
- * The off-site origins the pages cite: home's link to Bun, compare's tool sources from data.json, and
- * the links the fetched documents write.
+ * The off-site origins the pages cite: compare's tool sources from data.json and the links the fetched
+ * documents write.
  */
 const CITED = new Set(
-  ["https://bun.sh", ...data.tools.map((tool) => ("src" in tool ? tool.src : "")), ...Object.values(data.links), ...DOC_LINKS]
+  [...data.tools.map((tool) => ("src" in tool ? tool.src : "")), ...Object.values(data.links), ...DOC_LINKS]
     .filter((link) => link.startsWith("https:"))
     .map((link) => new URL(link).origin),
 );
@@ -153,6 +153,70 @@ test("the home's hero carries the stage's label and sentence", () => {
   const hero = html.slice(html.indexOf("<h1"), html.indexOf('data-testid="slash-demo"'));
   const stage = hero.match(/<p data-testid="stage">([\s\S]*?)<\/p>/)?.[1] ?? "";
   expect(decode(stage)).toBe(`${STAGES[STAGE].label} ${STAGES[STAGE].sentence}`);
+});
+
+/** The approved home copy, every line as written (code-style backticks taken out), in page order. */
+const HOME_COPY = [
+  "See what your change did to the page.",
+  "PixelSlash compares two versions of a web page and marks each changed region for a person to accept or reject. It runs on your machine; review runs at pixelslash.dev, or on your own Docker or Cloudflare.",
+  "Get started",
+  "Hosted review app",
+  "Docs",
+  "Capture, diff, review.",
+  "Nothing leaves your machine until step three.",
+  "Capture",
+  "Shoots two running URLs in headless Chromium once fonts, images, network and main thread settle. Or bring two PNGs.",
+  "Diff",
+  "Perceptual diff. Anti-aliasing and sub-pixel noise drop out; a moved block reports as one move.",
+  "Review",
+  "pixelslash upload sends the shots to a review app. A person accepts or rejects each change.",
+  "Changed regions, not pixel counts",
+  "Anti-aliasing, faint noise and sub-pixel shifts are told apart from a real change. A block moved 4 px with identical content is one moved region.",
+  "One Rust diff engine, compiled to WebAssembly, in the CLI and the review app. No JavaScript fallback.",
+  "Shot after the page settles",
+  "Waits for fonts, decoded images, network, two animation frames and an idle main thread. Fails at a timeout; never shoots early.",
+  "Click, hover, type or advance the paused clock before the shot, so a menu opens the same way each run.",
+  "Routes, stories, native screens",
+  "A list of paths in one run, or two folders of shots. Every story of a running Storybook 7 or later, read from its index.",
+  "Android and iOS PNGs from Maestro or any tool, paired with web shots by name and theme.",
+  "Pinned renderer, flaky shots named",
+  "pixelslash capture shoots inside a pinned container image and records what rendered each shot.",
+  "Each changed shot is shot again. If the two disagree it is flagged flaky, and pixelslash flake names the cause locally.",
+  "A person decides; CI waits",
+  "j and k move through a build, a accepts, r rejects. pixelslash status --wait holds the CI job until someone has decided.",
+  "One commit status and one comment per pull request on GitHub.",
+  "Your coding agent reviews too",
+  "pixelslash mcp is an MCP server. An agent reads builds and changed shots, then accepts or rejects a change.",
+  "Design system and accessibility, both optional",
+  "Optional: a local vision model (mlx or ollama) checks each shot against your component images. No judge installed means no violations reported.",
+  "Optional: axe-core lists WCAG A and AA violations new on Branch. The exit code does not change.",
+  "From npm. The CLI runs on Bun; the Playwright helper runs on Node.",
+  "Or run it from a clone with Bun. Comparing two PNGs needs no browser.",
+  "Shots go only where you send them",
+  "Shots leave your machine only through pixelslash upload or --upload, and only to the server you name.",
+  "If a project names its own AI model, the review app sends it crops of changed regions, never a whole shot.",
+  "How it works",
+  "Security",
+];
+
+/** Lines of the home's earlier copy, none of which may come back. */
+const OLD_HOME_COPY = [
+  "Your pixels stay on your machine.",
+  "PixelSlash runs in place of a hosted visual-review service",
+  "PixelSlash compares Main and Branch shots",
+  "Two pages, one diff",
+  "Rust WebAssembly perceptual diff",
+  "Three steps, all on your machine",
+  "A perceptual diff, clustered into regions you can read.",
+  "Install from npm as",
+  "in a checkout of",
+  "Shots leave the machine only through",
+];
+
+test("the home's main shows every line of the approved copy, word for word, and none of the old copy", () => {
+  const main = decode(read("pixelslash.html").match(/<main\b[\s\S]*<\/main>/)?.[0] ?? "");
+  for (const line of HOME_COPY) expect(main, line).toContain(line);
+  for (const line of OLD_HOME_COPY) expect(main, line).not.toContain(line);
 });
 
 test("the home shows both demo shots and how it works the report, all served from /pixelslash", () => {

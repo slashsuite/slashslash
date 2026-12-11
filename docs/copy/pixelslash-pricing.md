@@ -216,3 +216,7 @@ The five personas in docs/personas/personas.json judged the drafts on opus. Each
 - **Winner: Draft B** (16 of 30 matches; 16 of 24 without Priya). It won every match it played for Marcus, Sam, Dana and Leo.
 - **Runner up: Draft C** (10). C against A, head to head: C 8, A 2.
 - **Note:** Priya is not in this page's user base, and she put B last. Dana, the outline's first reader, put B first.
+
+## Owner's pick
+
+2026-12-11: the owner took Draft B.

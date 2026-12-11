@@ -280,3 +280,20 @@ See what your change did to the page. [facts: what-it-is]
 - Draft C, card 5: "one comment that stays current" became "one comment per pull request", as in github-status-and-comment.
 - Draft A, stage line: "CLI 0.11.1" cut. A version number goes stale at each release.
 - Draft A, card 1 title: "counted honestly" became "not pixel counts" (perceptual-diff). "Honestly" claims nothing a reader can check.
+
+## Persona knockout
+
+The five personas in docs/personas/personas.json judged the drafts on opus. Each persona saw neutral letters and played the three pairs in both orders (six matches). The user base question came first. The panel advises; it does not decide.
+
+| Persona | In the user base | A | B | C | Reason in brief |
+| --- | --- | --- | --- | --- | --- |
+| Priya | yes | 0 | 2 | 4 | C opens with the problem in her words ("a button moves where nobody looks"). A puts hosts and Chromium on her first screen. |
+| Marcus | yes | 4 | 2 | 0 | A names the commands, the flags and the exit code behaviour. He reads the C story as gloss. |
+| Sam | yes | 4 | 2 | 0 | A names the commands and the self-host targets. He reads the C opener as a sales page. No draft states the licence. |
+| Dana | no (she lands on compare or pricing) | 4 | 2 | 0 | A is specific about where it runs and what is optional. No draft says what it costs. |
+| Leo | yes | 4 | 0 | 2 | A names the keys, the settle rules and that axe-core never changes the exit code. |
+| **Total** | | **16** | **8** | **6** | |
+
+- **Winner: Draft A** (16 of 30 matches; 12 of 24 without Dana). It won every match it played for Marcus, Sam, Dana and Leo.
+- **Runner up: Draft B** (8). B against C, head to head: B 6, C 4.
+- **Note on the first screen:** Priya is the audience for the first screen in the outline, and she put A last. The C lead was the only thing that worked for her.

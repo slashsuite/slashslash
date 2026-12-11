@@ -2,16 +2,15 @@ import { BulletItem, BulletList, Button, Callout, Card, Display, Lead, PageHeadi
 import type { ReactNode } from "react";
 import { psHref } from "#/pixelslash/paths";
 import { ContactLine } from "#/shell/contact-line";
-import { LicenceLine } from "#/shell/licence-line";
+import { Rich } from "#/shell/rich-text";
 import { REPO_PUBLIC, REPO_URL } from "#/pixelslash/content/links";
-import { ACTION, CARDS, COMMITMENT, LEAD, LICENCE_BRIEF, STATEMENT } from "#/pixelslash/content/pricing";
-
-const [PLAN, SELF_HOST] = CARDS;
+import { ACTION, LEAD, LICENCE, PLAN, RUNNING_COSTS, STATEMENT } from "#/pixelslash/content/pricing";
 
 /**
- * The one plan, read at a glance: what it costs, what it includes and the one action, in one card
- * beside the statement and its lead (under them on a phone), so the whole offer sits in the first
- * screen. The licence brief follows, and the contact line ends the page.
+ * The one plan, read at a glance: where it runs, that no feature sits behind a paid plan, and the one
+ * action, in one card beside the statement and its lead (under them on a phone), so the whole offer sits
+ * in the first screen. The licence callout follows, then the line to the running costs, and the contact
+ * line ends the page.
  */
 export function PricingPage(): ReactNode {
   return (
@@ -31,11 +30,11 @@ export function PricingPage(): ReactNode {
             }
           >
             <BulletList>
-              <BulletItem>
-                <LicenceLine product={PLAN.body.licence} inline />
-              </BulletItem>
-              <BulletItem>{SELF_HOST.body.text}</BulletItem>
-              <BulletItem>{COMMITMENT.text}</BulletItem>
+              {PLAN.bullets.map((bullet) => (
+                <BulletItem key={bullet.text}>
+                  <Rich text={bullet.text} />
+                </BulletItem>
+              ))}
             </BulletList>
           </Card>
         }
@@ -44,19 +43,30 @@ export function PricingPage(): ReactNode {
           <PageHeading>
             <Display as="span">{STATEMENT.text}</Display>
           </PageHeading>
-          <Lead>{LEAD.text}</Lead>
+          {LEAD.map((paragraph) => (
+            <Lead key={paragraph.text}>
+              <Rich text={paragraph.text} />
+            </Lead>
+          ))}
         </Stack>
       </SideColumn>
-      <Callout tone="neutral" title="The licence in brief" data-testid="licence-brief">
+      <Callout tone="neutral" title={LICENCE.title} data-testid="licence-brief">
         <Stack gap="sm">
-          <span data-testid="licence-brief-text">{LICENCE_BRIEF.text}</span>
+          <BulletList>
+            {LICENCE.bullets.map((bullet) => (
+              <BulletItem key={bullet.text}>{bullet.text}</BulletItem>
+            ))}
+          </BulletList>
           {REPO_PUBLIC ? (
             <span>
-              <TextLink href={`${REPO_URL}/blob/main/LICENSE`}>Read the licence</TextLink>
+              <TextLink href={`${REPO_URL}/blob/main/LICENSE`}>{LICENCE.link}</TextLink>
             </span>
           ) : null}
         </Stack>
       </Callout>
+      <p data-testid="running-costs">
+        <Rich text={RUNNING_COSTS} />
+      </p>
       <ContactLine />
     </Stack>
   );

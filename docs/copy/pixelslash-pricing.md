@@ -220,3 +220,5 @@ The five personas in docs/personas/personas.json judged the drafts on opus. Each
 ## Owner's pick
 
 2026-12-11: the owner took Draft B.
+
+2026-12-11: the owner said the text of Draft B is final. Draft B as it stands at commit ac0f4b5 is the approved copy.

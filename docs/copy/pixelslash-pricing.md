@@ -34,3 +34,168 @@ One headline, the same in the h1, the footer and the share card. Its job: give t
 1. Facts: pixelslash FACTS.md at 2680af62 (PR #453), approved 2026-12-11. It has no price fact (see the gap).
 2. The card's licence bullet goes; the callout is the page's one licence statement.
 3. Facts: the price fact landed at pixelslash 2a1bad8 (PR #454); drafts read FACTS.md at that SHA.
+
+## Drafts
+
+Three drafts, each from its own claude-opus-5-5 run that saw only the outline, FACTS.md at 2a1bad8 and its style brief. Letters are neutral.
+
+### Draft A
+
+Headline: **PixelSlash is free today, with no paid features.**
+
+#### 1. Statement and lead
+
+**PixelSlash is free today, with no paid features.**
+
+The command line tool costs nothing. The review app costs nothing too, at pixelslash.dev or on your own machines.
+
+You can run all of it yourself: the review app in Docker or on your own Cloudflare account, and the tool from a clone of the source with Bun. We plan paid hosting of the review app later. It has no date yet.
+
+#### 2. The plan card
+
+Title: **Free today**
+
+- Run the review app in Docker with one `docker compose up`, or on your own Cloudflare account.
+- No feature sits behind a paid plan today.
+
+Button: **Run it yourself**
+
+#### 3. The licence in brief
+
+Title: **The licence in brief**
+
+PixelSlash is under the Elastic License 2.0. You may read the source, run it, self-host it and change it.
+
+You may not offer PixelSlash to others as a hosted service.
+
+Link: **Read the licence**
+
+#### 4. What it costs to run
+
+When you host the review app yourself, your own servers carry it. Before you choose where, read [what it costs to run PixelSlash](/pixelslash/docs/what-it-costs).
+
+#### 5. Contact line
+
+unchanged
+
+#### 6. Page description and share card
+
+Page description (pages.ts): PixelSlash is free today with no paid features, and the Elastic License 2.0 lets you read, run, change and self-host it.
+
+Share card title: **PixelSlash is free today, with no paid features.**
+
+#### Footer
+
+**PixelSlash is free today, with no paid features.**
+
+### Draft B
+
+Headline (h1, footer, share card): **PixelSlash costs nothing today.**
+
+#### 1. Statement and lead
+
+**PixelSlash costs nothing today.**
+
+The CLI, self-hosting and the hosted review app at pixelslash.dev are free, and no feature sits behind a paid plan. Paid hosting of the review app is planned, with no date.
+
+You can run all of it yourself: the review app in Docker or on your own Cloudflare account, and the CLI from a clone with `bun install`, then `bun run pixelslash`.
+
+#### 2. The plan card
+
+Title: **Self-hosted**
+
+- Runs in Docker with `docker compose up`, one image and one volume, or on your own Cloudflare account (Workers, D1, R2).
+- No feature sits behind a paid plan.
+
+Button: **Self-host the review app**
+
+#### 3. The licence in brief
+
+Title: **Licence: Elastic License 2.0**
+
+- You may read the source, run it, self-host it and change it.
+- You may not offer it to others as a hosted service.
+
+Link text: **Read the Elastic License 2.0**
+
+#### 4. What it costs to run
+
+Running costs are in the docs: **What it costs to run** (links `/pixelslash/docs/what-it-costs`)
+
+#### 5. Contact line
+
+unchanged
+
+#### 6. Page description and share card
+
+Page description (`pages.ts`): PixelSlash costs nothing today, with no feature behind a paid plan, and is under the Elastic License 2.0: you may run, change and self-host it, but not offer it to others as a hosted service.
+
+Share card title: **PixelSlash costs nothing today.**
+
+#### Footer
+
+PixelSlash costs nothing today.
+
+### Draft C
+
+Headline (h1, footer and share card): **PixelSlash costs nothing today.**
+
+#### 1. Statement and lead
+
+**PixelSlash costs nothing today.**
+
+The PixelSlash command line tool, self-hosting and the hosted review app at pixelslash.dev are free, and no feature sits behind a paid plan. Paid hosting of the review app is planned, with no date yet.
+
+You can run all of PixelSlash yourself: the review app in Docker or on your own Cloudflare account, and the tool from a clone of the repository with Bun.
+
+#### 2. The plan card
+
+Title: **PixelSlash, free today**
+
+- The review app runs in Docker, with one image, one volume and `docker compose up`, or on your own Cloudflare account (Workers, D1, R2).
+- No feature of PixelSlash sits behind a paid plan today.
+
+Button: **Self-host PixelSlash**
+
+#### 3. The licence in brief
+
+Title: **The licence in brief**
+
+- PixelSlash is under the Elastic License 2.0 (Elastic-2.0).
+- You may read the source, run PixelSlash, self-host it and change it.
+- You may not offer PixelSlash to others as a hosted service.
+
+Link: **Read the Elastic License 2.0**
+
+#### 4. What it costs to run
+
+To see what your own PixelSlash review app costs to run, read **what it costs to run PixelSlash** (links to `/pixelslash/docs/what-it-costs`).
+
+#### 5. Contact line
+
+unchanged
+
+#### 6. Page description and share card
+
+Page description (`pages.ts`): PixelSlash costs nothing today, with no feature behind a paid plan, and its Elastic License 2.0 lets you run it, self-host it and change it.
+
+Share card title: **PixelSlash costs nothing today.**
+
+Share card line: same as the page description.
+
+#### Footer
+
+PixelSlash costs nothing today.
+
+## Style briefs
+
+- Draft A: warm and story led.
+- Draft B: terse and technical.
+- Draft C: plain and direct.
+
+## Facts pass log
+
+- Draft A, lead: "put PixelSlash on your next pull request this afternoon, and nobody has to sign a purchase order first" cut. No fact backs a time, and the line fits any free product.
+- Draft A, licence and page description: "host it for your own team" became "self-host it". The licence fact sets no team limit.
+- Draft B, section 4: "Running costs for each setup" became "Running costs". The outline does not say the docs page covers each setup.
+- Drafts B and C: no other change. Every line maps to `price`, `paid-hosting`, `licence`, `self-host-docker`, `self-host-cloudflare`, `from-source` or `hosted-review-app`.

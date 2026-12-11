@@ -34,7 +34,7 @@ import * as psCompare from "#/pixelslash/pages/compare";
 import * as psHome from "#/pixelslash/pages/home";
 import * as psHowItWorks from "#/pixelslash/pages/how-it-works";
 import * as tools from "#/tools/tools";
-import { FACTS, type FactsProduct, factKind, isFactsProduct, licenceLine, parseFacts } from "./facts";
+import { FACTS, type FactsProduct, factKind, isFactsProduct, licenceLine, licenceOf, parseFacts } from "./facts";
 
 const SITE = resolve(import.meta.dirname, "../..");
 const REPO = resolve(SITE, "../..");
@@ -256,7 +256,6 @@ describe("the licence lines", () => {
     "uislash.html": "uislash",
     "taskslash.html": "taskslash",
     "flakeslash.html": "flakeslash",
-    "pixelslash.html": "pixelslash",
     "pixelslash/pricing.html": "pixelslash",
     "toggleslash.html": "toggleslash",
     "developers.html": "pixelslash",
@@ -267,6 +266,11 @@ describe("the licence lines", () => {
       const lines = [...built(file).matchAll(new RegExp(`data-licence-line="${product}"[^>]*>([\\s\\S]*?)</`, "g"))];
       expect(lines.length, `${file} has no ${product} licence line`).toBeGreaterThan(0);
     }
+  });
+
+  test("the PixelSlash home names PixelSlash with its licence in the shell footer, where its licence shows", () => {
+    const html = built("pixelslash.html");
+    expect(text(html.slice(html.lastIndexOf("<footer")))).toContain(`${licenceOf("pixelslash")}: PixelSlash`);
   });
 
   test("every licence line on the site is its facts file's licence text", () => {

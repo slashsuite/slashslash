@@ -13,7 +13,7 @@ const THEMES = ["light", "dark"] as const;
 const PATHS = ["/pixelslash", "/pixelslash/pricing"] as const;
 
 /** The closing call to action's headline on /pixelslash. */
-const CLOSING = "Your pixels stay on your machine.";
+const CLOSING = "Shots go only where you send them";
 
 /** The largest share of the h1's size an h2 may have. */
 const BELOW = 0.75;

@@ -256,7 +256,6 @@ describe("the licence lines", () => {
     "uislash.html": "uislash",
     "taskslash.html": "taskslash",
     "flakeslash.html": "flakeslash",
-    "pixelslash/pricing.html": "pixelslash",
     "toggleslash.html": "toggleslash",
     "developers.html": "pixelslash",
   };
@@ -268,10 +267,12 @@ describe("the licence lines", () => {
     }
   });
 
-  test("the PixelSlash home names PixelSlash with its licence in the shell footer, where its licence shows", () => {
-    const html = built("pixelslash.html");
-    expect(text(html.slice(html.lastIndexOf("<footer")))).toContain(`${licenceOf("pixelslash")}: PixelSlash`);
-  });
+  for (const file of ["pixelslash.html", "pixelslash/pricing.html"]) {
+    test(`${file} names PixelSlash with its licence in the shell footer, where its licence shows`, () => {
+      const html = built(file);
+      expect(text(html.slice(html.lastIndexOf("<footer")))).toContain(`${licenceOf("pixelslash")}: PixelSlash`);
+    });
+  }
 
   test("every licence line on the site is its facts file's licence text", () => {
     for (const file of PAGES) {

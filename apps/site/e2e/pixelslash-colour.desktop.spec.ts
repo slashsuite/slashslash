@@ -1,5 +1,4 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { CARDS, COMMITMENT } from "../src/pixelslash/content/pricing.ts";
 import { open } from "./ready.ts";
 
 /*
@@ -19,16 +18,8 @@ const inks = (locator: Locator): Promise<string[]> =>
     nodes.map((node) => getComputedStyle(node).color),
   );
 
-/** The ink of each line the plan card includes: the licence line's words, the self-host line and the commitment. */
-async function cardBodies(page: Page): Promise<string[]> {
-  const plan = page.getByTestId("pricing-plan");
-  const bodies = [
-    colour(page, "[data-testid=pricing-plan] [data-licence-line]"),
-    ...CARDS.flatMap((card) => ("text" in card.body ? [inks(plan.getByText(card.body.text))] : [])),
-    inks(plan.getByText(COMMITMENT.text)),
-  ];
-  return (await Promise.all(bodies)).flat();
-}
+/** The ink of each bullet in the plan card, read on the list item, so a code span inside one does not count. */
+const cardBodies = (page: Page): Promise<string[]> => colour(page, "[data-testid=pricing-plan] li");
 
 for (const theme of THEMES) {
   test.describe(theme, () => {
@@ -54,7 +45,7 @@ for (const theme of THEMES) {
 
     test("pricing has one accent and its plan's lines share one ink", async ({ page }) => {
       await open(page, "/pixelslash/pricing");
-      const links = await colour(page, "[data-testid=licence-brief] a, [data-testid=contact-line] a");
+      const links = await colour(page, "[data-testid=licence-brief] a, [data-testid=running-costs] a, [data-testid=contact-line] a");
       const icons = await colour(page, "[data-testid=pricing-plan] svg");
       expect(links.length).toBeGreaterThan(0);
       expect(icons.length).toBeGreaterThan(0);
@@ -64,7 +55,7 @@ for (const theme of THEMES) {
       const [brief] = await colour(page, "[data-testid=licence-brief]");
       expect(contact).toBe(brief);
       const bodies = await cardBodies(page);
-      expect(bodies).toHaveLength(3);
+      expect(bodies).toHaveLength(2);
       expect(new Set(bodies).size).toBe(1);
     });
   });

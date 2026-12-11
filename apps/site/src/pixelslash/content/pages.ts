@@ -50,8 +50,8 @@ const LIST = [
     label: "Pricing",
     title: "Pricing · PixelSlash",
     description: {
-      text: "PixelSlash is free and you can run all of it yourself. There is no paid plan to buy; the whole product is in the source-available repository.",
-      facts: ["pixelslash/licence", "pixelslash/self-host-docker", "pixelslash/self-host-cloudflare", "pixelslash/from-source"],
+      text: "PixelSlash costs nothing today, with no feature behind a paid plan, and is under the Elastic License 2.0: you may run, change and self-host it, but not offer it to others as a hosted service.",
+      facts: ["pixelslash/price", "pixelslash/licence"],
     },
   },
   {

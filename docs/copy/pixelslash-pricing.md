@@ -199,3 +199,20 @@ PixelSlash costs nothing today.
 - Draft A, licence and page description: "host it for your own team" became "self-host it". The licence fact sets no team limit.
 - Draft B, section 4: "Running costs for each setup" became "Running costs". The outline does not say the docs page covers each setup.
 - Drafts B and C: no other change. Every line maps to `price`, `paid-hosting`, `licence`, `self-host-docker`, `self-host-cloudflare`, `from-source` or `hosted-review-app`.
+
+## Persona knockout
+
+The five personas in docs/personas/personas.json judged the drafts on opus. Each persona saw neutral letters and played the three pairs in both orders (six matches). The user base question came first. The panel advises; it does not decide.
+
+| Persona | In the user base | A | B | C | Reason in brief |
+| --- | --- | --- | --- | --- | --- |
+| Priya | no (her page is the home page only) | 4 | 0 | 2 | A says free in plain words with no Workers, D1, R2 or bun commands. C beat B on less jargon. |
+| Marcus | yes | 0 | 4 | 2 | B gives commands to copy and the infrastructure. C has the infrastructure but no CLI command. A says the least. |
+| Sam | yes | 0 | 4 | 2 | B is the only draft with a command to paste, and it names the licence and both its may and may not in one place. |
+| Dana | yes | 0 | 4 | 2 | B and C put paid hosting in the first paragraph; B is shorter and plain on what the licence forbids. |
+| Leo | yes | 0 | 4 | 2 | B has clear link and button labels out of context and the least filler. A's labels are too generic. |
+| **Total** | | **4** | **16** | **10** | |
+
+- **Winner: Draft B** (16 of 30 matches; 16 of 24 without Priya). It won every match it played for Marcus, Sam, Dana and Leo.
+- **Runner up: Draft C** (10). C against A, head to head: C 8, A 2.
+- **Note:** Priya is not in this page's user base, and she put B last. Dana, the outline's first reader, put B first.

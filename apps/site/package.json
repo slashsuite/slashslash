@@ -18,7 +18,7 @@
     "@slashsuite/themes": "^0.7.1",
     "@slashsuite/ui-react": "^0.18.6",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "marked": "^18",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -26,7 +26,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@types/node": "catalog:",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

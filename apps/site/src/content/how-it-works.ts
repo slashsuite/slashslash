@@ -192,8 +192,8 @@ export const STATUS: {
     {
       bold: "ToggleSlash:",
       line: {
-        text: "ToggleSlash: rollouts that raise the share of users in automatic steps, and user accounts and roles so a team stops sharing one admin token.",
-        facts: ["toggleslash/progressive-rollouts", "toggleslash/user-accounts-and-roles"],
+        text: "ToggleSlash: rollouts that raise the share of users in automatic steps.",
+        facts: ["toggleslash/progressive-rollouts"],
       },
     },
     {

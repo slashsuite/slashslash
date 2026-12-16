@@ -9,10 +9,6 @@
       "run": "bun install --frozen-lockfile"
     },
     {
-      "name": "audit",
-      "run": "bun run audit"
-    },
-    {
       "name": "moon",
       "run": "bunx moon run --concurrency 3 :lint :typecheck :build :test",
       "env": {

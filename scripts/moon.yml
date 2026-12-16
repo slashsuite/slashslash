@@ -25,6 +25,7 @@ tasks:
       - "**/*"
       - "/gate.json"
       - "/.github/workflows/ci.yml"
+      - "/.github/workflows/audit.yml"
       - "/.github/actions/playwright/action.yml"
     options:
       runFromWorkspaceRoot: true

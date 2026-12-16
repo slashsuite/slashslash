@@ -21,7 +21,6 @@ A change is ready when all of these pass from a fresh checkout (CI runs the same
 
 ```bash
 bun install
-bun run audit           # bun audit: npm advisories for every installed package
 bun run typecheck       # astro check and tsc, strict, on every project
 bun run lint            # oxlint (type-aware, warnings fail), check-slop, check-dashes, knip
 bun run format:check    # oxfmt; `bun run format` fixes it
@@ -29,6 +28,8 @@ bun run test            # Vitest on the built site, bun test on the scripts
 bun run build
 bunx moon run site:e2e  # Playwright: every page on a Chromium desktop and a Chromium phone
 ```
+
+See [the separate daily audit](.github/workflows/audit.yml) or run `bun run audit` locally.
 
 The first e2e run on a machine needs the browser:
 `(cd apps/site && bunx playwright install chromium-headless-shell)`.

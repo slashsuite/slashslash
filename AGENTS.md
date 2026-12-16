@@ -21,7 +21,6 @@ and a change is green when all of them pass **from the worktree**:
 ```bash
 bun scripts/check-workflows.ts .github/workflows/*.yml   # no trigger a fork can abuse, no self-hosted runner
 bun install --frozen-lockfile     # a fresh worktree has no node_modules
-bun run audit                     # bun audit: npm advisories for every installed package
 MOON_BASE=origin/main bunx moon run --concurrency 3 :lint :typecheck :build :test
 bunx knip                         # unused files, exports and dependencies
 bun run format:check              # oxfmt --check (`bun run format` fixes)
@@ -29,6 +28,8 @@ bun scripts/check-dashes.ts       # no em or en dash
 (cd apps/site && bunx playwright install chromium-headless-shell)
 MOON_BASE=origin/main bunx moon run site:e2e   # Playwright on the production build
 ```
+
+See [the separate daily audit](.github/workflows/audit.yml) or run `bun run audit` locally.
 
 `gate.json` lists the gate steps in CI order. `scripts/gate.test.ts` keeps it equal to `ci.yml`.
 

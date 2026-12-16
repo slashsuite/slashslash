@@ -90,7 +90,10 @@ describe("dependency reporting", () => {
   const report = job(audit, "audit");
   const advisory = { "bun run audit": 1 };
 
-  for (const [name, plan] of [["PR", ci], ["local", record(JSON.parse(read("gate.json")))]] as const) {
+  for (const [name, plan] of [
+    ["PR", ci],
+    ["local", record(JSON.parse(read("gate.json")))],
+  ] as const) {
     test(`${name} skips audit but blocks on failed tests`, () => {
       const runs = list(plan, ["steps"]).map((step) => str(step["run"]));
       expect(runs.join("\n")).not.toMatch(/\baudit\b/);

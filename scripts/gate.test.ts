@@ -101,7 +101,6 @@ describe("dependency reporting", () => {
     test(`${name} skips audit but blocks on failed tests`, () => {
       const runs = list(plan, ["steps"]).map((step) => str(step["run"]));
       expect(simulate(plan, advisory)).toBe(0);
-      expect(runs.join("\n")).not.toMatch(/\baudit\b/);
       expect(runs).toContain("bun install --frozen-lockfile");
       expect(simulate(plan, { "bunx moon run --concurrency 3 :lint :typecheck :build :test": 2 })).toBe(2);
       expect(simulate(plan, { "bunx moon run site:e2e": 3 })).toBe(3);

@@ -62,3 +62,55 @@ describe("gate.json", () => {
     }
   });
 });
+
+type Step = Record<string, unknown>;
+
+const record = (value: unknown): Step => {
+  if (!isRecord(value)) throw new Error("expected a mapping");
+  return value;
+};
+
+const workflow = (name: string) => record(Bun.YAML.parse(read(`.github/workflows/${name}.yml`)));
+const job = (doc: Step, name: string) => record(record(doc["jobs"])[name]);
+
+// Only stub shell commands. Action expansion is covered by the parity check above.
+const simulate = (plan: Step, exits: Record<string, number>): number => {
+  for (const step of list(plan, ["steps"])) {
+    const run = str(step["run"]);
+    if (!run) continue;
+    const exit = exits[run] ?? 0;
+    if (exit && step["continue-on-error"] !== true) return plan["continue-on-error"] === true ? 0 : exit;
+  }
+  return 0;
+};
+
+describe("dependency reporting", () => {
+  const ci = job(workflow("ci"), "gate");
+  const audit = workflow("audit");
+  const report = job(audit, "audit");
+  const advisory = { "bun run audit": 1 };
+
+  for (const [name, plan] of [["PR", ci], ["local", record(JSON.parse(read("gate.json")))]] as const) {
+    test(`${name} skips audit but blocks on failed tests`, () => {
+      const runs = list(plan, ["steps"]).map((step) => str(step["run"]));
+      expect(runs.join("\n")).not.toMatch(/\baudit\b/);
+      expect(runs).toContain("bun install --frozen-lockfile");
+      expect(simulate(plan, advisory)).toBe(0);
+      expect(simulate(plan, { "bunx moon run --concurrency 3 :lint :typecheck :build :test": 2 })).toBe(2);
+      expect(simulate(plan, { "bunx moon run site:e2e": 3 })).toBe(3);
+    });
+  }
+
+  test("daily and manual runs on main surface audit failures", () => {
+    expect(audit["on"]).toEqual({ schedule: [{ cron: "37 5 * * *" }], workflow_dispatch: null });
+    expect(audit["permissions"]).toEqual({ contents: "read" });
+    expect(report["if"]).toBe("github.ref == 'refs/heads/main'");
+    const steps = list(report, ["steps"]);
+    const setup = list(ci, ["steps"]);
+    expect(steps[0]?.["uses"]).toBe(setup[0]?.["uses"]);
+    expect(steps[1]).toEqual(setup[1]);
+    expect(steps.slice(2)).toEqual([{ run: "bun install --frozen-lockfile" }, { name: "audit", run: "bun run audit" }]);
+    expect(simulate(report, advisory)).toBe(1);
+    expect(simulate(report, {})).toBe(0);
+  });
+});

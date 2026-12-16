@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Daily, so a new advisory on main shows up without waiting for the next pull request.
+  # Exercise the full gate daily even when main has no new commits.
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
@@ -41,7 +41,6 @@ jobs:
       # but Bun.
       - run: bun scripts/check-workflows.ts .github/workflows/*.yml
       - run: bun install --frozen-lockfile
-      - run: bun run audit
       - run: bunx moon run --concurrency 3 :lint :typecheck :build :test
       # Unused files, exports and dependencies across the workspace, which no moon task covers.
       - run: bunx knip

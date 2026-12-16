@@ -20,8 +20,7 @@ before they are built: a change to the copy starts as an issue, not a pull reque
 A change is ready when all of these pass from a fresh checkout (CI runs the same):
 
 ```bash
-bun install
-bun run audit           # bun audit: npm advisories for every installed package
+bun install --frozen-lockfile
 bun run typecheck       # astro check and tsc, strict, on every project
 bun run lint            # oxlint (type-aware, warnings fail), check-slop, check-dashes, knip
 bun run format:check    # oxfmt; `bun run format` fixes it
@@ -29,6 +28,9 @@ bun run test            # Vitest on the built site, bun test on the scripts
 bun run build
 bunx moon run site:e2e  # Playwright: every page on a Chromium desktop and a Chromium phone
 ```
+
+Dependency advisories appear as failures in the separate `audit.yml` workflow. It runs daily and
+on demand on `main`. Run `bun run audit` locally to check advisories without blocking a pull request.
 
 The first e2e run on a machine needs the browser:
 `(cd apps/site && bunx playwright install chromium-headless-shell)`.

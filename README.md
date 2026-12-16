@@ -86,13 +86,15 @@ bun run typecheck     # site:typecheck (astro check), scripts:typecheck (tsc) an
 bun run format:check  # oxfmt --check; `bun run format` fixes it
 bun run build         # site:build
 bun run test          # site:test, which builds first, scripts:test and self-host:test
-bun run audit         # bun audit
 bunx moon run site:e2e
 ```
 
+Dependency advisories appear as failures in the separate `audit.yml` workflow. It runs daily and
+on demand on `main`. Run `bun run audit` locally to check advisories without blocking a pull request.
+
 The moon scripts run `moon run --concurrency 3 :<task>` across the projects. CI (`ci.yml`) first runs
 `scripts/check-workflows.ts` over the workflows, which refuses a trigger a fork could drive with more than a
-read-only token and a self-hosted runner, then the audit, `bunx moon run --concurrency 3 :lint :typecheck
+read-only token and a self-hosted runner, then a frozen install, `bunx moon run --concurrency 3 :lint :typecheck
 :build :test`, knip, `format:check` and the dash check. It then runs the browser tests as its own step,
 `bunx moon run site:e2e` (Playwright, the production build on a Chromium desktop and a Chromium phone), after
 installing `chromium-headless-shell` through `.github/actions/playwright`, which caches the browser and its

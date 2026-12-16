@@ -29,8 +29,7 @@ bun scripts/check-dashes.ts       # no em or en dash
 MOON_BASE=origin/main bunx moon run site:e2e   # Playwright on the production build
 ```
 
-Dependency advisories appear as failures in the separate `audit.yml` workflow. It runs daily and
-on demand on `main`. Run `bun run audit` locally to check advisories without blocking a pull request.
+See [the separate daily audit](.github/workflows/audit.yml) or run `bun run audit` locally.
 
 `gate.json` lists the gate steps in CI order. `scripts/gate.test.ts` keeps it equal to `ci.yml`.
 

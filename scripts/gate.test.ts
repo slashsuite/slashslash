@@ -79,7 +79,11 @@ const simulate = (plan: Step, exits: Record<string, number>): number => {
     const run = str(step["run"]);
     if (!run) continue;
     const exit = exits[run] ?? 0;
-    if (exit && step["continue-on-error"] !== true) return plan["continue-on-error"] === true ? 0 : exit;
+    if (!exit) continue;
+    // Fail closed if a stubbed command starts depending on Actions expressions.
+    expect(step["if"]).toBeUndefined();
+    for (const scope of [plan, step]) expect(["undefined", "boolean"]).toContain(typeof scope["continue-on-error"]);
+    if (step["continue-on-error"] !== true) return plan["continue-on-error"] === true ? 0 : exit;
   }
   return 0;
 };
@@ -96,9 +100,9 @@ describe("dependency reporting", () => {
   ] as const) {
     test(`${name} skips audit but blocks on failed tests`, () => {
       const runs = list(plan, ["steps"]).map((step) => str(step["run"]));
+      expect(simulate(plan, advisory)).toBe(0);
       expect(runs.join("\n")).not.toMatch(/\baudit\b/);
       expect(runs).toContain("bun install --frozen-lockfile");
-      expect(simulate(plan, advisory)).toBe(0);
       expect(simulate(plan, { "bunx moon run --concurrency 3 :lint :typecheck :build :test": 2 })).toBe(2);
       expect(simulate(plan, { "bunx moon run site:e2e": 3 })).toBe(3);
     });
@@ -114,6 +118,5 @@ describe("dependency reporting", () => {
     expect(steps[1]).toEqual(setup[1]);
     expect(steps.slice(2)).toEqual([{ run: "bun install --frozen-lockfile" }, { name: "audit", run: "bun run audit" }]);
     expect(simulate(report, advisory)).toBe(1);
-    expect(simulate(report, {})).toBe(0);
   });
 });

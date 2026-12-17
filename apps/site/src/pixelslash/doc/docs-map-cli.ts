@@ -90,6 +90,13 @@ export const CAPTURE_PAGES: readonly DocPageDef[] = [
     exits: true,
   },
   {
+    slug: "walkthrough",
+    title: "Compare a walkthrough",
+    group: "capture",
+    sections: ["Comparing a walkthrough"],
+    exits: true,
+  },
+  {
     slug: "compare-dirs",
     title: "Compare two snapshot dirs",
     group: "capture",

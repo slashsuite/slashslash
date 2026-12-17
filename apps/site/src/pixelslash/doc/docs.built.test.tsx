@@ -286,6 +286,22 @@ describe("the built docs pages", () => {
     ...DOC_PAGES.map((page) => ({ path: `/pixelslash/docs/${page.slug}`, file: `pixelslash/docs/${page.slug}.html`, h1: page.title })),
   ];
 
+  test("the walkthrough appears once between parity and directory comparison", () => {
+    const walkthrough = "pixelslash/docs/walkthrough.html";
+    const anchor = "comparing-a-walkthrough";
+    const owners = files.flatMap(({ file }) =>
+      idsIn(built(file))
+        .filter((id) => id === anchor)
+        .map(() => file),
+    );
+    expect(owners).toEqual([walkthrough]);
+    expect(ANCHOR_PAGE[anchor]).toBe("walkthrough");
+    const html = built(walkthrough);
+    const nav = html.match(/<nav[^>]*data-testid="docs-prev-next"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    expect([...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1])).toEqual(["/pixelslash/docs/parity", "/pixelslash/docs/compare-dirs"]);
+    expect(decode(html)).toContain("pixelslash walkthrough cart.ts --live http://localhost:4100 --local http://localhost:4200 --out cart-review");
+  });
+
   test.each(files)("$file has one h1, the page's title, and wears the PixelSlash card", ({ file, h1 }) => {
     const html = built(file);
     const headings = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => decode(m[1] ?? ""));

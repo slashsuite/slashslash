@@ -16,19 +16,37 @@ type Theme = (typeof THEMES)[number];
 
 const ROUTES = [...PAGES.map((page) => ({ path: page.path, status: 200 })), { path: "/no-such-page", status: 404 }];
 
-/** Whether the page has more below the fold. */
-const moreBelow = (page: Page): Promise<boolean> => page.evaluate(() => window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 1);
-
-/**
- * Down one viewport, and again until nothing is left below. scrollBy, not mouse.wheel: it scrolls the
- * same on a touch phone and a desktop.
- */
+/** Recheck the page height after each step in case lazy content extends the page. */
 async function scrollDown(page: Page): Promise<void> {
-  if (!(await moreBelow(page))) return;
-  const before = await page.evaluate(() => window.scrollY);
-  await page.evaluate(() => window.scrollBy(0, window.innerHeight));
-  await expect.poll(() => page.evaluate(() => window.scrollY)).not.toBe(before);
-  await scrollDown(page);
+  const { scrollY, innerHeight, scrollHeight } = await page.evaluate(async () => {
+    const root = document.documentElement;
+    await new Promise<void>((resolve) => {
+      let steps = 0;
+      function advance(): void {
+        if (steps >= 100 || window.scrollY + window.innerHeight >= root.scrollHeight - 1) {
+          resolve();
+          return;
+        }
+        window.scrollTo(0, window.scrollY + window.innerHeight);
+        steps++;
+        scheduleStep();
+      }
+      // Start on a frame too, so the first two scrolls do not share a rendering opportunity.
+      function scheduleStep(): void {
+        const frame = requestAnimationFrame(() => {
+          clearTimeout(timer);
+          advance();
+        });
+        const timer = window.setTimeout(() => {
+          cancelAnimationFrame(frame);
+          advance();
+        }, 100);
+      }
+      scheduleStep();
+    });
+    return { scrollY: window.scrollY, innerHeight: window.innerHeight, scrollHeight: root.scrollHeight };
+  });
+  expect(scrollY + innerHeight, `scrollY=${scrollY}, innerHeight=${innerHeight}, scrollHeight=${scrollHeight}`).toBeGreaterThanOrEqual(scrollHeight - 1);
 }
 
 /** Down one viewport at a time, so every lazy loader fires, then waits for the images to settle. */

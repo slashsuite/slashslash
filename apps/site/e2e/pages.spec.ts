@@ -29,7 +29,10 @@ async function scrollDown(page: Page): Promise<void> {
         }
         window.scrollTo(0, window.scrollY + window.innerHeight);
         steps++;
-        // Chromium can stop delivering frames while the page still responds to timers.
+        scheduleStep();
+      }
+      // Start on a frame too, so the first two scrolls do not share a rendering opportunity.
+      function scheduleStep(): void {
         const frame = requestAnimationFrame(() => {
           clearTimeout(timer);
           advance();
@@ -39,7 +42,7 @@ async function scrollDown(page: Page): Promise<void> {
           advance();
         }, 100);
       }
-      advance();
+      scheduleStep();
     });
     return { scrollY: window.scrollY, innerHeight: window.innerHeight, scrollHeight: root.scrollHeight };
   });

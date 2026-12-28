@@ -6,7 +6,7 @@ each step. `/how-it-works` is checked against it, and a dashboard can place live
 ## Source of truth
 
 The machine is defined in code, in the omnislash repo: `platform/state-machine/src/role.ts`. That file is the single
-source of truth. It has 21 states and 39 moves, across 5 stages (idea, plan, build, ship, done) and 7 roles.
+source of truth. It has 21 states and 40 moves, across 5 stages (idea, plan, build, ship, done) and 7 roles.
 
 - `docs/role-state-machine.json` is generated from it by `bunx moon run state-machine:export` in omnislash. Each
   state has its label, role, stage, whether a human is required, and whether it is terminal. Each move has its label,
@@ -19,7 +19,7 @@ source of truth. It has 21 states and 39 moves, across 5 stages (idea, plan, bui
   To change the machine, change `role.ts`. The tables in this document are copied from the JSON; when a sync changes the JSON, update them in the
   same pull request.
 
-**Sources.** A source starting `skills/` is `skills/<name>/SKILL.md:<line>` in the omnibus repo at
+**Sources.** A skill source with a heading points to OmniSlash. A skill source with a line number points to the omnibus repo at
 `74cca003 (2026-11-21)`. A source starting `platform/` or `apps/cli/` is `<path>#<function or event>` in
 omnislash: the function that applies the move.
 
@@ -71,7 +71,7 @@ Every move in the JSON, grouped by the stage it leaves, in JSON order.
 |---|---|---|---|---|---|
 | exploring | confirm_complete | idea looks complete | thought looks whole; muse asks with the question tool | muse | `skills/ob-muse/SKILL.md:22` |
 | confirm_complete | exploring | needs more thought | owner says no or let me think | owner | `skills/ob-muse/SKILL.md:24` |
-| confirm_complete | backlog | file the ticket | owner says yes; ob add, then t3_thread_send (queue) to the team architect | muse | `skills/ob-muse/SKILL.md:23` |
+| confirm_complete | backlog | file the ticket | owner says yes; ob add, then t3_thread_send (queue) to the team architect | owner | `skills/ob-muse/SKILL.md:23` |
 | exploring | parked_idea | park for later | owner asks to note a raw idea; ob add + ob tag idea | muse | `skills/ob-muse/SKILL.md:24` |
 | parked_idea | exploring | revisit the idea | owner returns to the idea; the muse explores it again | owner | `skills/ob-architect/SKILL.md:261` |
 
@@ -82,13 +82,14 @@ Every move in the JSON, grouped by the stage it leaves, in JSON order.
 | backlog | drilling | pick up to shape | architect picks the ticket up and writes its ## Drilled section | architect | `skills/ob-architect/SKILL.md:320` |
 | drilling | checking | send for brief check | architect seals its score; runs the Haiku checker on ob spinoff brief | architect | `skills/ob-architect/SKILL.md:401` |
 | checking | queued | brief passes, dispatch | ob spinoff check: every checker question resolved (go); ob spinoff <ref> | architect | `platform/cli-coord/src/spinoff-check.ts#refuseUncheckedDispatch` |
-| checking | drilling | gaps found, revise | ob spinoff check: an unresolved question (no-go); change the ticket, at most twice | reviewer | `skills/ob-architect/SKILL.md:418` |
+| checking | drilling | gaps found, revise | ob spinoff check: an unresolved question (no-go); change the ticket, at most twice | architect | `skills/ob-architect/SKILL.md:418` |
 | drilling | owner_plan_call | ask owner | the open question is the owner's call | architect | `skills/ob-architect/SKILL.md:422` |
 | owner_plan_call | drilling | owner answers | owner answers | owner | `skills/ob-architect/SKILL.md:422` |
 | backlog | spike | run a spike | a spike is exempt from ## Drilled: dispatched straight from the backlog | architect | `platform/cli-coord/src/spinoff-check.ts#refuseUncheckedDispatch` |
 | backlog | queued | dispatch without check | --no-check is exempt from ## Drilled: ob spinoff <ref> --no-check '<why>' | architect | `platform/cli-coord/src/spinoff-check.ts#refuseUncheckedDispatch` |
 | drilling | spike | run a spike | unknown only by trying; spike ticket dispatched (no score, needs Questions, Box, Done when) | architect | `platform/cli-coord/src/spinoff-check.ts#refuseUncheckedDispatch` |
-| spike | drilling | report findings | spike answers with ob note on the parent; architect rescores | builder | `skills/ob-architect/SKILL.md:434` |
+| spike | drilling | report findings for owner review | builder records findings on the parent with ob note; reviewed answer goes directly to the architect for owner review | builder | `skills/ob-architect/SKILL.md#spikes` |
+| spike | closed | close on the owner’s explicit instruction | owner names the spike and asks to close it, then the architect runs ob close <ref> --owner-yes | architect | `platform/state-machine/src/item.ts#to:done` |
 | drilling | queued | dispatch without check | still under 70 after two tries: ob spinoff <ref> --no-check '<why>' | architect | `platform/cli-coord/src/spinoff-check.ts#refuseUncheckedDispatch` |
 
 **Build**
@@ -103,7 +104,7 @@ Every move in the JSON, grouped by the stage it leaves, in JSON order.
 | building | failed | called off or lost the trial | abandoned, or lost a trial pair | architect | `platform/state-machine/src/spinoff.ts#fail` |
 | building | reviewing | send for diff review | build and local gate done; review legs launched on git diff main...HEAD | builder | `skills/ob-spinoff/SKILL.md:181` |
 | reviewing | building | issues found, fix | a wrong finding, or a rejected answer, is open; fix and run the next (rebuttal) round | reviewer | `skills/ob-skeptical-review/SKILL.md:266` |
-| reviewing | pr_ci | review clean, open PR | 0 open; rebase, push, gh pr create | builder | `skills/ob-spinoff/SKILL.md:212` |
+| reviewing | pr_ci | review clean, open PR | 0 open; verify target mergeability, push, gh pr create | builder | `skills/ob-spinoff/SKILL.md:212` |
 | pr_ci | building | CI failed, fix | a CI check fails; fix on the branch | builder | `platform/cli-coord/src/commands/spinoff.ts#assertHandoffCiForRow` |
 | pr_ci | handed_off | CI green, hand off | verdict landable and CI green: ob spinoff handoff (note to the team sentinel, else architect) | builder | `platform/state-machine/src/spinoff.ts#handoff` |
 | pr_ci | owner_call | needs owner sign-off | verdict needs-human; builder asks with the question tool | builder | `skills/ob-spinoff/SKILL.md:114` |
@@ -117,10 +118,10 @@ Every move in the JSON, grouped by the stage it leaves, in JSON order.
 
 | From | To | Label | Event | Actor | Source |
 |---|---|---|---|---|---|
-| handed_off | gating | start check | the sentinel (else the architect) reads its inbox, oldest first, and starts the gate | sentinel | `apps/cli/src/inbox.ts#listRoleMessages` |
-| gating | updating_pr | send back to fix | red CI, a Done when item unmet, a claim it cannot verify, or a PR that conflicts (or is behind main with an overlap): ob spinoff sendback to the builder | sentinel | `platform/state-machine/src/spinoff.ts#sendback` |
+| handed_off | gating | start check | the sentinel (else the architect) reads its inbox, oldest first, and starts the gate: ob spinoff phase <ref> gating | sentinel | `platform/cli-coord/src/commands/spinoff.ts#setSpinoffPhase` |
+| gating | updating_pr | send back to fix | red CI, a Done when item unmet or a claim it cannot verify: ob spinoff sendback to the builder | sentinel | `platform/state-machine/src/spinoff.ts#sendback` |
 | updating_pr | handed_off | fixed, hand off again | builder fixes it on the branch, pushes, CI green: ob spinoff handoff again | builder | `platform/state-machine/src/spinoff.ts#handoff` |
-| gating | owner_merge_call | ask owner to call it | a taste call, a waived check, or a known flake | sentinel | `skills/ob-sentinel/SKILL.md:51` |
+| gating | owner_merge_call | ask owner to call it | a taste call, a waived check, or a known flake | sentinel | `skills/ob-sentinel/SKILL.md:79` |
 | owner_merge_call | gating | owner decides | owner answers | owner | `skills/ob-land/SKILL.md:198` |
 | gating | closed | merge and ship | every gate question yes: gh pr merge --squash, ob deploy run --sha, then ob close (ticket done, rows landed, unread handoffs withdrawn) | sentinel | `platform/state-machine/src/item.ts#to:done` |
 
@@ -138,7 +139,7 @@ These are the states with `human_required: true`, drawn with the `human` class i
 `owner_call` covers both a builder's `needs-human` verdict (built, with a PR, waiting on the owner's yes) and a
 `blocked` verdict (no PR, waiting on a decision or access). Only the first can go straight to `handed_off`.
 
-Two human touches sit outside this machine: a PixelSlash accept or reject happens inside a CI check while the work is in
+The architect closes a spike only when the owner explicitly requests it. Two other human decisions sit outside this machine: a PixelSlash accept or reject happens inside a CI check while the work is in
 `pr_ci`, and anything sent externally always waits for the owner.
 
 ## 4. Loops and terminal states
@@ -151,7 +152,7 @@ Two human touches sit outside this machine: a PixelSlash accept or reject happen
 | parked_idea → exploring | the owner revisits a parked idea |
 | checking → drilling | the reviewer found gaps in the brief |
 | owner_plan_call → drilling | the owner answered a planning question |
-| spike → drilling | the spike's findings rescore the ticket |
+| spike → drilling | the architect receives the findings for owner review |
 | launching → queued | a launch retry |
 | reviewing → building | a review finding is open |
 | pr_ci → building | CI is red |
@@ -160,7 +161,7 @@ Two human touches sit outside this machine: a PixelSlash accept or reject happen
 | gating → updating_pr → handed_off | the sentinel sends the PR back; the builder fixes it and hands off again |
 | owner_merge_call → gating | the owner made the merge call |
 
-**Terminal states.** `closed` (shipped: merged, deployed, ticket done) and `failed` (called off, lost a trial, or failed
+**Terminal states.** `closed` (shipped work or a spike closed at the owner’s request) and `failed` (called off, lost a trial, or failed
 to start). There is no move out of either.
 
 ## 5. One sentinel, many builders

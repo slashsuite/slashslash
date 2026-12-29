@@ -25,9 +25,9 @@ const path =
   Astro.routePattern === "/404"
     ? "/404"
     : Astro.url.pathname
-    .replace(/\.html$/, "")
-    .replace(/(^|\/)index$/, "")
-    .replace(/\/+$/, "") || "/";
+        .replace(/\.html$/, "")
+        .replace(/(^|\/)index$/, "")
+        .replace(/\/+$/, "") || "/";
 // The page's own share card (the suite's on the 404 page), as an absolute URL: link previews in chat apps want one.
 const card = ogCardFor(path);
 const shareImage = `${SITE_URL}/og/${card.slug}.png`;

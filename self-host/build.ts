@@ -14,6 +14,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { normalizeExitCode } from "./exit-code.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
 
@@ -45,7 +46,7 @@ function run(args: string[], quiet = false): number {
     stdout: quiet ? "ignore" : "inherit",
     stderr: quiet ? "ignore" : "inherit",
   });
-  return result.exitCode;
+  return normalizeExitCode(result.exitCode);
 }
 
 export function build(tag: string, version = `${readVersion()}-dev`): void {

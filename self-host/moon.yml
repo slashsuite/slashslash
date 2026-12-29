@@ -23,6 +23,7 @@ tasks:
   test:
     command: "bun test proxmox"
     inputs:
+      - "exit-code.ts"
       - "proxmox/**"
   chart:
     command: "bun chart.ts"

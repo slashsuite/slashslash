@@ -8,6 +8,7 @@ import { afterAll, beforeAll } from "bun:test";
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { normalizeExitCode } from "../exit-code.ts";
 
 export const SCRIPT = join(import.meta.dir, "install.sh");
 const SECRET = "s3cret-value-never-printed";
@@ -102,7 +103,7 @@ export function useHarness(): Harness {
       stdin: "ignore",
     });
     return {
-      code: p.exitCode,
+      code: normalizeExitCode(p.exitCode),
       out: p.stdout.toString(),
       err: p.stderr.toString(),
       calls: readFileSync(log, "utf8"),

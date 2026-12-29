@@ -9,14 +9,12 @@ import { DocsFrame } from "#/uislash/DocsFrame";
 import { SearchIsland } from "#/uislash/SearchIsland";
 import { UISLASH_SEARCH_ITEMS } from "#/uislash/search";
 
-export const getStaticPaths = (() =>
-  componentPages.map((page) => ({ params: { slug: page.slug } }))) satisfies GetStaticPaths;
+export const getStaticPaths = (() => componentPages.map((page) => ({ params: { slug: page.slug } }))) satisfies GetStaticPaths;
 
 const { slug } = Astro.params;
 const page = componentPageOf(slug);
 const plainSummary = page.summary.replaceAll("`", "");
-const description =
-  plainSummary.length >= 40 ? plainSummary : `${page.name} component in UISlash: ${plainSummary}`;
+const description = plainSummary.length >= 40 ? plainSummary : `${page.name} component in UISlash: ${plainSummary}`;
 const neighbours = neighbourLinksOf(page);
 ---
 

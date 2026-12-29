@@ -101,13 +101,17 @@ function readHeading(reading: Reading, n: number, line: string): boolean {
 /** A line of the current section: What it is text, or a fact line in one of the lists. */
 function readBody(reading: Reading, n: number, line: string): void {
   const section = reading.section;
-  if (section === undefined) return reading.fail(n, `text before the first section: "${line}"`);
+  if (section === undefined) {
+    reading.fail(n, `text before the first section: "${line}"`);
+  }
   if (!isListName(section)) {
     reading.what.push(line.trim());
     return;
   }
   const [, id, text] = line.match(/^- `([a-z0-9-]+)`: (.+)$/) ?? [];
-  if (!id || !text) return reading.fail(n, `expected a fact line "- \`id\`: text", found "${line}"`);
+  if (!id || !text) {
+    reading.fail(n, `expected a fact line "- \`id\`: text", found "${line}"`);
+  }
   const list = reading.lists[section];
   if (list.has(id)) reading.fail(n, `the id ${id} appears twice in ${section}`);
   list.set(id, text);

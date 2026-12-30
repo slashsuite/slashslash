@@ -1,5 +1,6 @@
+import { setInterval } from "node:timers";
 import { AxeBuilder } from "@axe-core/playwright";
-import { type BrowserContext, expect, type Page, test } from "@playwright/test";
+import { type BrowserContext, type ConsoleMessage, expect, type Page, test, type TestInfo } from "@playwright/test";
 import { PAGES } from "../src/content/pages.ts";
 import { open } from "./ready.ts";
 
@@ -16,37 +17,144 @@ type Theme = (typeof THEMES)[number];
 
 const ROUTES = [...PAGES.map((page) => ({ path: page.path, status: 200 })), { path: "/no-such-page", status: 404 }];
 
+type ScrollEvent = "schedule" | "frame" | "timer" | "advance" | "resolved" | "heartbeat";
+
+function isScrollEvent(kind: string | undefined): kind is ScrollEvent {
+  return kind === "schedule" || kind === "frame" || kind === "timer" || kind === "advance" || kind === "resolved" || kind === "heartbeat";
+}
+
+// Renderer messages share Chromium's transport. Silence cannot distinguish a stuck renderer
+// from transport loss. Only the worker clock runs independently of that connection.
+function observeScroll(page: Page) {
+  const start = performance.now();
+  const elapsed = () => Math.round(performance.now() - start);
+  const counts = { schedule: 0, frame: 0, timer: 0, advance: 0, resolved: 0, heartbeat: 0 };
+  const events: { kind: ScrollEvent; step: number; rendererMs: number; workerMs: number; geometry: number[] }[] = [];
+  const evidence = {
+    counts,
+    events,
+    workerBeats: 0,
+    lastWorkerMs: null as number | null,
+    lastRendererMs: null as number | null,
+    receivedMs: null as number | null,
+  };
+  const clock = setInterval(() => {
+    evidence.workerBeats++;
+    evidence.lastWorkerMs = elapsed();
+  }, 500);
+
+  function record(message: ConsoleMessage): void {
+    if (message.type() !== "debug") return;
+    const text = message.text();
+    if (text.length > 96) return;
+    const match = /^scroll:([a-z]+) (\d{1,3}) (\d{1,8})(?: (\d{1,9}) (\d{1,9}) (\d{1,9}))?$/u.exec(text);
+    if (!match) return;
+    const [, kind, index, time, y, viewport, height] = match;
+    if (!isScrollEvent(kind)) return;
+    const step = Number(index);
+    if (step > 100 || (kind === "schedule") !== (y !== undefined)) return;
+    const rendererMs = Number(time);
+    counts[kind]++;
+    if (kind === "heartbeat") evidence.lastRendererMs = rendererMs;
+    const geometry = y === undefined ? [] : [Number(y), Number(viewport), Number(height)];
+    if (events.length === 128) events.shift();
+    events.push({ kind, step, rendererMs, workerMs: elapsed(), geometry });
+  }
+  page.on("console", record);
+  return {
+    evidence,
+    elapsed,
+    stop() {
+      clearInterval(clock);
+      page.off("console", record);
+    },
+  };
+}
+
+const pending = new WeakMap<TestInfo, ReturnType<typeof observeScroll>>();
+
+test.afterEach(async () => {
+  const info = test.info();
+  // A test timeout can run this hook while evaluate is still pending, before its finally.
+  const scroll = pending.get(info);
+  if (!scroll) return;
+  pending.delete(info);
+  scroll.stop();
+  if (info.status !== "timedOut") return;
+  try {
+    const body = Buffer.from(JSON.stringify({ ...scroll.evidence, elapsedMs: scroll.elapsed() }));
+    if (body.length <= 32 * 1024) await info.attach("scroll-progress", { body, contentType: "application/json" });
+  } catch {
+    return;
+  }
+});
+
 /** Recheck the page height after each step in case lazy content extends the page. */
-async function scrollDown(page: Page): Promise<void> {
-  const { scrollY, innerHeight, scrollHeight } = await page.evaluate(async () => {
+async function evaluateScroll(page: Page) {
+  return page.evaluate(async () => {
     const root = document.documentElement;
-    await new Promise<void>((resolve) => {
-      let steps = 0;
-      function advance(): void {
-        if (steps >= 100 || window.scrollY + window.innerHeight >= root.scrollHeight - 1) {
-          resolve();
-          return;
+    const start = performance.now();
+    let steps = 0;
+    function emit(kind: ScrollEvent, geometry = ""): void {
+      try {
+        window.console.debug(`scroll:${kind} ${steps} ${Math.round(performance.now() - start)}${geometry}`);
+      } catch {
+        return;
+      }
+    }
+    let beats = 0;
+    const heartbeat = window.setInterval(() => {
+      emit("heartbeat");
+      if (++beats === 60) clearInterval(heartbeat);
+    }, 500);
+    try {
+      await new Promise<void>((resolve) => {
+        function advance(): void {
+          emit("advance");
+          if (steps >= 100 || window.scrollY + window.innerHeight >= root.scrollHeight - 1) {
+            resolve();
+            emit("resolved");
+            return;
+          }
+          window.scrollTo(0, window.scrollY + window.innerHeight);
+          steps++;
+          scheduleStep();
         }
-        window.scrollTo(0, window.scrollY + window.innerHeight);
-        steps++;
+        // Start on a frame too, so the first two scrolls do not share a rendering opportunity.
+        function scheduleStep(): void {
+          const frame = requestAnimationFrame(() => {
+            clearTimeout(timer);
+            emit("frame");
+            advance();
+          });
+          const timer = window.setTimeout(() => {
+            cancelAnimationFrame(frame);
+            emit("timer");
+            advance();
+          }, 100);
+          emit("schedule", ` ${Math.round(window.scrollY)} ${window.innerHeight} ${root.scrollHeight}`);
+        }
         scheduleStep();
-      }
-      // Start on a frame too, so the first two scrolls do not share a rendering opportunity.
-      function scheduleStep(): void {
-        const frame = requestAnimationFrame(() => {
-          clearTimeout(timer);
-          advance();
-        });
-        const timer = window.setTimeout(() => {
-          cancelAnimationFrame(frame);
-          advance();
-        }, 100);
-      }
-      scheduleStep();
-    });
-    return { scrollY: window.scrollY, innerHeight: window.innerHeight, scrollHeight: root.scrollHeight };
+      });
+      return { scrollY: window.scrollY, innerHeight: window.innerHeight, scrollHeight: root.scrollHeight };
+    } finally {
+      clearInterval(heartbeat);
+    }
   });
-  expect(scrollY + innerHeight, `scrollY=${scrollY}, innerHeight=${innerHeight}, scrollHeight=${scrollHeight}`).toBeGreaterThanOrEqual(scrollHeight - 1);
+}
+
+async function scrollDown(page: Page): Promise<void> {
+  const info = test.info();
+  const scroll = observeScroll(page);
+  pending.set(info, scroll);
+  try {
+    const { scrollY, innerHeight, scrollHeight } = await evaluateScroll(page);
+    scroll.evidence.receivedMs = scroll.elapsed();
+    if (info.status !== "timedOut") pending.delete(info);
+    expect(scrollY + innerHeight, `scrollY=${scrollY}, innerHeight=${innerHeight}, scrollHeight=${scrollHeight}`).toBeGreaterThanOrEqual(scrollHeight - 1);
+  } finally {
+    scroll.stop();
+  }
 }
 
 /** Down one viewport at a time, so every lazy loader fires, then waits for the images to settle. */

@@ -85,7 +85,7 @@ test.afterEach(async () => {
     const body = Buffer.from(JSON.stringify({ ...scroll.evidence, elapsedMs: scroll.elapsed() }));
     if (body.length <= 32 * 1024) await info.attach("scroll-progress", { body, contentType: "application/json" });
   } catch {
-    // Preserve the original timeout even if the reporter cannot save the attachment.
+    return;
   }
 });
 
@@ -99,7 +99,7 @@ async function evaluateScroll(page: Page) {
       try {
         window.console.debug(`scroll:${kind} ${steps} ${Math.round(performance.now() - start)}${geometry}`);
       } catch {
-        // Diagnostics must never prevent a step.
+        return;
       }
     }
     let beats = 0;

@@ -87,9 +87,12 @@ describe("built page", () => {
 
   // The share images are og.test.ts's; the 404 page has no description, since no search engine lists it.
   test("has a title, and every page but the 404 a description", () => {
-    for (const html of builtPages()) expect(html).toMatch(/<title>[^<]+<\/title>/);
+    const notFound = readFileSync(resolve(CLIENT, "404.html"), "utf8");
+    expect(notFound, "404.html").toMatch(/<title>[^<]+<\/title>/);
     for (const { path } of PAGES) {
-      expect(readFileSync(resolve(CLIENT, builtFile(path)), "utf8"), path).toMatch(/name="description" content="[^"]{40,}"/);
+      const html = readFileSync(resolve(CLIENT, builtFile(path)), "utf8");
+      expect(html, path).toMatch(/<title>[^<]+<\/title>/);
+      expect(html, path).toMatch(/name="description" content="[^"]{40,}"/);
     }
     expect(SITE_URL).toMatch(/^https:\/\/[^/]+$/);
   });
@@ -151,7 +154,6 @@ describe("is open to search engines", () => {
   });
 
   test("each real page has its own canonical address on the live site", () => {
-    expect(canonical("index.html")).toBe(`${SITE_URL}/`);
-    expect(canonical("developers.html")).toBe(`${SITE_URL}/developers`);
+    for (const { path } of PAGES) expect(canonical(builtFile(path)), path).toBe(`${SITE_URL}${path}`);
   });
 });

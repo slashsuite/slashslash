@@ -106,10 +106,10 @@ that made-up material says so, that no privacy claim and no forbidden word is pr
 or in a start state without motion, that every page links the one stylesheet, and that the site is open to
 search engines (`robots.txt`, `sitemap.xml`, a canonical address per page, no robots meta tag).
 
-The browser tests prove behaviour only: each page answers, passes axe, loads without leaving the site and
-never scrolls sideways (the one layout check, kept because content off the side of a phone cannot be
-reached), and the theme toggle, the docs search, the storybook, the hero's motion island and the UISlash
-menu work. How a page looks is the visual check's, never a spec's: no style, class, geometry, pixel or
+Vitest checks page files, links, declared assets and basic accessibility markup directly in the build.
+Deploy smoke checks HTTP responses. Playwright exercises the theme toggle, docs search, storybook,
+hero motion and UISlash menu, with targeted phone overflow and axe contrast checks.
+How a page looks is the visual check's, never a spec's: no style, class, geometry, pixel or
 screenshot assertion goes in `apps/site/e2e/`. The one exception is the `pixelslash-*` specs, and only for
 what they measure today: section headings a step below the title, full and level card rows, no near
 empty docs card and no section with a bare right side, the centred heroes on one centre line, the pricing plan above the fold, the `--upload` flag on one line, one filled hero action, the hero's

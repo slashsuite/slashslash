@@ -6,7 +6,7 @@ import { open } from "./ready.ts";
  * The accent on /pixelslash at 1440 wide reads at 4.5:1 or better (axe's color-contrast threshold for
  * normal text), in both themes: the hero's primary action, and the body links in the page's main
  * (header and footer links and the hero's two link actions are out of scope). Each scope must have
- * been checked, so an include that matches nothing cannot pass. The full axe sweep of every page is pages.spec.ts; this is the named,
+ * been checked, so an include that matches nothing cannot pass. This is the named,
  * scoped proof for the accent.
  */
 

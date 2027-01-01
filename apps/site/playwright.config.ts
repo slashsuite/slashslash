@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = 4331;
 const SMOKE_BASE_URL = process.env["SMOKE_BASE_URL"];
 
-// The page loop runs against the production build (`moon run site:e2e` builds first), served by
+// The browser tests run against the production build (`moon run site:e2e` builds first), served by
 // `astro preview`, on a Chromium desktop and a Chromium phone. A spec that holds for one of them only is
 // named `*.desktop.spec.ts` or `*.phone.spec.ts`. The smoke project runs only against the deployed host
 // named in SMOKE_BASE_URL, so it starts no local server and needs no dist/.

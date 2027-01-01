@@ -123,16 +123,37 @@ function resources(source: string): string[] {
   });
 }
 
+/** Every `url()` and `@import` address in a stylesheet, outside its comments. */
+function cssResources(css: string): string[] {
+  const reference = /(?:\burl\(\s*|@import\s*(?=["']))(?:"([^"]*)"|'([^']*)'|([^\s"')]+))/gi;
+  return [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(reference)].map((m) => m[1] ?? m[2] ?? m[3] ?? "");
+}
+
+/** The references in a built file that do not name a file in dist/, each once. */
+function notLocal(file: string, references: string[]): string[] {
+  const base = new URL(file, SITE_URL);
+  const missing = references.filter((reference) => {
+    if (reference === "about:blank" || reference.startsWith("data:")) return false;
+    const url = URL.parse(reference, base);
+    return !url || url.origin !== base.origin || !served(url.pathname);
+  });
+  return [...new Set(missing)];
+}
+
 test("every built page references only local files for its HTML assets", () => {
-  for (const page of pages()) {
-    const base = new URL(page, SITE_URL);
-    const missing = resources(markup(page)).filter((reference) => {
-      if (reference === "about:blank" || reference.startsWith("data:")) return false;
-      const url = URL.parse(reference, base);
-      return !url || url.origin !== base.origin || !served(url.pathname);
-    });
-    expect([...new Set(missing)], page).toEqual([]);
-  }
+  for (const page of pages()) expect(notLocal(page, resources(markup(page))), page).toEqual([]);
+});
+
+test("cssResources reads each form of url() and @import, and skips comments", () => {
+  const css = `@import "a.css";@import 'b.css';@import url(c.css);/* url(no.png) */
+    p{background:url( "d(1).png" ),URL('e.png'),url(f.png)}`;
+  expect(cssResources(css)).toEqual(["a.css", "b.css", "c.css", "d(1).png", "e.png", "f.png"]);
+});
+
+test("every built stylesheet references only local files", () => {
+  const sheets = globSync("**/*.css", { cwd: DIST });
+  expect(sheets.length).toBeGreaterThan(0);
+  for (const sheet of sheets) expect(notLocal(sheet, cssResources(readFileSync(resolve(DIST, sheet), "utf8"))), sheet).toEqual([]);
 });
 
 test("every built page declares its language and gives each image an alt attribute", () => {

@@ -33,9 +33,10 @@ jobs:
         with:
           bun-version-file: .bun-version
       - run: bun install --frozen-lockfile
-      # Every page names this commit in its build-commit meta; it is also an input of the build tasks,
-      # so a cached dist/ from another commit is never reused.
       - run: bunx moon run --concurrency 3 :lint :typecheck :build :test
+      # Every page names this commit in its build-commit meta. It is written after moon has cached the
+      # build, so the shared dist/ names no commit and other runs can reuse it.
+      - run: bun apps/site/scripts/stamp-commit.ts
         env:
           BUILD_COMMIT: ${{ github.sha }}
       # Uploaded as the `dist` artifact; the deploy job downloads it to dist/ in its own checkout.

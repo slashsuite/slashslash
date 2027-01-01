@@ -8,7 +8,7 @@ For self-host changes, also pass `self-host:chart` and `self-host:smoke` in [the
 
 ## Browser tests
 
-Use Chromium only, with desktop and iPhone 15 projects. Name viewport-specific specs `*.desktop.spec.ts` or `*.phone.spec.ts`. Test page responses, axe, horizontal overflow and behaviour. Use [PixelSlash](.github/workflows/visual.yml) for appearance. Only `pixelslash-*` specs may test the measurements listed in [README.md](README.md).
+Use Chromium only, with desktop and iPhone 15 projects. Name viewport-specific specs `*.desktop.spec.ts` or `*.phone.spec.ts`. Test behaviour, with targeted axe and horizontal overflow checks. Check static pages in the built output with Vitest, never with a browser sweep of every route. Use [PixelSlash](.github/workflows/visual.yml) for appearance. Only `pixelslash-*` specs may test the measurements listed in [README.md](README.md).
 
 ## Pins
 

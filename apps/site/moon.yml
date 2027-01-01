@@ -28,12 +28,8 @@ tasks:
     command: "bun run astro build"
     deps:
       - "~:fetch-sources"
-    # The default `**/*`, plus the commit the pages name in their build-commit meta (set in the Deploy
-    # workflow), so a commit that changes no file the build reads still builds afresh instead of
-    # taking a cached dist/ that names the previous commit.
-    inputs:
-      - "**/*"
-      - "$BUILD_COMMIT"
+    # The pages name no commit here, so Deploy, CI and Visual share one cached build. Deploy stamps its
+    # commit into dist/ afterwards (scripts/stamp-commit.ts).
     # .astro/ is generated types that check and build rewrite each run; the tests read dist/ alone.
     outputs:
       - "dist"

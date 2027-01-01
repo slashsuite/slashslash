@@ -106,7 +106,7 @@ that made-up material says so, that no privacy claim and no forbidden word is pr
 or in a start state without motion, that every page links the one stylesheet, and that the site is open to
 search engines (`robots.txt`, `sitemap.xml`, a canonical address per page, no robots meta tag).
 
-Vitest checks page files, links, declared assets and basic accessibility markup directly in the build.
+Vitest checks page files, links, HTML and stylesheet assets and basic accessibility markup directly in the build.
 Deploy smoke checks HTTP responses. Playwright exercises the theme toggle, docs search, storybook,
 hero motion and UISlash menu, with targeted phone overflow and axe contrast checks.
 How a page looks is the visual check's, never a spec's: no style, class, geometry, pixel or
@@ -121,7 +121,7 @@ bounding box carries a lint disable that says why.
 
 `.github/workflows/visual.yml` captures the representative layouts named in `apps/site/pixelslash.config.ts`
 in Slash Day and Slash Night on a desktop (1440×900) and a phone (393×852). The site keeps one
-representative tool home, docs article, and UISlash component docs page for their shared layouts.
+representative page for each layout variant of the tool homes, docs articles and UISlash component docs.
 UISlash captures the component stories in its own Storybook. Add a capture here when the site adds a layout.
 PixelSlash uploads the shots to the `slashslash-site` project, which diffs a pull request against main
 and posts its check. Pull requests and main pushes that only touch tests, the gate manifest, or the README
@@ -140,7 +140,7 @@ bun ../../../pixelslash/packages/cli/src/index.ts capture --config pixelslash.co
 ```
 
 Add `--upload` (with `PIXELSLASH_TOKEN` and `PIXELSLASH_SERVER` set) to send a build to the server. A new page
-needs nothing here: it is in the sitemap, so it is shot. A changed shot is read before it is approved; an
+on a layout already captured needs nothing here. A changed shot is read before it is approved; an
 unexpected change is fixed, not approved.
 
 ## How the page is built
@@ -204,17 +204,17 @@ which commit is live:
 curl -s https://slashslash.build/ | grep build-commit
 ```
 
-The workflow passes its commit to the build as `BUILD_COMMIT`, and after the upload its `smoke` job checks
-that the live home page names that commit, retrying for up to two minutes while the edge catches up. A
-local build without `BUILD_COMMIT` reads `git rev-parse HEAD` (with `-dirty` on a dirty tree), and a moon
-cache hit there can carry an older commit; only CI deploys, so that never reaches the live site.
+The build itself writes `unstamped` there. After it, the workflow writes its commit into every page with
+`apps/site/scripts/stamp-commit.ts`, and after the upload its `smoke` job checks that the live home page
+names that commit, retrying for up to two minutes while the edge catches up.
 
 ## Shared build cache
 
 Moon reads the shared remote cache when `MOON_REMOTE_TOKEN` holds a read token. Without it, Moon uses
 the local cache. CI keeps Playwright results local and reuses the site build within the gate. Visual
 reads shared build artifacts in read-only mode. Only the trusted Deploy build on `main` can write to
-the shared cache, and its `BUILD_COMMIT` input keeps the deployment artifact tied to that revision.
+the shared cache. The cached build names no commit, so CI and Visual can reuse it when its inputs match.
+Deploy stamps its commit into its own copy after moon finishes.
 
 ## Licence
 

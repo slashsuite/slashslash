@@ -21,6 +21,7 @@ export default {
     "/developers",
     "/how-it-works",
     "/taskslash", // The shared tool home template.
+    "/omnislash", // The tool home with a comparison, text after the try-it blocks and no hero code.
     "/pixelslash",
     "/pixelslash/compare",
     "/pixelslash/docs",
@@ -30,6 +31,8 @@ export default {
     "/pixelslash/self-host", // The prose layout shared with Security.
     "/uislash",
     "/uislash/button", // The site's component docs shell, including search and story embeds.
+    "/uislash/docs-layout", // The component docs with a full-page example.
+    "/uislash/app-shell", // The component docs with a Functions section.
     "/404", // Capture needs a 200; smoke verifies the actual 404 response.
   ],
   variants: [

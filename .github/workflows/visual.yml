@@ -1,6 +1,6 @@
 name: Visual
 
-# The site's visual check: builds the site, shoots every page in the sitemap plus the 404 page, in
+# The site's visual check: builds the site, shoots representative site layouts in
 # Slash Day and Slash Night, on a desktop and a phone (apps/site/pixelslash.config.ts), and uploads
 # the shots to the slashslash-site project on the PixelSlash server, which diffs them against main.
 # The server's address is the PIXELSLASH_SERVER secret, so it is never written in this repo. A pull
@@ -10,8 +10,15 @@ name: Visual
 # it to `pull_request_target`: this job runs the pull request's code with the token in its env.
 on:
   pull_request:
+    paths-ignore: &non-visual-paths
+      - README.md
+      - gate.json
+      - apps/site/e2e/**
+      - "**/*.test.ts"
+      - "**/*.test.tsx"
   push:
     branches: [main]
+    paths-ignore: *non-visual-paths
 
 permissions:
   contents: read
@@ -86,6 +93,8 @@ jobs:
         working-directory: slashslash
         env:
           MOON_BASE: HEAD
+          MOON_CACHE: read
+          MOON_REMOTE_TOKEN: ${{ secrets.MOON_CACHE_READ_TOKEN }}
         run: bunx moon run site:build
 
       # Run from apps/site, so the config's `astro preview` serves the build there. The CLI names the

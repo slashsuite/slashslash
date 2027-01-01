@@ -1,7 +1,7 @@
 $schema: "../../.moon/cache/schemas/project.json"
 
 # The tools live in node_modules/.bin, which moon does not put on PATH, so `bun run` finds them.
-# Only fetch-sources and build set their own `inputs`; every other task keeps the default `**/*` of the project.
+# Tasks with extra inputs retain the project glob, except fetch-sources, which hashes the source pins and fetchers.
 tasks:
   # The PixelSlash files the /pixelslash pages read, at the commit pinned in pixelslash.sha, and each
   # product's FACTS.md at the commit pinned in facts.sha.json. The pins are
@@ -28,12 +28,8 @@ tasks:
     command: "bun run astro build"
     deps:
       - "~:fetch-sources"
-    # The default `**/*`, plus the commit the pages name in their build-commit meta (set in the Deploy
-    # workflow), so a commit that changes no file the build reads still builds afresh instead of
-    # taking a cached dist/ that names the previous commit.
-    inputs:
-      - "**/*"
-      - "$BUILD_COMMIT"
+    # The pages name no commit here, so Deploy, CI and Visual share one cached build. Deploy stamps its
+    # commit into dist/ afterwards (scripts/stamp-commit.ts).
     # .astro/ is generated types that check and build rewrite each run; the tests read dist/ alone.
     outputs:
       - "dist"
@@ -61,8 +57,17 @@ tasks:
       - "**/*"
       - "/docs/copy/how-it-works.md"
   e2e:
-    # The page loop in a real browser, on the production build: Chromium desktop and a Chromium phone.
+    # Browser behaviour on the production build, on a Chromium desktop and a Chromium phone.
     # The smoke project runs only against the deployed host, from deploy.yml.
     command: "bun run playwright test --project desktop --project phone"
     deps:
       - "~:build"
+    inputs:
+      - "**/*"
+      - "$CI"
+      - "$RUNNER_OS"
+      - "$RUNNER_ARCH"
+      - "$SMOKE_BASE_URL"
+    options:
+      # Browser results stay in the checkout's cache. CI and Visual can still read shared build artifacts.
+      cache: "local"

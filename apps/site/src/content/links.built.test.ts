@@ -1,6 +1,7 @@
 import { existsSync, globSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
+import { SITE_URL } from "#/content/site";
 
 /** The built site to check. */
 const DIST = resolve(import.meta.dirname, "../../dist");
@@ -95,21 +96,73 @@ function served(src: string): boolean {
   return path !== undefined && (statSync(resolve(DIST, path.slice(1)), { throwIfNoEntry: false })?.isFile() ?? false);
 }
 
-/**
- * Every internal src on a player (video, audio, source, track) that names no file in dist/, as `<page> <src>`. The
- * UISlash previews are read too: they are inert to a reader, but the browser still loads their media.
- */
-function deadMedia(): string[] {
-  return pages().flatMap((page) =>
-    [...html(page).matchAll(/<(?:video|audio|source|track)\b[^>]*>/g)]
-      .flatMap(([tag]) => attrs(tag, "src"))
-      .filter((src) => isInternal(src) && !served(src))
-      .map((src) => `${page} ${src}`),
-  );
+/** Keep asset tags while skipping comments and raw script or style text. */
+function markup(page: string): string {
+  return html(page)
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/(<(script|style)\b[^>]*>)[\s\S]*?<\/\2>/g, "$1");
 }
 
-test("every internal src on a player on every built page names a file", () => {
-  expect(deadMedia()).toEqual([]);
+const RESOURCE_LINKS = new Set(["stylesheet", "icon", "preload", "modulepreload", "prefetch", "manifest"]);
+
+/** Asset references in the emitted tags, including the modules Astro loads to hydrate islands. */
+function resources(source: string): string[] {
+  return [...source.matchAll(/<(astro-island|audio|embed|iframe|img|link|object|script|source|track|video)\b[^>]*>/g)].flatMap(([tag, name]) => {
+    switch (name) {
+      case "astro-island":
+        return attrs(tag, "component-url").concat(attrs(tag, "renderer-url"));
+      case "link":
+        return attrs(tag, "rel").some((rel) => RESOURCE_LINKS.has(rel)) ? attrs(tag, "href") : [];
+      case "object":
+        return attrs(tag, "data");
+      case "video":
+        return attrs(tag, "src").concat(attrs(tag, "poster"));
+      default:
+        return attrs(tag, "src");
+    }
+  });
+}
+
+/** Every `url()` and `@import` address in a stylesheet, outside its comments. */
+function cssResources(css: string): string[] {
+  const reference = /(?:\burl\(\s*|@import\s*(?=["']))(?:"([^"]*)"|'([^']*)'|([^\s"')]+))/gi;
+  return [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(reference)].map((m) => m[1] ?? m[2] ?? m[3] ?? "");
+}
+
+/** The references in a built file that do not name a file in dist/, each once. */
+function notLocal(file: string, references: string[]): string[] {
+  const base = new URL(file, SITE_URL);
+  const missing = references.filter((reference) => {
+    if (reference === "about:blank" || reference.startsWith("data:")) return false;
+    const url = URL.parse(reference, base);
+    return !url || url.origin !== base.origin || !served(url.pathname);
+  });
+  return [...new Set(missing)];
+}
+
+test("every built page references only local files for its HTML assets", () => {
+  for (const page of pages()) expect(notLocal(page, resources(markup(page))), page).toEqual([]);
+});
+
+test("cssResources reads each form of url() and @import, and skips comments", () => {
+  const css = `@import "a.css";@import 'b.css';@import url(c.css);/* url(no.png) */
+    p{background:url( "d(1).png" ),URL('e.png'),url(f.png)}`;
+  expect(cssResources(css)).toEqual(["a.css", "b.css", "c.css", "d(1).png", "e.png", "f.png"]);
+});
+
+test("every built stylesheet references only local files", () => {
+  const sheets = globSync("**/*.css", { cwd: DIST });
+  expect(sheets.length).toBeGreaterThan(0);
+  for (const sheet of sheets) expect(notLocal(sheet, cssResources(readFileSync(resolve(DIST, sheet), "utf8"))), sheet).toEqual([]);
+});
+
+test("every built page declares its language and gives each image an alt attribute", () => {
+  for (const page of pages()) {
+    const source = markup(page);
+    expect(source, page).toMatch(/<html\b[^>]*\slang="[^"]+"/);
+    const imagesWithoutAlt = [...source.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag).filter((tag) => attrs(tag, "alt").length === 0);
+    expect(imagesWithoutAlt, page).toEqual([]);
+  }
 });
 
 describe("internal links", () => {

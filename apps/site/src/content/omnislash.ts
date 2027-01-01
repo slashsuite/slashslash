@@ -118,7 +118,7 @@ export const AGAINST: { title: string; text: Claim } = {
 /** Try it: the lead, the clone and run commands in one block, and what comes after them. */
 export const TRY_IT: { lead: Claim; steps: readonly TryStep[]; after: Claim } = {
   lead: {
-    text: "OmniSlash runs from a fresh clone on Linux with Bun 1.4.5:",
+    text: "OmniSlash runs from a fresh clone on Linux with Bun 1.5.0:",
     facts: ["omnislash/checkout-linux"],
   },
   steps: [

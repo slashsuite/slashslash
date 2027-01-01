@@ -271,7 +271,7 @@ describe("/omnislash, the approved copy", () => {
     expect(heading("try-it")).toBe("Try it");
     const section = between(html, "try-it", "docs");
     const words = prose(section);
-    const lead = "OmniSlash runs from a fresh clone on Linux with Bun 1.4.5:";
+    const lead = "OmniSlash runs from a fresh clone on Linux with Bun 1.5.0:";
     const after =
       "The last command prints the command reference. Postgres is the default store and needs a connection URL. To try it without Postgres, set OMNISLASH_STORE=sqlite, OMNISLASH_DB_CREATE=1 and OMNISLASH_DB to a new path, then add and list work items in that file. Dispatching a builder requires T3 Code.";
     expect(words).toContain(lead);

@@ -119,11 +119,13 @@ bounding box carries a lint disable that says why.
 
 ### Visual check
 
-`.github/workflows/visual.yml` builds the site and shoots every page in `dist/sitemap.xml` plus the 404 page,
-in Slash Day and Slash Night, on a desktop (1440×900) and a phone (393×852), with PixelSlash
-(`apps/site/pixelslash.config.ts`). It uploads the shots to the `slashslash-site` project on the PixelSlash
-server, which diffs a pull request against main and posts its check. It runs on every pull request and every
-push to main. The server's address is the `PIXELSLASH_SERVER` secret and the upload token is
+`.github/workflows/visual.yml` captures the representative layouts named in `apps/site/pixelslash.config.ts`
+in Slash Day and Slash Night on a desktop (1440×900) and a phone (393×852). The site keeps one
+representative tool home, docs article, and UISlash component docs page for their shared layouts.
+UISlash captures the component stories in its own Storybook. Add a capture here when the site adds a layout.
+PixelSlash uploads the shots to the `slashslash-site` project, which diffs a pull request against main
+and posts its check. Pull requests and main pushes that only touch tests, the gate manifest, or the README
+skip the workflow. The server's address is the `PIXELSLASH_SERVER` secret and the upload token is
 `PIXELSLASH_TOKEN`; without the token the job skips with a notice and passes. The PixelSlash CLI is pinned to
 one commit in the workflow.
 
@@ -209,9 +211,10 @@ cache hit there can carry an older commit; only CI deploys, so that never reache
 
 ## Shared build cache
 
-moon reads a shared remote cache when `MOON_REMOTE_TOKEN` holds a read token: `export MOON_REMOTE_TOKEN=<read
-token>` before `bunx moon run`. Without it moon logs a warning about the remote and uses the local cache only.
-Only a push to `main` writes to the shared cache.
+Moon reads the shared remote cache when `MOON_REMOTE_TOKEN` holds a read token. Without it, Moon uses
+the local cache. CI keeps Playwright results local and reuses the site build within the gate. Visual
+reads shared build artifacts in read-only mode. Only the trusted Deploy build on `main` can write to
+the shared cache, and its `BUILD_COMMIT` input keeps the deployment artifact tied to that revision.
 
 ## Licence
 

@@ -47,7 +47,7 @@ jobs:
       # Formatting and the em and en dash ban, both over the whole tree rather than one moon project.
       - run: bun run format:check
       - run: bun scripts/check-dashes.ts
-      # The page loop in a real browser: every page on a Chromium desktop and a Chromium phone.
+      # Browser behaviour on a Chromium desktop and a Chromium phone.
       - name: Install the Playwright browser
         uses: ./.github/actions/playwright
         timeout-minutes: 5
